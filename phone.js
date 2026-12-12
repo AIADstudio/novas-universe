@@ -137,3 +137,61 @@ if(TOUCHY){
     ctx.restore();
   };
 })();
+
+/* ---------- no text selection, copy menu or magnifier on a long press ----------
+   iPhone treats a held finger as "select this", which grabbed the whole page and
+   cancelled the button press. Stop the phone's own touch actions on the game; the
+   game's own button presses (pointer events) still come through as before. */
+(function(){
+  function stop(e){ if(e.cancelable) e.preventDefault(); }
+  ["touchstart","touchmove","touchend","touchcancel"].forEach(function(t){
+    document.addEventListener(t,stop,{passive:false});
+  });
+  ["selectstart","contextmenu","dragstart","gesturestart","gesturechange","dblclick"].forEach(function(t){
+    document.addEventListener(t,stop,{passive:false});
+  });
+  /* keep each finger's press tied to the game even if it slides off the edge */
+  cv.addEventListener("pointerdown",function(e){
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  /* the iPhone only lets sound start on a finger lift, so wake it there too */
+  document.addEventListener("touchend",function(){
+    try{
+      audioWake();
+      if(AC && AC.state==="suspended") AC.resume();
+    }catch(err){}
+  },{passive:true});
+  /* clear anything that did get selected before this loaded */
+  try{ var s=window.getSelection&&window.getSelection(); if(s&&s.removeAllRanges) s.removeAllRanges(); }catch(err){}
+})();
+
+/* ---------- keep the right-hand buttons clear of the host's badge ----------
+   On the public website the host puts a small "Powered by" badge in the bottom-right
+   corner of the screen, on top of the game. Lift the right-hand thumb buttons (jump,
+   power, shoot...) above that corner, keeping a safe gap. Inside Claude there is no
+   badge, so nothing moves there. */
+(function(){
+  var host=(typeof location!=="undefined"&&location.hostname)||"";
+  if(!host || /claude/i.test(host)) return;
+  var BADGE_W=170, BADGE_H=72;               /* screen points kept clear, from the corner */
+  var GROUPS=[PLAT_BTN,TOWN_BTN,SNOW_BTN,RACE_BTN,ARC_BTN,QUEST_BTN];
+  GROUPS.forEach(function(G){Object.keys(G).forEach(function(k){var b=G[k];
+    if(b&&b.r&&b.y0===undefined)b.y0=b.y})});
+  function place(){
+    var r=cv.getBoundingClientRect(); if(!r||!r.width||!r.height) return;
+    var vw=window.innerWidth, vh=window.innerHeight;
+    var zl=(vw-BADGE_W-r.left)/r.width*W, zt=(vh-BADGE_H-r.top)/r.height*H;
+    GROUPS.forEach(function(G){
+      var right=Object.keys(G).map(function(k){return G[k]})
+        .filter(function(b){return b&&b.r&&b.x>W/2});
+      var need=0;
+      right.forEach(function(b){ if(b.x+b.r>zl) need=Math.max(need,b.y0+b.r-zt) });
+      var top=Math.min.apply(null,right.map(function(b){return b.y0-b.r}));
+      need=Math.max(0,Math.min(need,top-96));  /* never push past the top bar */
+      right.forEach(function(b){ b.y=b.y0-need });
+    });
+  }
+  window.addEventListener("resize",place);
+  window.addEventListener("orientationchange",function(){setTimeout(place,300)});
+  if(typeof setInterval==="function")setInterval(place,1000); place();
+})();
