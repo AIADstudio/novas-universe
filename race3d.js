@@ -60,8 +60,9 @@ function r3Build(stage){
   const ground=new THREE.Mesh(new THREE.CircleGeometry(420,64),new THREE.MeshStandardMaterial({map:gt,roughness:0.95}));
   ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; S.add(ground);
   /* road ribbon, curbs */
-  const rt=t3Canvas(256,256,function(g){g.fillStyle="#6c5a8e";g.fillRect(0,0,256,256);
-    const R=t3Rng(4); for(let i=0;i<1400;i++){g.fillStyle=["rgba(255,255,255,.35)","rgba(255,180,230,.5)","rgba(255,230,150,.45)","rgba(40,20,60,.25)"][i%4];g.fillRect(R()*256,R()*256,1.5+R()*2,1.5+R()*2)}
+  const rt=t3Canvas(256,256,function(g){g.fillStyle="#7d6b9e";g.fillRect(0,0,256,256);
+    const R=t3Rng(4); for(let i=0;i<900;i++){g.fillStyle=["rgba(255,255,255,.14)","rgba(255,190,235,.18)","rgba(60,30,80,.12)"][i%3];g.fillRect(R()*256,R()*256,1+R()*1.5,1+R()*1.5)}
+    for(let i=0;i<60;i++){g.fillStyle="rgba(255,240,250,.55)";g.fillRect(R()*256,R()*256,1.2,1.2)}
     g.fillStyle="rgba(255,255,255,.85)"; g.fillRect(124,0,8,120);
     g.fillStyle="rgba(255,255,255,.55)"; g.fillRect(6,0,5,256); g.fillRect(245,0,5,256)});
   rt.wrapS=rt.wrapT=THREE.RepeatWrapping;
@@ -178,9 +179,9 @@ function r3Kart(c){
   const nose=new THREE.Mesh(new THREE.SphereGeometry(0.75,18,12),bm); nose.scale.set(1,0.5,1.1); nose.position.set(0,0.5,1.05); nose.castShadow=true; body.add(nose);
   const bump=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.18,0.25),wm); bump.position.set(0,0.32,1.75); body.add(bump);
   const side=new THREE.Mesh(new THREE.BoxGeometry(1.75,0.2,1.4),wm); side.position.set(0,0.36,-0.1); body.add(side);
-  const seat=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.85,0.3),bm); seat.position.set(0,0.95,-0.75); seat.castShadow=true; body.add(seat);
-  const wing=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.12,0.5),wm); wing.position.set(0,1.18,-1.25); body.add(wing);
-  [-0.6,0.6].forEach(function(x){const p=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.55,0.08),dm); p.position.set(x,0.9,-1.2); body.add(p)});
+  const seat=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.5,0.3),bm); seat.position.set(0,0.8,-0.85); seat.castShadow=true; body.add(seat);
+  const wing=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.12,0.5),wm); wing.position.set(0,0.98,-1.3); body.add(wing);
+  [-0.6,0.6].forEach(function(x){const p=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.4,0.08),dm); p.position.set(x,0.78,-1.25); body.add(p)});
   const sw=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.05,8,18),dm); sw.position.set(0,0.95,0.45); sw.rotation.x=-0.9; body.add(sw);
   const lights=t3Mat("#fff6d0",{emissive:"#ffe08a",emissiveIntensity:1.2});
   [-0.45,0.45].forEach(function(x){const l=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,8),lights); l.position.set(x,0.55,1.6); body.add(l)});
@@ -193,7 +194,7 @@ function r3Kart(c){
   /* driver: the top half of her painted picture */
   const cvs=document.createElement("canvas"); cvs.width=KPX; cvs.height=KPY;
   const tex=new THREE.CanvasTexture(cvs); tex.colorSpace=THREE.SRGBColorSpace;
-  const sp=t3Sprite(tex,KPX/300*1.62,KPY/300*1.62,0); sp.position.y=0.62; g.add(sp);
+  const sp=t3Sprite(tex,KPX/300*2.3,KPY/300*2.3,0); sp.position.set(0,0.5,-0.15); g.add(sp);
   const sh=new THREE.Mesh(new THREE.CircleGeometry(1.35,24),new THREE.MeshBasicMaterial({color:"#2a0f3a",transparent:true,opacity:0.3,depthWrite:false}));
   sh.rotation.x=-Math.PI/2; sh.scale.set(0.8,1.15,1); sh.position.y=0.05; g.add(sh);
   return {g:g,body:body,wheels:wheels,cv:cvs,tex:tex,sp:sp,key:""};
