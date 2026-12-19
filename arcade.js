@@ -40,7 +40,7 @@ cardArt=function(th,x,y,w,h,tint){
 
 /* ---------------- pets: every hero has an animal buddy ---------------- */
 /* pals sheet order: bunny, kitten, pony, puppy, fox, seal, owl */
-const PET={nova:0,lumi:2,mochi:5,posie:4,zuzu:1,taffy:3,sable:6};
+const PET={nova:3,lumi:2,mochi:5,posie:4,zuzu:1,taffy:0,sable:6};
 const PETNAME=["Love","Turbo","Clover","Biscuit","Hazel","Pearl","Luna"];
 function drawPet(c,x,y,sc,face,moving){
   const im=sheetSprite("pals",PET[c.id]); if(!im)return;

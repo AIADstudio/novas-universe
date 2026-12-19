@@ -120,6 +120,7 @@
     if(scene==="town") return "LEFT RIGHT  WALK      UP  JUMP      SPACE  TALK / ENTER      T  TASKS      1-7  FRIEND      ESC  MAP";
     if(scene==="tasks") return "UP DOWN  CHOOSE      SPACE  GO      ESC  BACK";
     if(scene==="boutique") return "ARROWS  CHOOSE      SPACE  WEAR      1-7  FRIEND      ESC  BACK";
+    if(scene==="spin") return "LEFT RIGHT  SPIN      SPACE  POWER      Q  POWER 2      1-7  FRIEND      ESC  BACK";
     if(scene!=="play") return "";
     const ty=WORLDS[world].type;
     if(ty==="platform") return "LEFT RIGHT  RUN      UP / SPACE  JUMP      E  POWER      Q  POWER 2      1-7  FRIEND";
