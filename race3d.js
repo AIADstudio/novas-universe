@@ -210,7 +210,7 @@ function r3Driver(k,camYaw){
 /* ---------------- the race mode ---------------- */
 const MODE_race3d={
  init:function(){
-  t3Init(); if(R3.built!==stage)r3Build(stage);
+  t3Init(); if(R3.built!==stage)r3Build(stage); T3.r.toneMappingExposure=1.05;
   const T=R3.T;
   M.r3=true; M.laps=stage===0?2:3; M.t=0; M.go=3.4; M.done=false; M.endT=0; M.item=null; M.roll=0; M.msgT=0;
   M.shots=[]; M.drops=[]; M.coinsOn=true;
