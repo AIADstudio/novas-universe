@@ -8,7 +8,7 @@
    ========================================================= */
 "use strict";
 const T3={on:false,ready:false,failed:false,built:-1,lvl:0};
-const T3_WORLDS={0:true};
+const T3_WORLDS={0:true,5:true};
 const T3B={jump:{x:880,y:440,r:54},act:{x:770,y:470,r:44}};
 const JS={id:null,bx:120,by:420,kx:0,ky:0,dx:0,dy:0,R:64};
 const DR={id:null,lx:0,ly:0};
@@ -276,6 +276,13 @@ T3_THEME[0]={
  name:"SQUISH VILLAGE",
  sky:["#8d7cf2","#d6a2ee","#ffc7d6","#ffe9d0"], fog:"#f6c6e2", hemi:["#fff0ff","#c58fd8"], sun:"#fff0dc",
  R:66, spawn:{x:0,z:34,yaw:Math.PI}, gateSpawn:{x:0,z:-44,yaw:0},
+ hello:"Welcome to Squish Village! Walk anywhere you like. Swipe to look around!",
+ map:function(m,sc,o){
+  ctx.fillStyle="#8fd39a"; ctx.beginPath(); ctx.arc(o[0],o[1],70*sc,0,7); ctx.fill();
+  ctx.strokeStyle="#ffd9e6"; ctx.lineWidth=4.5*sc; ctx.beginPath(); ctx.arc(o[0],o[1],29.7*sc,0,7); ctx.stroke();
+  ctx.fillStyle="#ffd9e6"; ctx.beginPath(); ctx.arc(o[0],o[1],11*sc,0,7); ctx.fill();
+  ctx.lineWidth=4.4*sc; ctx.beginPath(); ctx.moveTo(o[0],o[1]-58*sc); ctx.lineTo(o[0],o[1]+28*sc); ctx.moveTo(o[0]-28*sc,o[1]); ctx.lineTo(o[0]+28*sc,o[1]); ctx.stroke();
+ },
  build:function(S,L){
   const R=66;
   /* the floating island */
@@ -379,7 +386,7 @@ T3_THEME[0]={
     mm.makeTranslation(x,0.18,z); fb.setMatrixAt(n,mm); fb.setColorAt(n,col.setStyle(["#ff8ec0","#ffffff","#c9a7ff","#ffd470","#ff6fb5"][i%5])); n++}
   fb.count=n; S.add(fb);
   /* the star gate */
-  t3Gate(S,L,0,-56,WORLDS[0].tint);
+  t3Gate(S,L,0,-56,WORLDS[0].tint,0);
   /* the dress-up mirror in front of the boutique */
   {const a=292*Math.PI/180, x=Math.sin(a)*35.2, z=Math.cos(a)*35.2; t3Mirror(S,L,x,z,a+Math.PI)}
   /* where everyone stands */
@@ -392,6 +399,175 @@ T3_THEME[0]={
   L.item={x:steps[6].x,y:steps[6].top+0.7,z:steps[6].z};
  }
 };
+/* ---------------- Frosty Peaks: a snowy valley with the lodge ---------------- */
+function t3SnowTex(){
+  const tx=t3Canvas(512,512,function(g,w,h){
+    g.fillStyle="#f3f7ff"; g.fillRect(0,0,w,h); const R=t3Rng(11);
+    for(let i=0;i<1800;i++){g.fillStyle=R()<0.6?"rgba(150,185,235,.16)":"rgba(255,255,255,.9)"; g.beginPath(); g.ellipse(R()*w,R()*h,2+R()*7,1+R()*3,R()*3,0,7); g.fill()}
+    for(let i=0;i<160;i++){g.fillStyle="rgba(200,230,255,.9)"; g.fillRect(R()*w,R()*h,1.5,1.5)}
+  }); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; return tx;
+}
+function t3Pine(S,L,x,z,s){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s);
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.26,1.4,8),t3Mat("#7a5238")); tr.position.y=0.7; tr.castShadow=true; g.add(tr);
+  const gm=t3Mat("#2f6f5e",{flatShading:true,roughness:0.9}), sm=t3Mat("#ffffff",{flatShading:true,roughness:0.85});
+  [[1.7,1.9,1.4],[1.35,1.6,2.5],[0.95,1.4,3.5]].forEach(function(c){
+    const m=new THREE.Mesh(new THREE.ConeGeometry(c[0],c[1],8),gm); m.position.y=c[2]; m.castShadow=true; g.add(m);
+    const sn=new THREE.Mesh(new THREE.ConeGeometry(c[0]*0.62,c[1]*0.5,8),sm); sn.position.y=c[2]+c[1]*0.27; g.add(sn)});
+  S.add(g); t3Col({x:x,z:z,r:0.35*s,top:99,bot:0});
+}
+function t3Snowman(S,L,x,z,a){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=a;
+  const w=t3Mat("#ffffff",{roughness:0.9});
+  [[0.75,0.7],[0.55,1.75],[0.4,2.55]].forEach(function(b){const m=new THREE.Mesh(new THREE.SphereGeometry(b[0],20,14),w); m.position.y=b[1]; m.castShadow=true; g.add(m)});
+  const c=t3Mat("#2a1d33");
+  [-0.14,0.14].forEach(function(dx){const e=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,6),c); e.position.set(dx,2.65,0.36); g.add(e)});
+  const n=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.42,10),t3Mat("#ff8a3c")); n.rotation.x=Math.PI/2; n.position.set(0,2.55,0.55); g.add(n);
+  const h=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.3,0.45,16),t3Mat("#6b3f8f")); h.position.y=3.05; g.add(h);
+  const hb=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,0.06,18),t3Mat("#6b3f8f")); hb.position.y=2.85; g.add(hb);
+  const sc=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.1,8,20),t3Mat("#ff5aa8")); sc.rotation.x=Math.PI/2; sc.position.y=2.2; g.add(sc);
+  S.add(g); t3Col({x:x,z:z,r:0.8,top:99,bot:0});
+}
+function t3LogTex(){
+  const tx=t3Canvas(256,256,function(g){for(let i=0;i<8;i++){const y=i*32; const gr=g.createLinearGradient(0,y,0,y+32);
+    gr.addColorStop(0,"#b07a52");gr.addColorStop(.5,"#8f5a3a");gr.addColorStop(1,"#6b402a");g.fillStyle=gr;g.fillRect(0,y,256,32);
+    g.fillStyle="rgba(255,230,200,.15)";g.fillRect(0,y+4,256,3)}});
+  tx.wrapS=tx.wrapT=THREE.RepeatWrapping; return tx;
+}
+function t3Cabin(S,L,o){
+  const g=new THREE.Group(); g.position.set(o.x,0,o.z); g.rotation.y=o.a||0;
+  const lt=T3.logTex||(T3.logTex=t3LogTex()), lm=new THREE.MeshStandardMaterial({map:lt,roughness:0.85});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(o.w,o.h,o.d),lm); body.position.y=o.h/2; body.castShadow=body.receiveShadow=true; g.add(body); L.solid.push(body);
+  const ang=0.62, hs=o.d/2+0.55, sw=hs/Math.cos(ang), wood=t3Mat("#6b402a"), snow=t3Mat("#ffffff",{roughness:0.8});
+  [-1,1].forEach(function(sd){
+    const r=new THREE.Mesh(new THREE.BoxGeometry(o.w+1.0,0.32,sw),[wood,wood,snow,wood,wood,wood]);
+    r.position.set(0,o.h+hs/2*Math.tan(ang),sd*hs/2); r.rotation.x=sd*ang; r.castShadow=true; g.add(r); L.solid.push(r)});
+  const tri=new THREE.Shape(); tri.moveTo(-o.d/2,0); tri.lineTo(o.d/2,0); tri.lineTo(0,o.d/2*Math.tan(ang)); tri.closePath();
+  [-1,1].forEach(function(sd){const m=new THREE.Mesh(new THREE.ShapeGeometry(tri),t3Mat("#8f5a3a",{side:THREE.DoubleSide})); m.rotation.y=Math.PI/2; m.position.set(sd*o.w/2,o.h,0); g.add(m)});
+  const ch=new THREE.Mesh(new THREE.BoxGeometry(0.9,2.6,0.9),t3Mat("#9a8fa8",{roughness:1})); ch.position.set(o.w*0.28,o.h+1.2,-o.d*0.18); ch.castShadow=true; g.add(ch);
+  const cs=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.25,1.0),snow); cs.position.set(o.w*0.28,o.h+2.55,-o.d*0.18); g.add(cs);
+  const win=t3Mat("#ffe7a8",{emissive:"#ffb347",emissiveIntensity:0.9,roughness:0.3}), fr=t3Mat("#ffffff");
+  function wnd(x,y,z,ry){const f=new THREE.Mesh(new THREE.PlaneGeometry(1.15,1.15),fr); f.position.set(x,y,z); f.rotation.y=ry; g.add(f);
+    const p=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.95),win); p.position.set(x,y,z); p.rotation.y=ry; p.translateZ(0.01); g.add(p);
+    const c1=new THREE.Mesh(new THREE.PlaneGeometry(0.08,0.95),fr); c1.position.set(x,y,z); c1.rotation.y=ry; c1.translateZ(0.02); g.add(c1);
+    const sl=new THREE.Mesh(new THREE.BoxGeometry(1.3,0.16,0.3),snow); sl.position.set(x,y-0.62,z); sl.rotation.y=ry; sl.translateZ(0.1); g.add(sl)}
+  const fz=o.d/2+0.01;
+  wnd(-o.w/2+1.2,1.8,fz,0); wnd(o.w/2-1.2,1.8,fz,0); if(o.w>9){wnd(-o.w/2+3.2,1.8,fz,0); wnd(o.w/2-3.2,1.8,fz,0)}
+  wnd(o.w/2+0.01,1.8,0,Math.PI/2); wnd(-o.w/2-0.01,1.8,0,-Math.PI/2);
+  const door=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.2),t3Mat("#5a3420")); door.position.set(0,1.1,fz); g.add(door);
+  const wr=new THREE.Mesh(new THREE.TorusGeometry(0.32,0.09,8,18),t3Mat("#2f8f5e")); wr.position.set(0,1.75,fz+0.05); g.add(wr);
+  const bw=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,6),t3Mat("#ff3f6a")); bw.position.set(0,1.45,fz+0.1); g.add(bw);
+  if(o.porch){
+    const deck=new THREE.Mesh(new THREE.BoxGeometry(o.w,0.4,2.8),t3Mat("#9a6a46")); deck.position.set(0,0.2,o.d/2+1.4); deck.receiveShadow=deck.castShadow=true; g.add(deck);
+    [-o.w/2+0.3,o.w/2-0.3,-1.2,1.2].forEach(function(x){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,2.6,8),wood); p.position.set(x,1.5,o.d/2+2.6); p.castShadow=true; g.add(p)});
+    const pr=new THREE.Mesh(new THREE.BoxGeometry(o.w+0.4,0.25,3.2),[wood,wood,snow,wood,wood,wood]); pr.position.set(0,2.85,o.d/2+1.5); pr.rotation.x=0.12; pr.castShadow=true; g.add(pr);
+    [-2.2,2.2].forEach(function(x){const l=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,8),t3Mat("#fff3c4",{emissive:"#ffb347",emissiveIntensity:1.6})); l.position.set(x,2.4,o.d/2+2.55); g.add(l)});
+    const pl=new THREE.PointLight("#ffb347",14,14,1.6); pl.position.set(0,2.2,o.d/2+2); g.add(pl);
+    const sg=t3Label(o.sign||"LODGE","#ffe7a8"); sg.position.set(0,o.h+o.d/2*Math.tan(ang)+1.2,o.d/2); sg.scale.set(4.2,0.8,1); g.add(sg);
+  }
+  /* chimney smoke */
+  const sm=[]; const st=T3.puff||(T3.puff=t3Canvas(64,64,function(g2){const r=g2.createRadialGradient(32,32,2,32,32,30);r.addColorStop(0,"rgba(255,255,255,.85)");r.addColorStop(1,"rgba(255,255,255,0)");g2.fillStyle=r;g2.fillRect(0,0,64,64)}));
+  for(let i=0;i<5;i++){const p=t3Sprite(st,1,1,0.5); p.material.alphaTest=0; p.material.depthWrite=false; p.material.transparent=true; g.add(p); sm.push(p)}
+  L.anim.push(function(tt){sm.forEach(function(p,i){const q=(tt*0.25+i/5)%1; p.position.set(o.w*0.28+Math.sin(q*6+i)*0.4,o.h+2.8+q*4,-o.d*0.18); const k=0.8+q*2; p.scale.set(k,k,1); p.material.opacity=0.75*(1-q)})});
+  S.add(g);
+  t3Col({x:o.x,z:o.z,hw:o.w/2+0.2,hd:o.d/2+0.2,a:o.a||0,top:99,bot:0});
+  if(o.porch){const ca=Math.cos(o.a||0),sa=Math.sin(o.a||0),lz=o.d/2+1.4; t3Col({x:o.x+sa*lz,z:o.z+ca*lz,hw:o.w/2,hd:1.4,a:o.a||0,top:0.4,bot:0})}
+  L.mapHouses.push({x:o.x,z:o.z,w:o.w,d:o.d,a:o.a||0,c:"#b07a52"});
+}
+function t3IcePillar(S,L,x,y,z,r){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r*1.08,y,6),new THREE.MeshStandardMaterial({color:"#cdefff",emissive:"#8fd0ff",emissiveIntensity:0.25,roughness:0.1,metalness:0.1,transparent:true,opacity:0.9,flatShading:true}));
+  m.position.set(x,y/2,z); m.castShadow=true; S.add(m); L.solid.push(m);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(r*1.02,r*1.02,0.18,6),t3Mat("#ffffff")); cap.position.set(x,y+0.05,z); S.add(cap);
+  return t3Col({x:x,z:z,r:r*0.95,top:y+0.14,bot:0});
+}
+T3_THEME[5]={
+ name:"FROSTY PEAKS",
+ sky:["#6f8ee8","#b9c8f4","#ffd6e6","#fff0f4"], fog:"#e3e8fb", hemi:["#f2f6ff","#9fb0d8"], sun:"#fff2e2",
+ R:66, spawn:{x:0,z:36,yaw:Math.PI}, gateSpawn:{x:0,z:-46,yaw:0}, ice:{x:0,z:-2,r:12.5},
+ hello:"Welcome to Frosty Peaks! The pond is real ice, so you'll slide. Swipe to look around!",
+ map:function(m,sc,o){
+  ctx.fillStyle="#f3f7ff"; ctx.beginPath(); ctx.arc(o[0],o[1],70*sc,0,7); ctx.fill();
+  const p=m(0,-2); ctx.fillStyle="#bfe6ff"; ctx.beginPath(); ctx.arc(p[0],p[1],12.5*sc,0,7); ctx.fill();
+  ctx.strokeStyle="#d8cde6"; ctx.lineWidth=3.6*sc; ctx.beginPath(); ctx.arc(p[0],p[1],16*sc,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(o[0],o[1]+36*sc); ctx.lineTo(o[0],o[1]+18*sc); ctx.moveTo(o[0],o[1]-18*sc); ctx.lineTo(o[0],o[1]-54*sc); ctx.stroke();
+ },
+ build:function(S,L){
+  const R=66;
+  const st=t3SnowTex(); st.repeat.set(14,14);
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(400,72),new THREE.MeshStandardMaterial({map:st,roughness:0.9}));
+  ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; S.add(ground);
+  /* mountains all round */
+  const RR=t3Rng(55), mw=t3Mat("#f6f8ff",{flatShading:true,roughness:0.9}), mb=t3Mat("#a9b8e6",{flatShading:true,roughness:1});
+  for(let i=0;i<22;i++){const a=i/22*6.283+RR()*0.2, d=120+RR()*90, h=50+RR()*70, r=40+RR()*30;
+    const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,7),i%3?mw:mb); m.position.set(Math.sin(a)*d,h/2-2,Math.cos(a)*d); m.rotation.y=RR()*3; S.add(m);
+    const cap=new THREE.Mesh(new THREE.ConeGeometry(r*0.42,h*0.42,7),mw); cap.position.set(m.position.x,h*0.79-2,m.position.z); cap.rotation.y=m.rotation.y; S.add(cap)}
+  /* snowbank edge */
+  const bank=new THREE.Mesh(new THREE.TorusGeometry(R+3,2.2,10,90),t3Mat("#ffffff",{roughness:0.95})); bank.rotation.x=Math.PI/2; bank.scale.z=0.55; S.add(bank);
+  /* the frozen pond */
+  const it=t3Canvas(512,512,function(g){g.fillStyle="#cfeeff";g.fillRect(0,0,512,512);const R2=t3Rng(9);
+    for(let i=0;i<70;i++){g.strokeStyle="rgba(255,255,255,"+(0.3+R2()*0.4)+")";g.lineWidth=1+R2()*2;g.beginPath();const cx=R2()*512,cy=R2()*512,rr=40+R2()*160,a0=R2()*6;g.arc(cx,cy,rr,a0,a0+0.6+R2());g.stroke()}
+    for(let i=0;i<40;i++){g.fillStyle="rgba(160,210,255,.35)";g.beginPath();g.arc(R2()*512,R2()*512,8+R2()*30,0,7);g.fill()}});
+  const pond=new THREE.Mesh(new THREE.CircleGeometry(12.5,48),new THREE.MeshStandardMaterial({map:it,roughness:0.06,metalness:0.15,emissive:"#9fd8ff",emissiveIntensity:0.12}));
+  pond.rotation.x=-Math.PI/2; pond.position.set(0,0.03,-2); pond.receiveShadow=true; S.add(pond);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(12.9,0.45,8,60),t3Mat("#ffffff")); rim.rotation.x=Math.PI/2; rim.scale.z=0.5; rim.position.set(0,0.05,-2); S.add(rim);
+  /* trodden paths */
+  const pt=t3Canvas(128,128,function(g){g.fillStyle="#e6def0";g.fillRect(0,0,128,128);const R2=t3Rng(2);for(let i=0;i<120;i++){g.fillStyle="rgba(255,255,255,.7)";g.beginPath();g.ellipse(R2()*128,R2()*128,4,2.5,R2()*3,0,7);g.fill()}});
+  pt.wrapS=pt.wrapT=THREE.RepeatWrapping;
+  const ring=new THREE.Mesh(new THREE.RingGeometry(14.6,17.4,80),new THREE.MeshStandardMaterial({map:pt,roughness:0.95})); pt.repeat.set(10,10);
+  ring.rotation.x=-Math.PI/2; ring.position.set(0,0.025,-2); ring.receiveShadow=true; S.add(ring);
+  [[0,26,20],[0,-36,36]].forEach(function(r){const t2=pt.clone(); t2.needsUpdate=true; t2.repeat.set(1.2,r[2]/4);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(3.6,r[2]),new THREE.MeshStandardMaterial({map:t2,roughness:0.95})); m.rotation.x=-Math.PI/2; m.position.set(r[0],0.028,r[1]); m.receiveShadow=true; S.add(m)});
+  /* the lodge and chalets */
+  const la=300*Math.PI/180; t3Cabin(S,L,{x:Math.sin(la)*38,z:Math.cos(la)*38,a:la+Math.PI,w:12,d:9,h:5.0,porch:true,sign:"FROSTY LODGE"});
+  [[30,"#ff8ec0"],[75],[118],[160,0,1],[205],[250,"#7cb2f0"]].forEach(function(c,i){const a=c[0]*Math.PI/180, d=40;
+    if(c[2]) t3House(S,L,{x:Math.sin(a)*d,z:Math.cos(a)*d,a:a+Math.PI,w:7,d:6,h:3.6,body:"#c99a74",roof:"#ffffff",trim:"#ffffff",flat:true,door:"#5a3420"});
+    else t3Cabin(S,L,{x:Math.sin(a)*d,z:Math.cos(a)*d,a:a+Math.PI,w:6.5,d:5.5,h:3.6})});
+  {const a=160*Math.PI/180, d=35.4, x=Math.sin(a)*d, z=Math.cos(a)*d, sx=Math.cos(a), sz=-Math.sin(a);
+   t3Crate(S,x+sx*2.6,0,z+sz*2.6,1.2,"#cdefff"); t3Crate(S,x+sx*1.1,0,z+sz*1.1,1.2,"#ffffff"); t3Crate(S,x+sx*1.1,1.2,z+sz*1.1,1.2,"#cdefff");}
+  /* igloo */
+  {const g=new THREE.Group(); g.position.set(-26,0,16); g.rotation.y=0.9;
+   const ig=new THREE.Mesh(new THREE.SphereGeometry(3,24,14,0,6.283,0,Math.PI/2),t3Mat("#f4f9ff",{roughness:0.6})); ig.castShadow=true; g.add(ig); L.solid.push(ig);
+   const tn=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,2,16,1,false,0,Math.PI),t3Mat("#f4f9ff")); tn.rotation.x=Math.PI/2; tn.rotation.z=Math.PI/2; tn.position.set(0,0,3); g.add(tn);
+   const dk=new THREE.Mesh(new THREE.CircleGeometry(0.95,16,0,Math.PI),t3Mat("#3a4a7a")); dk.position.set(0,0.02,4.01); g.add(dk);
+   for(let i=0;i<5;i++){const l=new THREE.Mesh(new THREE.TorusGeometry(3.01-i*0.15,0.03,4,40,Math.PI),t3Mat("#d6e6ff")); l.position.y=i*0.6; l.scale.set(1,1,1); l.rotation.x=0; g.add(l)}
+   S.add(g); t3Col({x:-26,z:16,r:3.2,top:99,bot:0}); L.mapHouses.push({x:-26,z:16,w:6,d:6,a:0,c:"#ffffff",round:true})}
+  /* snowmen */
+  [[10,22,0.4],[-14,-22,2.2],[24,-34,3.5],[-36,-4,1.4]].forEach(function(s){t3Snowman(S,L,s[0],s[1],s[2])});
+  /* ice pillars up to the pearl necklace */
+  const cx=24, cz=-16, steps=[];
+  for(let i=0;i<7;i++){const a=2.2+i*0.92, r=i===6?2.2:1.6; steps.push(t3IcePillar(S,L,cx+Math.sin(a)*6.4,1.0+i*1.08,cz+Math.cos(a)*6.4,r))}
+  L.steps=steps;
+  /* pine forest */
+  const TR=t3Rng(8); let placed=0, tries=0;
+  while(placed<70&&tries<1400){tries++; const a=TR()*6.283, d=17+TR()*(R-18), x=Math.sin(a)*d, z=Math.cos(a)*d;
+    if(Math.abs(x)<3.5&&(z>14||z<-17))continue; if(t3Blocked(x,z,2.4))continue; if(Math.hypot(x-cx,z-cz)<9.5)continue; if(Math.hypot(x,z+2)<18)continue;
+    t3Pine(S,L,x,z,0.85+TR()*0.7); placed++}
+  for(let i=0;i<14;i++){const a=i/14*6.283+0.1, d=i%2?19:30, x=Math.sin(a)*d, z=Math.cos(a)*d-2; if(!t3Blocked(x,z,1))t3Lamp(S,x,z)}
+  /* ski lift on the far slope */
+  {const g=new THREE.Group(); const p0=new THREE.Vector3(30,0,-58), p1=new THREE.Vector3(95,40,-150);
+   for(let i=0;i<=5;i++){const q=i/5, x=p0.x+(p1.x-p0.x)*q, z=p0.z+(p1.z-p0.z)*q, y=p0.y+(p1.y-p0.y)*q;
+     const tw=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.5,9,8),t3Mat("#7d6b9e")); tw.position.set(x,y+4.5,z); g.add(tw)}
+   const chairs=[]; for(let i=0;i<10;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.9,0.9),t3Mat(["#ff5aa8","#5fc8ff","#ffd23f"][i%3])); g.add(c); chairs.push(c)}
+   S.add(g); L.anim.push(function(tt){chairs.forEach(function(c,i){const q=((tt*0.02)+i/10)%1; c.position.set(p0.x+(p1.x-p0.x)*q,p0.y+(p1.y-p0.y)*q+7.5,p0.z+(p1.z-p0.z)*q)})})}
+  /* falling snow */
+  const SN=700, sg=new THREE.BufferGeometry(), sp=new Float32Array(SN*3), R3n=t3Rng(4);
+  for(let i=0;i<SN;i++){sp[i*3]=(R3n()-0.5)*60;sp[i*3+1]=R3n()*24;sp[i*3+2]=(R3n()-0.5)*60}
+  sg.setAttribute("position",new THREE.BufferAttribute(sp,3));
+  const flake=t3Canvas(32,32,function(g){const r=g.createRadialGradient(16,16,1,16,16,15);r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,32,32)});
+  const snow=new THREE.Points(sg,new THREE.PointsMaterial({size:0.18,map:flake,transparent:true,depthWrite:false})); snow.frustumCulled=false; S.add(snow);
+  L.anim.push(function(tt,dt){const P=T3.P; if(!P)return; for(let i=0;i<SN;i++){let y=sp[i*3+1]-dt*(1.2+(i%5)*0.25); if(y<0)y+=24; sp[i*3+1]=y; sp[i*3]+=Math.sin(tt*0.7+i)*dt*0.3}
+    snow.position.set(Math.round(P.x/60)*60,0,Math.round(P.z/60)*60); sg.attributes.position.needsUpdate=true;
+    /* wrap flakes round her so it always snows where she is */
+    for(let i=0;i<SN;i+=1){const wx=sp[i*3]+snow.position.x-P.x, wz=sp[i*3+2]+snow.position.z-P.z; if(wx>30)sp[i*3]-=60; if(wx<-30)sp[i*3]+=60; if(wz>30)sp[i*3+2]-=60; if(wz<-30)sp[i*3+2]+=60}});
+  t3Gate(S,L,0,-58,WORLDS[5].tint,5);
+  {const a=250*Math.PI/180, x=Math.sin(a)*34.6, z=Math.cos(a)*34.6; t3Mirror(S,L,x,z,a+Math.PI)}
+  const pa=la, pd=29.5; L.pal={x:Math.sin(pa)*pd,z:Math.cos(pa)*pd}; L.buddy={x:7,z:14};
+  const ra=160*Math.PI/180;
+  L.sq=[{x:0,y:0.55,z:-2},{x:steps[3].x,y:steps[3].top+0.55,z:steps[3].z},{x:Math.sin(ra)*40,y:3.6+0.55,z:Math.cos(ra)*40},
+        {x:-31,y:0.55,z:20},{x:-40,y:0.55,z:-36}];
+  L.item={x:steps[6].x,y:steps[6].top+0.7,z:steps[6].z};
+ }
+};
 function t3Blocked(x,z,pad){
   const C=T3.L.cols;
   for(let i=0;i<C.length;i++){const c=C[i];
@@ -400,7 +576,7 @@ function t3Blocked(x,z,pad){
       if(Math.abs(lx)<c.hw+pad&&Math.abs(lz)<c.hd+pad)return true}}
   return false;
 }
-function t3Gate(S,L,x,z,tint){
+function t3Gate(S,L,x,z,tint,w){
   const g=new THREE.Group(); g.position.set(x,0,z);
   const gold=t3Mat("#ffd470",{metalness:0.55,roughness:0.28,emissive:"#ff9ec8",emissiveIntensity:0.18});
   const ring=new THREE.Mesh(new THREE.TorusGeometry(3.4,0.42,18,64),gold); ring.position.y=4.1; ring.castShadow=true; g.add(ring);
@@ -414,7 +590,7 @@ function t3Gate(S,L,x,z,tint){
   for(let i=0;i<7;i++){const a=Math.PI*0.08+i*(Math.PI*0.84/6);
     const s=t3Sprite(t3Canvas(64,64,function(g2){star(32,32,26,"#ffffff")}),0.7,0.7,0.5);
     s.position.set(Math.cos(a)*4.4,4.1+Math.sin(a)*4.4,0); g.add(s); stars.push(s)}
-  const lab=t3Label("PLAY  ·  "+WORLDS[0].kind,"#ffffff"); lab.position.set(0,9.4,0); lab.scale.set(3.6,0.68,1); g.add(lab);
+  const lab=t3Label("PLAY  ·  "+WORLDS[w].kind,"#ffffff"); lab.position.set(0,9.4,0); lab.scale.set(3.6,0.68,1); g.add(lab);
   S.add(g);
   L.anim.push(function(tt){mat.uniforms.tm.value=tt; ring2.rotation.z=tt*0.4;
     const won=stagesWon(world); stars.forEach(function(s,i){s.material.color.set(i<won?"#ffd23f":"#9c8cc4"); const k=0.7+(i<won?Math.sin(tt*3+i)*0.08:0); s.scale.set(k,k,1)})});
@@ -498,7 +674,7 @@ function goTown3D(w){
   T3.camYaw=sp.yaw; T3.camPitch=0.24; T3.camDist=5.4; T3.idle=0; T3.last=performance.now(); T3.tt=0; T3.land=0;
   JS.id=null; DR.id=null;
   if(!TST.seen["t"+w]){TST.seen["t"+w]=1; saveTown();
-    Z.talk={who:"buddy",text:"Welcome to Squish Village! Walk anywhere you like. Swipe to look around!"}}
+    Z.talk={who:"buddy",text:TH.hello||"Welcome! Walk anywhere you like. Swipe to look around!"}}
   checkTasks();
 }
 const goTown2D=goTown;
@@ -587,7 +763,11 @@ function t3Update(){
   } else T3.idle+=dt;
   const tgt=mag>0.08?top*Math.max(0.45,mag):0;
   P.spd+=(tgt-P.spd)*Math.min(1,dt*(tgt>P.spd?8:10));
-  P.x+=Math.sin(P.face)*P.spd*dt*(mag>0.08?1:1); P.z+=Math.cos(P.face)*P.spd*dt;
+  /* on ice you keep sliding where you were going */
+  const ice=T3_THEME[world].ice, onIce=ice&&P.y<0.08&&Math.hypot(P.x-ice.x,P.z-ice.z)<ice.r;
+  const wx=Math.sin(P.face)*P.spd, wz=Math.cos(P.face)*P.spd, kk=onIce?Math.min(1,dt*1.5):1;
+  P.vx=(P.vx||0)+(wx-(P.vx||0))*kk; P.vz=(P.vz||0)+(wz-(P.vz||0))*kk; P.onIce=onIce;
+  P.x+=P.vx*dt; P.z+=P.vz*dt;
   /* gravity and landing */
   const oldY=P.y;
   P.vy-=22*dt; P.y+=P.vy*dt;
@@ -731,10 +911,7 @@ function t3Minimap(){
   ctx.translate(cx,cy); ctx.rotate(Math.PI+T3.camYaw);
   function m(x,z){return [-(x-P.x)*sc,(z-P.z)*sc]}
   const o=m(0,0);
-  ctx.fillStyle="#8fd39a"; ctx.beginPath(); ctx.arc(o[0],o[1],T3_THEME[world].R*sc+4,0,7); ctx.fill();
-  ctx.strokeStyle="#ffd9e6"; ctx.lineWidth=4.5*sc; ctx.beginPath(); ctx.arc(o[0],o[1],29.7*sc,0,7); ctx.stroke();
-  ctx.fillStyle="#ffd9e6"; ctx.beginPath(); ctx.arc(o[0],o[1],11*sc,0,7); ctx.fill();
-  ctx.lineWidth=4.4*sc; ctx.beginPath(); ctx.moveTo(o[0],o[1]-58*sc); ctx.lineTo(o[0],o[1]+28*sc); ctx.moveTo(o[0]-28*sc,o[1]); ctx.lineTo(o[0]+28*sc,o[1]); ctx.stroke();
+  T3_THEME[world].map(m,sc,o);
   L.mapHouses.forEach(function(h){const p=m(h.x,h.z); ctx.save(); ctx.translate(p[0],p[1]); ctx.rotate(-h.a);
     ctx.fillStyle=h.c; ctx.strokeStyle="rgba(60,20,80,.5)"; ctx.lineWidth=1;
     if(h.round){ctx.beginPath();ctx.arc(0,0,h.w*sc*0.5,0,7);ctx.fill();ctx.stroke()} else {ctx.fillRect(-h.w*sc/2,-h.d*sc/2,h.w*sc,h.d*sc);ctx.strokeRect(-h.w*sc/2,-h.d*sc/2,h.w*sc,h.d*sc)}
