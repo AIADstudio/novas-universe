@@ -125,6 +125,7 @@
     if(scene!=="play") return "";
     const ty=WORLDS[world].type;
     if(ty==="platform") return "LEFT RIGHT  RUN      UP / SPACE  JUMP      E  POWER      Q  POWER 2      1-7  FRIEND";
+    if(ty==="race"&&M.r3) return "LEFT RIGHT  STEER      HOLD SPACE  DRIFT      E  ITEM      DOWN  BRAKE";
     if(ty==="race") return "LEFT RIGHT  STEER      UP  HOP      DOWN  SLOW      SPACE  ITEM";
     if(ty==="contest") return "UP DOWN  AIM      HOLD SPACE, LET GO  SHOOT";
     if(ty==="quest") return "ARROWS  MOVE      SPACE  POWER      H  CLUE      1-7  FRIEND";
