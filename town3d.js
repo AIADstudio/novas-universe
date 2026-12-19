@@ -257,11 +257,11 @@ function t3Cloud(S,L,x,y,z,r){
   return c;
 }
 function t3Lamp(S,x,z){
-  const p=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.1,2.6,8),t3Mat("#7d5aa8",{metalness:0.4,roughness:0.4}));
-  p.position.set(x,1.3,z); p.castShadow=true; S.add(p);
-  const b=new THREE.Mesh(new THREE.SphereGeometry(0.26,14,10),t3Mat("#fff6d0",{emissive:"#ffd98a",emissiveIntensity:1.4}));
-  b.position.set(x,2.75,z); S.add(b);
-  const c=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.25,8),t3Mat("#7d5aa8")); c.position.set(x,3.0,z); S.add(c);
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.08,2.3,8),t3Mat("#fff3fa",{metalness:0.2,roughness:0.4}));
+  p.position.set(x,1.15,z); p.castShadow=true; S.add(p);
+  const b=new THREE.Mesh(new THREE.SphereGeometry(0.22,14,10),t3Mat("#fff6d0",{emissive:"#ffd98a",emissiveIntensity:1.3}));
+  b.position.set(x,2.45,z); S.add(b);
+  const c=new THREE.Mesh(new THREE.ConeGeometry(0.27,0.22,10),t3Mat("#ff8ec0")); c.position.set(x,2.7,z); S.add(c);
 }
 function t3Crate(S,x,y,z,s,col){
   const m=new THREE.Mesh(new THREE.BoxGeometry(s,s,s),t3Mat(col));
@@ -434,7 +434,7 @@ function t3Mirror(S,L,x,z,a){
 }
 
 /* ---------------- hero, pet and friends as painted cut-outs ---------------- */
-const HPX=320,HPY=336,HPH=270,HPM=1.75;
+const HPX=320,HPY=336,HPH=270,HPM=1.9;
 function t3Cast(S,L,w){
   /* the hero: redrawn each frame so she turns and her wings flap */
   T3.hc=document.createElement("canvas"); T3.hc.width=HPX; T3.hc.height=HPY;
@@ -446,12 +446,12 @@ function t3Cast(S,L,w){
   /* pet */
   T3.pc=document.createElement("canvas"); T3.pc.width=T3.pc.height=192;
   T3.ptx=new THREE.CanvasTexture(T3.pc); T3.ptx.colorSpace=THREE.SRGBColorSpace;
-  T3.pet=t3Sprite(T3.ptx,0.95,0.95,0.02); S.add(T3.pet); T3.petKey="";
+  T3.pet=t3Sprite(T3.ptx,0.74,0.74,0.02); S.add(T3.pet); T3.petKey="";
   T3.pshadow=T3.shadow.clone(); T3.pshadow.scale.setScalar(0.6); S.add(T3.pshadow);
   /* the town's pal and the buddy hero */
   T3.palc=document.createElement("canvas"); T3.palc.width=T3.palc.height=256;
   T3.paltx=new THREE.CanvasTexture(T3.palc); T3.paltx.colorSpace=THREE.SRGBColorSpace;
-  T3.palS=t3Sprite(T3.paltx,1.55,1.55,0.02); T3.palS.position.set(L.pal.x,0,L.pal.z); S.add(T3.palS);
+  T3.palS=t3Sprite(T3.paltx,1.45,1.45,0.02); T3.palS.position.set(L.pal.x,0,L.pal.z); S.add(T3.palS);
   const ps=T3.shadow.clone(); ps.position.set(L.pal.x,0.04,L.pal.z); ps.scale.setScalar(0.9); S.add(ps);
   T3.bc=document.createElement("canvas"); T3.bc.width=HPX; T3.bc.height=HPY;
   T3.btx=new THREE.CanvasTexture(T3.bc); T3.btx.colorSpace=THREE.SRGBColorSpace;
@@ -495,7 +495,7 @@ function goTown3D(w){
   Z.L=townLayout(w);
   Z.talk=null; Z.carry=TST.q[w]===2; Z.near=null; Z.from=null; Z.cheer=0; Z.held={}; Z.touch={l:false,r:false};
   T3.P={x:sp.x,y:0,z:sp.z,vy:0,ground:true,jumps:0,yaw:sp.yaw,face:sp.yaw,spd:0,walk:0,petX:sp.x-Math.sin(sp.yaw)*1.6,petZ:sp.z-Math.cos(sp.yaw)*1.6,petY:0,petFace:1,petMv:false};
-  T3.camYaw=sp.yaw; T3.camPitch=0.3; T3.camDist=7; T3.idle=0; T3.last=performance.now(); T3.tt=0; T3.land=0;
+  T3.camYaw=sp.yaw; T3.camPitch=0.24; T3.camDist=5.4; T3.idle=0; T3.last=performance.now(); T3.tt=0; T3.land=0;
   JS.id=null; DR.id=null;
   if(!TST.seen["t"+w]){TST.seen["t"+w]=1; saveTown();
     Z.talk={who:"buddy",text:"Welcome to Squish Village! Walk anywhere you like. Swipe to look around!"}}
@@ -625,7 +625,7 @@ function t3Render(){
   const P=T3.P, L=T3.L, cam=T3.cam, tt=T3.tt;
   /* camera */
   const pitch=T3.camPitch, dist=T3.camDist;
-  const tx=P.x, ty=P.y+1.35, tz=P.z;
+  const tx=P.x, ty=P.y+1.3, tz=P.z;
   const dx=Math.sin(T3.camYaw)*Math.cos(pitch), dy=Math.sin(pitch), dz=Math.cos(T3.camYaw)*Math.cos(pitch);
   let d=dist;
   const o=new THREE.Vector3(tx,ty,tz), dir=new THREE.Vector3(-dx,dy,-dz);
