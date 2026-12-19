@@ -9,146 +9,186 @@
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Nova">
-<meta name="theme-color" content="#e6d4ff">
+<meta name="theme-color" content="#f1dcf6">
 <meta property="og:title" content="Nova's Universe">
 <meta property="og:description" content="Watch the story, play the game, wear the magic.">
-<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/ef6d2309-eaef-4856-acea-8416bd23437e.jpg">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/df367cd4-4115-49e2-a47b-f8dc77a20973.jpg">
+<link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/3e68f81c-be36-40dd-a2c1-5833f6cbc6e9.jpg" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/df367cd4-4115-49e2-a47b-f8dc77a20973.jpg" media="(min-aspect-ratio: 1/1)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --plum:#4b2363; --plum2:#7a4a94; --rose:#ff6fae; --gold:#ffc94d; --cream:#fff8f1;
-    --script:"Dancing Script",cursive; --round:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
-  }
+  :root{--plum:#4b2363;--plum2:#7a4a94;--rose:#ff6fae;--gold:#ffc94d;
+    --script:"Dancing Script",cursive;--round:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--round);color:var(--plum);background:var(--cream);overflow-x:hidden;-webkit-text-size-adjust:100%;line-height:1.5}
+  html,body{height:100%;overflow:hidden;background:#f6dff0}
+  body{font-family:var(--round);color:var(--plum);-webkit-text-size-adjust:100%}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:900px;margin:0 auto;padding:0 22px;position:relative}
-  .center{text-align:center}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-  .tw{position:absolute;width:14px;height:14px;background:#fff;pointer-events:none;z-index:1;
-    clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
-    animation:tw 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
-  .tw.g{background:var(--gold)} .tw.p{background:var(--rose)}
-  @keyframes tw{0%,100%{transform:scale(.4) rotate(0);opacity:.35}50%{transform:scale(1) rotate(20deg);opacity:1}}
-  @media (prefers-reduced-motion:reduce){.tw{animation:none}}
-
-  .sky{position:relative;padding:44px 0 26px;text-align:center;overflow:hidden;
-    background:
-      radial-gradient(40% 22% at 12% 22%,rgba(255,255,255,.95),transparent 70%),
-      radial-gradient(34% 18% at 88% 14%,rgba(255,255,255,.9),transparent 70%),
-      linear-gradient(180deg,#d9c6ff 0%,#f3d9ff 55%,#ffe3f0 100%)}
-  .hello{font-family:var(--script);font-size:26px;color:var(--plum2)}
-  h1{font-weight:700;font-size:clamp(50px,15vw,96px);line-height:.92;margin:4px 0 14px;
-    background:linear-gradient(180deg,#b04fd6 0%,#ff5fa8 60%,#ff8fb8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 10px 26px rgba(176,79,214,.35))}
-  .tag{font-size:18px;color:var(--plum2);max-width:440px;margin:0 auto}
-  .path{display:flex;justify-content:center;gap:10px;margin:22px 0 4px;flex-wrap:wrap}
-  .path a{display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:9px 16px 9px 9px;font-weight:600;font-size:15px;
-    box-shadow:0 6px 18px rgba(176,79,214,.18)}
-  .path b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;background:linear-gradient(180deg,#c37bff,#ff6fae)}
-
-  .chapter{position:relative;padding:30px 0 56px}
-  .wave{display:block;width:100%;height:46px}
-  .c1{background:linear-gradient(180deg,#ffe3f0 0%,#f4e9ff 100%)}
-  .c2{background:linear-gradient(180deg,#fff0f7 0%,#ffe1ef 100%)}
-  .c3{background:linear-gradient(180deg,#fff3ea 0%,#fff8f1 100%)}
-  .ribbon{display:inline-block;font-family:var(--script);font-size:24px;color:#fff;padding:4px 22px 6px;border-radius:99px;
-    background:linear-gradient(90deg,#c37bff,#ff6fae);box-shadow:0 6px 16px rgba(255,111,174,.35)}
-  h2{font-weight:700;font-size:clamp(34px,9.5vw,54px);line-height:1;margin:12px 0 10px}
-  .lead{font-size:18px;color:var(--plum2);max-width:600px;margin:0 auto}
-
-  .screen{margin:22px auto 0;border-radius:28px;padding:8px;background:linear-gradient(135deg,#fff,#ffd1e8 40%,#d9c2ff);
-    box-shadow:0 18px 50px rgba(123,56,170,.28)}
-  .screen video{display:block;width:100%;aspect-ratio:16/9;border-radius:22px;background:#2a1640;object-fit:cover}
-
-  .storybook{margin:30px 0 0;background:#fff;border-radius:30px;padding:26px 22px;box-shadow:0 12px 36px rgba(123,56,170,.14)}
-  .storybook p{font-size:18px;line-height:1.65}
-  .storybook p+p{margin-top:12px}
-  .storybook .first:first-letter{font-family:var(--script);float:left;font-size:64px;line-height:.85;padding:6px 8px 0 0;color:var(--rose)}
-  .who{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-  .who div{text-align:center}
-  .who img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 28px rgba(123,56,170,.22)}
-  .who strong{display:block;font-family:var(--script);font-size:28px;margin-top:8px;line-height:1.1}
-  .who span{font-size:14px;color:var(--plum2)}
-
-  h3{font-family:var(--script);font-size:34px;font-weight:700;margin:40px 0 2px}
-  .hint{font-size:14px;color:var(--plum2)}
-  .friends{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 22px 22px;margin:0 -22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .friends::-webkit-scrollbar{display:none}
-  .friend{flex:0 0 62%;max-width:240px;scroll-snap-align:center;text-align:center}
-  .friend img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 26px 26px;border:6px solid #fff;box-shadow:0 12px 30px rgba(123,56,170,.22)}
-  .friend strong{display:block;font-weight:600;font-size:18px;margin-top:10px}
-  .friend span{font-family:var(--script);font-size:20px;color:var(--rose)}
-  .shadows{margin-top:6px;font-size:16px;color:var(--plum2)}
-  .shadows em{font-style:normal;font-weight:600;color:var(--plum)}
-
-  .portal{margin:24px auto 0;max-width:640px;text-align:center}
-  .portal .arch{border-radius:999px 999px 34px 34px;overflow:hidden;border:8px solid #fff;box-shadow:0 18px 50px rgba(255,111,174,.3)}
-  .portal .arch img{width:100%;aspect-ratio:4/5;object-fit:cover}
-  .bubbles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 24px}
-  .bubbles span{background:#fff;border-radius:99px;padding:8px 14px;font-size:15px;font-weight:500;box-shadow:0 6px 16px rgba(255,111,174,.16)}
-  .play{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:0 46px;border-radius:99px;
-    font-weight:700;font-size:26px;color:#fff;letter-spacing:.5px;
-    background:linear-gradient(180deg,#ff9cc9 0%,#ff5fa8 55%,#e6418f 100%);box-shadow:0 8px 0 #c42f78,0 18px 36px rgba(230,65,143,.4)}
-  .play:active{transform:translateY(6px);box-shadow:0 2px 0 #c42f78,0 8px 18px rgba(230,65,143,.35)}
-  .play i{width:0;height:0;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
-  .small{font-size:14px;color:var(--plum2);margin-top:16px}
-
-  .closet{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
-  .closet img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 24px 24px;border:6px solid #fff;box-shadow:0 12px 30px rgba(214,120,80,.22);background:#fff}
-  .closet figcaption{font-family:var(--script);font-size:22px;margin-top:6px}
-  .art{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
-  .art img{width:100%;border-radius:24px;border:6px solid #fff;box-shadow:0 12px 30px rgba(214,120,80,.2)}
-  .art p{font-size:15px;color:var(--plum2);margin-top:6px}
-
-  footer{text-align:center;padding:26px 0 calc(44px + env(safe-area-inset-bottom));background:var(--cream)}
-  footer .sig{font-family:var(--script);font-size:30px;color:var(--rose)}
-  footer p{font-size:14px;color:var(--plum2)}
-
-  @media (min-width:760px){
-    .friend{flex-basis:200px}
-    .closet{grid-template-columns:repeat(4,1fr)}
-    .portal .arch{border-radius:200px 200px 34px 34px}
-    .portal .arch img{aspect-ratio:16/10}
-    .who{max-width:520px;margin-left:auto;margin-right:auto}
+  /* ---------- the world: one screen, art always covers it ---------- */
+  .world{position:fixed;inset:0;overflow:hidden}
+  .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:max(100vw,100vh*16/9);height:max(100vh,100vw*9/16)}
+  .art{position:absolute;inset:0;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/df367cd4-4115-49e2-a47b-f8dc77a20973.jpg) center/cover no-repeat;
+    animation:breathe 26s ease-in-out infinite alternate;transform-origin:50% 60%}
+  @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
+  @media (max-aspect-ratio:1/1){
+    .stage{width:max(100vw,100vh*9/16);height:max(100vh,100vw*16/9)}
+    .art{background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/3e68f81c-be36-40dd-a2c1-5833f6cbc6e9.jpg)}
   }
+
+  /* drifting clouds */
+  .cloud{position:absolute;height:9%;aspect-ratio:3/1;border-radius:999px;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.55) 60%,rgba(255,255,255,0));
+    filter:blur(6px);opacity:.75;animation:drift linear infinite}
+  .cloud.c1{top:6%;animation-duration:70s;animation-delay:-10s}
+  .cloud.c2{top:15%;height:7%;animation-duration:95s;animation-delay:-50s;opacity:.6}
+  .cloud.c3{top:3%;height:6%;animation-duration:120s;animation-delay:-80s;opacity:.55}
+  @keyframes drift{from{left:-30%}to{left:110%}}
+
+  /* star gate swirl */
+  .swirl{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+    background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,214,250,.9),rgba(255,255,255,0) 30%,rgba(210,180,255,.85) 55%,rgba(255,255,255,0) 75%,rgba(255,200,240,.9));
+    -webkit-mask:radial-gradient(circle,#000 35%,transparent 70%);mask:radial-gradient(circle,#000 35%,transparent 70%);
+    animation:spin 9s linear infinite;left:50%;top:49.5%;width:11%;aspect-ratio:1;translate:-50% -50%}
+  @keyframes spin{to{rotate:360deg}}
+  @media (max-aspect-ratio:1/1){.swirl{top:45.4%;width:21%}}
+
+  /* twinkles and rising sparkles */
+  .tw{position:absolute;width:12px;height:12px;background:#fff;pointer-events:none;
+    clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+    filter:drop-shadow(0 0 6px #fff);animation:tw 3.4s ease-in-out infinite}
+  .tw.g{background:var(--gold)} .tw.p{background:#ff9cc9}
+  @keyframes tw{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1) rotate(25deg);opacity:1}}
+  .rise{position:absolute;bottom:-4%;width:8px;height:8px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,#fff,rgba(255,190,230,.6) 60%,transparent);animation:rise linear infinite;opacity:0}
+  @keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-70vh) translateX(20px);opacity:0}}
+
+  /* places you can tap */
+  .spot{position:absolute;translate:-50% -50%;width:20%;aspect-ratio:1;border-radius:50%;
+    display:flex;align-items:flex-end;justify-content:center;z-index:2}
+  .spot .ring{position:absolute;inset:18%;border-radius:50%;border:3px solid rgba(255,255,255,.85);
+    box-shadow:0 0 24px 6px rgba(255,200,240,.7),inset 0 0 18px rgba(255,255,255,.6);animation:pulse 2.6s ease-in-out infinite}
+  .spot:nth-of-type(2) .ring{animation-delay:.9s} .spot:nth-of-type(3) .ring{animation-delay:1.7s}
+  @keyframes pulse{0%,100%{transform:scale(.92);opacity:.45}50%{transform:scale(1.05);opacity:1}}
+  .label{position:relative;transform:translateY(46%);display:flex;align-items:center;gap:8px;white-space:nowrap;
+    background:rgba(255,255,255,.93);border-radius:99px;padding:7px 16px 8px 8px;
+    box-shadow:0 8px 22px rgba(123,56,170,.28);transition:transform .15s}
+  .label i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-size:15px;
+    background:linear-gradient(180deg,#c37bff,#ff6fae)}
+  .label b{font-family:var(--script);font-size:24px;line-height:1;font-weight:700}
+  .spot:hover .label,.spot:focus-visible .label{transform:translateY(46%) scale(1.07)}
+  .spot:active .label{transform:translateY(46%) scale(.96)}
+  .s-watch{left:16.7%;top:66%} .s-play{left:50%;top:48%} .s-wear{left:84.5%;top:67%}
+  @media (max-aspect-ratio:1/1){
+    .spot{width:36%}
+    .s-watch{left:23%;top:66%} .s-play{left:50%;top:44%} .s-wear{left:75%;top:76%}
+    .label b{font-size:21px} .label{padding:6px 13px 7px 6px}
+  }
+
+  /* title on the sky */
+  .title{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top));text-align:center;pointer-events:none;z-index:3}
+  .title h1{font-weight:700;font-size:clamp(40px,9vw,76px);line-height:.95;
+    background:linear-gradient(180deg,#b04fd6 0%,#ff5fa8 65%,#ff8fb8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 8px 22px rgba(176,79,214,.35))}
+  .title p{font-family:var(--script);font-size:clamp(20px,4.6vw,28px);color:var(--plum);margin-top:4px;text-shadow:0 2px 10px #fff,0 0 2px #fff}
+
+  @media (prefers-reduced-motion:reduce){.art,.cloud,.swirl,.tw,.rise,.ring{animation:none}}
+
+  /* ---------- the pop-up pages ---------- */
+  .sheet{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(75,35,99,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    opacity:0;pointer-events:none;transition:opacity .3s}
+  .sheet.open{opacity:1;pointer-events:auto}
+  .panel{width:100%;max-width:880px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    border-radius:34px 34px 0 0;padding:26px 20px calc(30px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#fff7fb 0%,#f6ecff 100%);box-shadow:0 -20px 60px rgba(75,35,99,.3);
+    transform:translateY(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .sheet.open .panel{transform:none}
+  @media (min-width:900px){.sheet{align-items:center}.panel{border-radius:34px;max-height:88vh}}
+  .back{position:sticky;top:0;z-index:2;display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;
+    background:#fff;border-radius:99px;padding:10px 18px 10px 12px;font-weight:600;font-size:16px;
+    box-shadow:0 6px 18px rgba(123,56,170,.2)}
+  .back span{font-size:20px;line-height:1}
+  .center{text-align:center}
+  .ribbon{display:inline-block;font-family:var(--script);font-size:22px;color:#fff;padding:3px 20px 5px;border-radius:99px;
+    background:linear-gradient(90deg,#c37bff,#ff6fae);margin-top:8px}
+  h2{font-weight:700;font-size:clamp(32px,8vw,48px);line-height:1;margin:10px 0 8px}
+  .lead{font-size:17px;color:var(--plum2);max-width:560px;margin:0 auto}
+  .screen{margin:18px auto 0;border-radius:26px;padding:7px;background:linear-gradient(135deg,#fff,#ffd1e8 40%,#d9c2ff);box-shadow:0 14px 40px rgba(123,56,170,.25)}
+  .screen video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#2a1640;object-fit:cover}
+  .story{margin-top:20px;background:#fff;border-radius:26px;padding:22px 20px;box-shadow:0 10px 28px rgba(123,56,170,.12);font-size:17px;line-height:1.65}
+  .story p+p{margin-top:10px}
+  .story .first:first-letter{font-family:var(--script);float:left;font-size:58px;line-height:.85;padding:6px 8px 0 0;color:var(--rose)}
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px auto 0;max-width:460px;text-align:center}
+  .who img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 24px rgba(123,56,170,.2)}
+  .who strong{display:block;font-family:var(--script);font-size:26px;margin-top:6px}
+  .who span{font-size:14px;color:var(--plum2)}
+  h3{font-family:var(--script);font-size:32px;font-weight:700;margin:28px 0 0}
+  .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 20px 16px;margin:0 -20px;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .friend{flex:0 0 58%;max-width:210px;scroll-snap-align:center;text-align:center}
+  .friend img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 24px 24px;border:5px solid #fff;box-shadow:0 10px 24px rgba(123,56,170,.2)}
+  .friend span{display:block;font-family:var(--script);font-size:20px;color:var(--rose);margin-top:6px}
+  .helpers{font-size:15px;color:var(--plum2);margin-top:4px}
+  .helpers em{font-style:normal;font-weight:600;color:var(--plum)}
+  .portal{margin:20px auto 0;max-width:560px}
+  .portal .arch{border-radius:999px 999px 30px 30px;overflow:hidden;border:7px solid #fff;box-shadow:0 14px 40px rgba(255,111,174,.28)}
+  .portal .arch img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .bubbles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 22px}
+  .bubbles span{background:#fff;border-radius:99px;padding:7px 13px;font-size:15px;font-weight:500;box-shadow:0 6px 14px rgba(255,111,174,.15)}
+  .play{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:70px;padding:0 44px;border-radius:99px;
+    font-weight:700;font-size:25px;color:#fff;background:linear-gradient(180deg,#ff9cc9 0%,#ff5fa8 55%,#e6418f 100%);
+    box-shadow:0 8px 0 #c42f78,0 16px 32px rgba(230,65,143,.4)}
+  .play:active{transform:translateY(6px);box-shadow:0 2px 0 #c42f78}
+  .play i{width:0;height:0;border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+  .small{font-size:14px;color:var(--plum2);margin-top:14px}
+  .closet{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .closet img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 22px 22px;border:5px solid #fff;box-shadow:0 10px 24px rgba(214,120,80,.2);background:#fff}
+  .closet figcaption{font-family:var(--script);font-size:21px;margin-top:4px}
+  .artpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .artpair img{width:100%;border-radius:22px;border:5px solid #fff;box-shadow:0 10px 24px rgba(214,120,80,.18)}
+  .artpair p{font-size:14px;color:var(--plum2);margin-top:4px}
+  @media (min-width:760px){.closet{grid-template-columns:repeat(4,1fr)}.friend{flex-basis:180px}}
 </style>
 </head>
 <body>
 
-<div class="sky">
-  <i class="tw" style="left:8%;top:18%"></i><i class="tw g" style="left:84%;top:24%;animation-delay:.8s"></i>
-  <i class="tw p" style="left:20%;top:72%;animation-delay:1.6s"></i><i class="tw" style="left:74%;top:68%;animation-delay:2.2s"></i>
-  <i class="tw g" style="left:48%;top:7%;animation-delay:1.1s"></i>
-  <div class="wrap">
-    <div class="hello">Welcome to</div>
-    <h1>Nova's<br>Universe</h1>
-    <p class="tag">A magical story to watch, a game to play, and cozy clothes to wear.</p>
-    <div class="path">
-      <a href="#watch"><b>1</b>Watch</a>
-      <a href="#play"><b>2</b>Play</a>
-      <a href="#wear"><b>3</b>Wear</a>
-    </div>
+<div class="world" aria-label="Nova's world">
+  <div class="stage">
+    <div class="art"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <div class="swirl"></div>
+    <i class="tw" style="left:12%;top:24%"></i><i class="tw g" style="left:86%;top:20%;animation-delay:.9s"></i>
+    <i class="tw p" style="left:33%;top:12%;animation-delay:1.8s"></i><i class="tw" style="left:68%;top:30%;animation-delay:2.5s"></i>
+    <i class="tw g" style="left:44%;top:56%;animation-delay:.4s"></i><i class="tw p" style="left:60%;top:62%;animation-delay:1.3s"></i>
+    <i class="rise" style="left:20%;animation-duration:11s"></i><i class="rise" style="left:47%;animation-duration:14s;animation-delay:3s"></i>
+    <i class="rise" style="left:63%;animation-duration:12s;animation-delay:6s"></i><i class="rise" style="left:82%;animation-duration:15s;animation-delay:1.5s"></i>
+
+    <button class="spot s-watch" data-open="watch" aria-label="Watch the story"><span class="ring"></span><span class="label"><i>▶</i><b>Watch the story</b></span></button>
+    <button class="spot s-play" data-open="play" aria-label="Play the game"><span class="ring"></span><span class="label"><i>★</i><b>Play the game</b></span></button>
+    <button class="spot s-wear" data-open="wear" aria-label="Wear the magic"><span class="ring"></span><span class="label"><i>♥</i><b>Wear the magic</b></span></button>
   </div>
 </div>
 
-<section class="chapter c1" id="watch">
-  <div class="wrap center">
-    <span class="ribbon">Chapter one</span>
-    <h2>Watch the story</h2>
-    <p class="lead">The Star Charms have gone missing and the worlds are turning gray. Only Nova and her friends can bring the colors back.</p>
-    <div class="screen">
-      <video controls playsinline preload="metadata"
+<div class="title"><h1>Nova's Universe</h1><p>Tap a place to explore</p></div>
+
+<!-- 1. the story -->
+<section class="sheet" id="watch" aria-label="Watch the story">
+  <div class="panel">
+    <button class="back" data-close><span>‹</span>Back to the world</button>
+    <div class="center">
+      <span class="ribbon">The story</span>
+      <h2>The Star Charms</h2>
+      <p class="lead">The Star Charms have gone missing and the worlds are turning gray. Only Nova and her friends can bring the colors back.</p>
+      <div class="screen"><video id="trailer" controls playsinline preload="none"
         poster="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/ef6d2309-eaef-4856-acea-8416bd23437e.jpg"
-        src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/37bd8e6d-7d0d-4629-aee2-04269c267d22.mp4"></video>
+        src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/37bd8e6d-7d0d-4629-aee2-04269c267d22.mp4"></video></div>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="storybook">
+    <div class="story">
       <p class="first">Once upon a time, seven Star Charms lit the Star Gate that joins every world. Then lonely Queen Murkle, crowned when she was just a little girl, sent her Fizzlebugs to hide them in her gray cloud castle.</p>
       <p>Now brave Nova and her puppy Biscuit must gather six friends, one world at a time, and light the Star Gate again.</p>
       <div class="who">
@@ -157,26 +197,24 @@
       </div>
     </div>
     <h3 class="center">Meet the seven friends</h3>
-    <p class="hint center">Swipe to say hello</p>
-    <div class="friends">
-      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/b28efc99-5946-4449-9f72-83c2da8c65cc.jpg" alt="Nova and Biscuit"><strong>Nova &amp; Biscuit</strong><span>Squish Village</span></div>
-      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/5399bf0c-c02d-4e3b-870e-d4639d08215a.jpg" alt="Taffy and Love"><strong>Taffy &amp; Love</strong><span>Grand Prix</span></div>
-      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/6d65aeb0-3049-4000-aa13-3c9ddaef20d8.jpg" alt="Lumi and Clover"><strong>Lumi &amp; Clover</strong><span>Rainbow Pasture</span></div>
-      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/a972d96d-649a-4865-b373-8d609c4a975e.jpg" alt="Zuzu and Turbo"><strong>Zuzu &amp; Turbo</strong><span>Dream Arcade</span></div>
-      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/0bc738ad-8db7-4e4b-b725-2b78883e43b9.jpg" alt="Posie and Hazel"><strong>Posie &amp; Hazel</strong><span>Whisper Woods</span></div>
-      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/def63737-c289-4a23-9cb1-40a32d201944.jpg" alt="Mochi and Pearl"><strong>Mochi &amp; Pearl</strong><span>Frosty Peaks</span></div>
-      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/9b4f3a43-ade8-46e3-bd2d-8ee90e2f424d.jpg" alt="Sable and Luna"><strong>Sable &amp; Luna</strong><span>Aurora Skies</span></div>
+    <div class="row">
+      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/b28efc99-5946-4449-9f72-83c2da8c65cc.jpg" alt="Nova and Biscuit"><span>Squish Village</span></div>
+      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/5399bf0c-c02d-4e3b-870e-d4639d08215a.jpg" alt="Taffy and Love"><span>Grand Prix</span></div>
+      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/6d65aeb0-3049-4000-aa13-3c9ddaef20d8.jpg" alt="Lumi and Clover"><span>Rainbow Pasture</span></div>
+      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/a972d96d-649a-4865-b373-8d609c4a975e.jpg" alt="Zuzu and Turbo"><span>Dream Arcade</span></div>
+      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/0bc738ad-8db7-4e4b-b725-2b78883e43b9.jpg" alt="Posie and Hazel"><span>Whisper Woods</span></div>
+      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/def63737-c289-4a23-9cb1-40a32d201944.jpg" alt="Mochi and Pearl"><span>Frosty Peaks</span></div>
+      <div class="friend"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/9b4f3a43-ade8-46e3-bd2d-8ee90e2f424d.jpg" alt="Sable and Luna"><span>Aurora Skies</span></div>
     </div>
-    <p class="shadows center">And watch out for the queen's helpers: <em>Fizzlebugs, Grumblepuffs, Drizzlers, Crinkle Guards, Slumpstones</em> and the great moth <em>Hushwing</em>.</p>
+    <p class="helpers center">And watch out for the queen's helpers: <em>Fizzlebugs, Grumblepuffs, Drizzlers, Crinkle Guards, Slumpstones</em> and the great moth <em>Hushwing</em>.</p>
   </div>
 </section>
 
-<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" style="background:#f4e9ff"><path d="M0 24 C240 50 480 0 720 22 C960 44 1200 6 1440 24 L1440 46 L0 46Z" fill="#fff0f7"/></svg>
-
-<section class="chapter c2" id="play">
-  <i class="tw p" style="left:6%;top:12%"></i><i class="tw g" style="left:90%;top:30%;animation-delay:1.3s"></i>
-  <div class="wrap center">
-    <span class="ribbon">Chapter two</span>
+<!-- 2. the game -->
+<section class="sheet" id="play" aria-label="Play the game">
+  <div class="panel center">
+    <div style="text-align:left"><button class="back" data-close><span>‹</span>Back to the world</button></div>
+    <span class="ribbon">Through the Star Gate</span>
     <h2>Play the game</h2>
     <p class="lead">Step into Nova's world and help her friends in seven magical places.</p>
     <div class="portal">
@@ -188,11 +226,11 @@
   </div>
 </section>
 
-<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" style="background:#ffe1ef"><path d="M0 22 C300 2 520 44 760 24 C1000 4 1220 40 1440 20 L1440 46 L0 46Z" fill="#fff3ea"/></svg>
-
-<section class="chapter c3" id="wear">
-  <div class="wrap center">
-    <span class="ribbon">Chapter three</span>
+<!-- 3. the clothes -->
+<section class="sheet" id="wear" aria-label="Wear the magic">
+  <div class="panel center">
+    <div style="text-align:left"><button class="back" data-close><span>‹</span>Back to the world</button></div>
+    <span class="ribbon">Nova's boutique</span>
     <h2>Wear the magic</h2>
     <p class="lead">The Christmas collection: Nova and Biscuit on the front, all seven friends in their worlds on the back.</p>
     <div class="closet">
@@ -201,16 +239,30 @@
       <figure><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163407_326ad0a6-f01e-41fd-b822-42eea37a776f.png" alt="Sweater, front"><figcaption>Sweater, front</figcaption></figure>
       <figure><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163407_5ba5ff4c-535e-432c-b98f-b7937348c03a.png" alt="Sweater, back"><figcaption>Sweater, back</figcaption></figure>
     </div>
-    <div class="art">
+    <div class="artpair">
       <div><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/c148ab85-dcb5-4b84-97e7-1d5e2ee82cdd.jpg" alt="Front art"><p>The front</p></div>
       <div><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/8edbc298-ed49-41b5-a147-6532b7a0b531.jpg" alt="Back art"><p>The back</p></div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="sig">Made with love for Nova</div>
-  <p>Nova's Universe · 2026</p>
-</footer>
+<script>
+(function(){
+  var ids=["watch","play","wear"], vid=document.getElementById("trailer");
+  function show(){
+    var h=location.hash.slice(1);
+    ids.forEach(function(id){document.getElementById(id).classList.toggle("open",id===h)});
+    if(h!=="watch"&&vid&&!vid.paused)vid.pause();
+  }
+  document.querySelectorAll("[data-open]").forEach(function(b){
+    b.addEventListener("click",function(){location.hash=b.getAttribute("data-open")});
+  });
+  document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){location.hash="";})});
+  ids.forEach(function(id){var s=document.getElementById(id);
+    s.addEventListener("click",function(e){if(e.target===s)location.hash=""})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")location.hash=""});
+  window.addEventListener("hashchange",show); show();
+})();
+</script>
 </body>
 </html>
