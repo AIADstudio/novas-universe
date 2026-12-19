@@ -489,7 +489,7 @@ function t3PetDraw(){
 
 /* ---------------- entering the town ---------------- */
 function goTown3D(w){
-  world=w; scene="town"; fade=1; M={}; T3.on=true;
+  world=w; scene="town"; fade=1; M={}; T3.on=true; if(T3.cam){T3.cam.fov=58;T3.cam.updateProjectionMatrix()}
   if(T3.built!==w)t3World(w);
   const TH=T3_THEME[w], L=T3.L, fromGate=Z.from==="gate", sp=fromGate?TH.gateSpawn:TH.spawn;
   Z.L=townLayout(w);
@@ -552,9 +552,7 @@ function t3Speed(raw){
   /* slower phones: fewer pixels, then no soft shadows, so walking stays smooth */
   T3.fa=(T3.fa===undefined?raw:T3.fa*0.95+raw*0.05); T3.fn=(T3.fn||0)+1;
   if(T3.fn>150&&T3.fa>1/42&&T3.lvl<3){T3.lvl=(T3.lvl||0)+1; T3.fn=0;
-    if(T3.lvl===1){T3.q=Math.min(T3.q,1.15)}
-    if(T3.lvl===2){T3.r.shadowMap.enabled=false; T3.scene.traverse(function(o){if(o.material&&o.material.needsUpdate!==undefined)o.material.needsUpdate=true})}
-    if(T3.lvl===3){T3.q=0.85}
+    T3.q=Math.min(T3.q,[1.6,1.2,1.0,0.8][T3.lvl]);
     T3.r.setSize(Math.round(W*T3.q),Math.round(H*T3.q),false)}
 }
 function t3Update(){
