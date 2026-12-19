@@ -96,7 +96,7 @@ function drawWings(rx,ry,H,th,fl){
 /* ================= 360 SPIN STUDIO ================= */
 const SP={a:0,v:0.7,auto:true,drag:null,lastX:0,pw:null,idle:0,from:"boutique",next:0};
 const SP_L={x:110,y:438,r:32}, SP_R={x:540,y:438,r:32};
-const SP_P1={x:606,y:250,w:330,h:92}, SP_P2={x:606,y:356,w:330,h:92};
+const SP_P1={x:606,y:206,w:330,h:96}, SP_P2={x:606,y:318,w:330,h:96};
 const POWER_TXT={
  "Double Jump":"Two big jumps, one right after the other",
  "Heart Magnet":"Pulls every heart and star to her",
@@ -331,7 +331,8 @@ EXTRA.spin={
   /* side panel: name + powers */
   panel(590,92,356,372,26,.88);
   label(c.name.toUpperCase(),768,140,30,"#fff");
-  label("360° VIEW  ·  TAP A POWER",768,170,12,"#ffd9f2");
+  label("360° VIEW  ·  TAP A POWER",768,172,12,"#ffd9f2");
+  label("Swipe her to spin her around",768,444,12,"rgba(255,255,255,.7)");
   [[SP_P1,c.power,1],[SP_P2,c.power2,2]].forEach(function(q){const b=q[0], on=SP.pw&&SP.pw.k===q[2];
     ctx.save(); glow(b.x+b.w/2,b.y+b.h/2,b.w*0.55,c.tok,on?.5:.15);
     ctx.fillStyle=on?"rgba(255,111,181,.55)":"rgba(255,255,255,.1)"; rr(b.x,b.y,b.w,b.h,22); ctx.fill();
@@ -341,7 +342,7 @@ EXTRA.spin={
     label(q[1].toUpperCase(),b.x+76,b.y+38,19,"#fff","left");
     label(POWER_TXT[q[1]]||"",b.x+76,b.y+64,11.5,"#ffe3f5","left")});
   if(SP.pw){ctx.save();const a=Math.min(1,SP.pw.t/10,(SP.pw.dur-SP.pw.t)/12);ctx.globalAlpha=Math.max(0,a);
-    label(SP.pw.name.toUpperCase()+"!",330,130,34,GOLD);ctx.restore()}
+    label(SP.pw.name.toUpperCase()+"!",330,118,32,GOLD);ctx.restore()}
   tokenWheel();
   ctx.save(); ctx.fillStyle="rgba(28,12,52,.72)"; rr(BACK_BTN.x,BACK_BTN.y,BACK_BTN.w,BACK_BTN.h,14); ctx.fill(); ctx.restore();
   label("<  BACK",BACK_BTN.x+BACK_BTN.w/2,BACK_BTN.y+19,12,"#ffd9f2");
