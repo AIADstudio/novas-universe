@@ -1,7 +1,7 @@
 {
   "name": "Nova's Universe",
   "short_name": "Nova",
-  "start_url": "/",
+  "start_url": "/play.html",
   "scope": "/",
   "display": "fullscreen",
   "orientation": "landscape",

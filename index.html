@@ -2,54 +2,205 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nova's Universe</title>
+<meta name="description" content="Nova's Universe: the anime, the game and the merch. Seven heroes, seven worlds, one lonely gray queen.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nova">
 <meta name="theme-color" content="#0c0618">
-<meta name="claude:search" content="Nova's Universe: a gentle kids game with seven worlds, walkable towns, friends to help, a task book and a dress-up boutique.">
+<meta property="og:title" content="Nova's Universe">
+<meta property="og:description" content="Her anime, her game, her merch.">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/8edbc298-ed49-41b5-a147-6532b7a0b531.jpg">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;
-    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
-  html,body{width:100%;height:100%;overflow:hidden;background:#0c0618;
-    font-family:ui-rounded,"SF Pro Rounded",Avenir,"Trebuchet MS",system-ui,sans-serif;
-    touch-action:none;-webkit-text-size-adjust:none;overscroll-behavior:none}
-  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-  #turn{display:none;position:fixed;inset:0;z-index:5;background:#1a0b33;color:#ffd9f2;
-    flex-direction:column;align-items:center;justify-content:center;gap:28px;
-    font:800 22px ui-rounded,Avenir,sans-serif;text-align:center;padding:30px}
-  #turn .ph{width:62px;height:110px;border:6px solid #ff8fd0;border-radius:14px;
-    animation:spin 2.4s ease-in-out infinite}
-  @keyframes spin{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
-  @media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
-  canvas{display:block;touch-action:none;max-width:100%;max-height:100%;border-radius:16px;
-    box-shadow:0 34px 110px rgba(0,0,0,.75)}
+  :root{--bg:#0c0618;--deep:#1a0b33;--card:#24104a;--pink:#ff8fd0;--rose:#ff5fb4;--gold:#ffd36e;--lav:#c9b3ff;--ink:#fff3fb;--soft:#e7d6ff}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",Avenir,"Trebuchet MS",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%;overflow-x:hidden}
+  body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 78% 12%,#fff 60%,transparent),
+      radial-gradient(1.5px 1.5px at 42% 64%,#ffe6f6 60%,transparent),radial-gradient(1px 1px at 88% 58%,#fff 60%,transparent),
+      radial-gradient(1px 1px at 22% 82%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 64% 32%,#fff 60%,transparent),
+      radial-gradient(1px 1px at 6% 46%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 94% 88%,#ffe6f6 60%,transparent),
+      radial-gradient(120% 60% at 50% 0%,#3b1673 0%,transparent 60%),
+      radial-gradient(90% 50% at 100% 100%,#4a1450 0%,transparent 65%),var(--bg)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(12,6,24,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,143,208,.18)}
+  nav .wrap{display:flex;align-items:center;gap:10px;height:58px}
+  nav .logo{font-weight:900;font-size:17px;letter-spacing:.3px;margin-right:auto;
+    background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav a.tab{font-weight:800;font-size:14px;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--soft)}
+  nav a.tab:active{background:var(--pink);color:#2a0b3d}
+
+  header{padding:34px 0 22px;text-align:center}
+  .crown{font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--lav)}
+  h1{font-size:clamp(40px,12vw,84px);line-height:.95;font-weight:900;margin:10px 0 12px;
+    background:linear-gradient(180deg,#fff 0%,#ffd9f2 45%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 30px rgba(255,95,180,.45))}
+  header p{color:var(--soft);font-size:17px;max-width:520px;margin:0 auto}
+  .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+  .door{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4;background:var(--card);
+    box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,143,208,.25)}
+  .door img{width:100%;height:100%;object-fit:cover}
+  .door span{position:absolute;left:0;right:0;bottom:0;padding:26px 8px 12px;font-weight:900;font-size:clamp(15px,4.4vw,22px);
+    background:linear-gradient(transparent,rgba(12,6,24,.92))}
+  .door small{display:block;font-weight:700;font-size:11px;color:var(--pink);letter-spacing:1.5px;text-transform:uppercase}
+
+  section{padding:42px 0 18px}
+  .kicker{font-size:12px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--pink)}
+  h2{font-size:clamp(30px,8vw,48px);font-weight:900;margin:6px 0 14px;line-height:1.02}
+  .lead{color:var(--soft);font-size:17px;line-height:1.5;max-width:640px}
+  .video{margin:20px 0 8px;border-radius:22px;overflow:hidden;background:#000;
+    box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 2px rgba(255,143,208,.3)}
+  .video video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  .cap{font-size:13px;color:var(--lav);text-align:center;margin-top:6px}
+
+  .story{display:grid;gap:12px;margin-top:22px}
+  .beat{background:linear-gradient(135deg,rgba(255,143,208,.10),rgba(201,179,255,.06));border:1px solid rgba(255,143,208,.2);
+    border-radius:18px;padding:16px 18px}
+  .beat b{display:block;color:var(--gold);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+  .beat p{color:var(--ink);font-size:16px;line-height:1.5}
+  .queen{border-color:rgba(170,170,200,.35);background:linear-gradient(135deg,rgba(150,150,180,.16),rgba(60,50,90,.2))}
+  .queen b{color:#cfd3e6}
+
+  h3{font-size:22px;font-weight:900;margin:30px 0 4px}
+  .sub{color:var(--lav);font-size:14px}
+  .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px 18px;margin:0 -18px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .hero{flex:0 0 68%;max-width:260px;scroll-snap-align:center;border-radius:20px;overflow:hidden;background:var(--card);
+    box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,211,110,.25)}
+  .hero img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .hero div{padding:10px 14px 14px}
+  .hero strong{display:block;font-size:18px}
+  .hero em{font-style:normal;color:var(--pink);font-size:13px;font-weight:700}
+  .army{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .army span{font-weight:800;font-size:14px;padding:8px 12px;border-radius:99px;background:rgba(180,180,210,.14);color:#dfe2f0;
+    border:1px solid rgba(200,200,230,.25)}
+
+  .play{position:relative;margin-top:20px;border-radius:24px;overflow:hidden;min-height:360px;display:flex;align-items:flex-end;
+    box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 2px rgba(255,211,110,.35)}
+  .play>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .play .in{position:relative;width:100%;padding:90px 20px 22px;background:linear-gradient(transparent,rgba(12,6,24,.94) 45%)}
+  .play ul{list-style:none;display:grid;gap:6px;margin:10px 0 18px;color:var(--soft);font-size:15px}
+  .play li:before{content:"★ ";color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 34px;border-radius:99px;
+    font-weight:900;font-size:22px;color:#2a0b3d;background:linear-gradient(180deg,#ffe28f,var(--gold) 55%,#f3a93d);
+    box-shadow:0 10px 0 #b8701c,0 18px 40px rgba(255,180,60,.45);width:100%}
+  .btn:active{transform:translateY(6px);box-shadow:0 4px 0 #b8701c,0 10px 24px rgba(255,180,60,.4)}
+  .tip{font-size:13px;color:var(--lav);margin-top:14px;text-align:center}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .tile{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .tile img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .tile p{background:var(--card);color:var(--ink);font-weight:800;font-size:14px;padding:10px 12px}
+  .tile.wide{grid-column:1/-1}
+  .tile.wide img{aspect-ratio:auto}
+  .soon{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,143,208,.08);border:1px dashed rgba(255,143,208,.4);
+    color:var(--soft);font-size:15px;text-align:center}
+
+  footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));text-align:center;color:var(--lav);font-size:13px}
+  footer b{color:var(--pink)}
+  @media (min-width:760px){
+    .hero{flex-basis:220px}
+    .grid{grid-template-columns:repeat(4,1fr)}
+    .tile.wide{grid-column:span 2}
+    .story{grid-template-columns:1fr 1fr}
+    .btn{width:auto}
+  }
 </style>
 </head>
 <body>
-<div id="turn"><div class="ph"></div><div>Turn the phone sideways to play</div></div>
-<div id="wrap"><canvas id="c"></canvas></div>
-<script src="core.js"></script>
-<script src="more.js"></script>
-<script src="worlds.js"></script>
-<script src="town.js"></script>
-<script src="arcade.js"></script>
-<script src="winter.js"></script>
-<script src="phone.js"></script>
-<script src="keys.js"></script>
-<script>
-/* when the game comes back to the front, fetch a fresh copy if a new version went live */
-(function(){var tag=null;
-  function check(){fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){
-    var e=r.headers.get("etag")||r.headers.get("last-modified"); if(!e)return;
-    if(tag&&e!==tag)location.reload(); tag=e}).catch(function(){})}
-  check(); document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
-})();
-</script>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Nova's Universe</a>
+  <a class="tab" href="#anime">Anime</a>
+  <a class="tab" href="#game">Game</a>
+  <a class="tab" href="#merch">Merch</a>
+</div></nav>
+
+<div class="wrap" id="top">
+<header>
+  <div class="crown">Seven heroes · Seven worlds</div>
+  <h1>Nova's<br>Universe</h1>
+  <p>Her anime, her game and her merch, all in one place.</p>
+  <div class="doors">
+    <a class="door" href="#anime"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/b28efc99-5946-4449-9f72-83c2da8c65cc.jpg" alt="Nova and Biscuit"><span><small>Watch</small>Anime</span></a>
+    <a class="door" href="#game"><img src="art/w5.jpg" alt="Frosty Peaks"><span><small>Play</small>Game</span></a>
+    <a class="door" href="#merch"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163407_326ad0a6-f01e-41fd-b822-42eea37a776f.png" alt="Nova's Universe sweater"><span><small>Wear</small>Merch</span></a>
+  </div>
+</header>
+
+<section id="anime">
+  <div class="kicker">The anime</div>
+  <h2>The Star Charms</h2>
+  <p class="lead">Seven Star Charms light the Star Gate that joins every world. One night they vanish into the fog, and the worlds start turning gray.</p>
+  <div class="video">
+    <video controls playsinline preload="metadata"
+      poster="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/8edbc298-ed49-41b5-a147-6532b7a0b531.jpg"
+      src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/37bd8e6d-7d0d-4629-aee2-04269c267d22.mp4"></video>
+  </div>
+  <div class="cap">Official trailer · Season one</div>
+
+  <div class="story">
+    <div class="beat queen"><b>Queen Murkle</b><p>The lonely gray queen. She was crowned as a little girl and grew up too fast to carry the throne alone. Sad, not evil, she sends her Fizzlebugs to hide the Star Charms in her gray cloud castle.</p></div>
+    <div class="beat"><b>Nova</b><p>A brave girl with a big heart and her puppy Biscuit. With her Heart Magnet she brings the seven heroes together, one world at a time, to win the charms back and light the Star Gate again.</p></div>
+  </div>
+
+  <h3>The seven heroes</h3>
+  <div class="sub">Swipe to meet them all</div>
+  <div class="row">
+    <div class="hero"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/b28efc99-5946-4449-9f72-83c2da8c65cc.jpg" alt="Nova and Biscuit"><div><strong>Nova &amp; Biscuit</strong><em>Squish Village</em></div></div>
+    <div class="hero"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/5399bf0c-c02d-4e3b-870e-d4639d08215a.jpg" alt="Taffy and Love"><div><strong>Taffy &amp; Love</strong><em>Grand Prix</em></div></div>
+    <div class="hero"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/6d65aeb0-3049-4000-aa13-3c9ddaef20d8.jpg" alt="Lumi and Clover"><div><strong>Lumi &amp; Clover</strong><em>Rainbow Pasture</em></div></div>
+    <div class="hero"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/a972d96d-649a-4865-b373-8d609c4a975e.jpg" alt="Zuzu and Turbo"><div><strong>Zuzu &amp; Turbo</strong><em>Dream Arcade</em></div></div>
+    <div class="hero"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/0bc738ad-8db7-4e4b-b725-2b78883e43b9.jpg" alt="Posie and Hazel"><div><strong>Posie &amp; Hazel</strong><em>Whisper Woods</em></div></div>
+    <div class="hero"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/def63737-c289-4a23-9cb1-40a32d201944.jpg" alt="Mochi and Pearl"><div><strong>Mochi &amp; Pearl</strong><em>Frosty Peaks</em></div></div>
+    <div class="hero"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/9b4f3a43-ade8-46e3-bd2d-8ee90e2f424d.jpg" alt="Sable and Luna"><div><strong>Sable &amp; Luna</strong><em>Aurora Skies</em></div></div>
+  </div>
+
+  <h3>The gray queen's army</h3>
+  <div class="army"><span>Hushwing</span><span>Fizzlebugs</span><span>Grumblepuffs</span><span>Drizzlers</span><span>Crinkle Guards</span><span>Slumpstones</span></div>
+</section>
+
+<section id="game">
+  <div class="kicker">The game</div>
+  <h2>Play Nova's Universe</h2>
+  <div class="play">
+    <img loading="lazy" src="art/w5.jpg" alt="">
+    <div class="in">
+      <ul>
+        <li>Seven worlds to explore, from Squish Village to Aurora Skies</li>
+        <li>Kart racing, archery, skating, skiing and a sky run</li>
+        <li>A town in every world, a task book and a dress-up boutique</li>
+      </ul>
+      <a class="btn" href="play.html">▶&nbsp; Play now</a>
+      <div class="tip">Turn the phone sideways to play. On a computer, the arrow keys and Space work too.</div>
+    </div>
+  </div>
+</section>
+
+<section id="merch">
+  <div class="kicker">The merch</div>
+  <h2>Christmas collection</h2>
+  <p class="lead">Nova and Biscuit on the front, all seven heroes in their worlds on the back.</p>
+  <div class="grid">
+    <div class="tile"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163404_ead03b78-5b01-4823-994c-448bd9f1d3bb.png" alt="Tee front"><p>Tee · front</p></div>
+    <div class="tile"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163408_dfd7e658-d6cc-481a-ad72-7de4cf3521d2.png" alt="Tee back"><p>Tee · back</p></div>
+    <div class="tile"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163407_326ad0a6-f01e-41fd-b822-42eea37a776f.png" alt="Sweater front"><p>Sweater · front</p></div>
+    <div class="tile"><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163407_5ba5ff4c-535e-432c-b98f-b7937348c03a.png" alt="Sweater back"><p>Sweater · back</p></div>
+    <div class="tile wide"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/c148ab85-dcb5-4b84-97e7-1d5e2ee82cdd.jpg" alt="Front art: Nova and Biscuit"><p>Front art · Nova &amp; Biscuit</p></div>
+    <div class="tile wide"><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/8edbc298-ed49-41b5-a147-6532b7a0b531.jpg" alt="Back art: all seven heroes"><p>Back art · All seven heroes</p></div>
+  </div>
+</section>
+</div>
+
+<footer><b>Nova's Universe</b><br>Made with love for Nova · 2026</footer>
 </body>
 </html>
