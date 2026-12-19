@@ -7,7 +7,7 @@
    2D town, so saved progress carries over both ways.
    ========================================================= */
 "use strict";
-const T3={on:false,ready:false,failed:false,built:-1};
+const T3={on:false,ready:false,failed:false,built:-1,lvl:0};
 const T3_WORLDS={0:true};
 const T3B={jump:{x:880,y:440,r:54},act:{x:770,y:470,r:44}};
 const JS={id:null,bx:120,by:420,kx:0,ky:0,dx:0,dy:0,R:64};
@@ -548,8 +548,17 @@ function t3Near(){
   if(d(L.gate)<5.5)return "gate";
   return null;
 }
+function t3Speed(raw){
+  /* slower phones: fewer pixels, then no soft shadows, so walking stays smooth */
+  T3.fa=(T3.fa===undefined?raw:T3.fa*0.95+raw*0.05); T3.fn=(T3.fn||0)+1;
+  if(T3.fn>150&&T3.fa>1/42&&T3.lvl<3){T3.lvl=(T3.lvl||0)+1; T3.fn=0;
+    if(T3.lvl===1){T3.q=Math.min(T3.q,1.15)}
+    if(T3.lvl===2){T3.r.shadowMap.enabled=false; T3.scene.traverse(function(o){if(o.material&&o.material.needsUpdate!==undefined)o.material.needsUpdate=true})}
+    if(T3.lvl===3){T3.q=0.85}
+    T3.r.setSize(Math.round(W*T3.q),Math.round(H*T3.q),false)}
+}
 function t3Update(){
-  const now=performance.now(); let dt=(now-T3.last)/1000; T3.last=now; dt=Math.min(0.05,Math.max(0.001,dt));
+  const now=performance.now(); let dt=(now-T3.last)/1000; T3.last=now; if(dt<0.2&&!document.hidden)t3Speed(dt); dt=Math.min(0.05,Math.max(0.001,dt));
   T3.tt+=dt;
   const P=T3.P, L=T3.L;
   L.anim.forEach(function(f){f(T3.tt,dt)});
@@ -559,6 +568,7 @@ function t3Update(){
   /* camera turning: keys or swipe */
   if(keys.KeyQ)T3.camYaw+=1.9*dt; if(keys.KeyE)T3.camYaw-=1.9*dt;
   const busy=Z.talk||POP.length;
+  if(POP.length){JS.id=null;JS.dx=JS.dy=0;DR.id=null}
   /* walking direction from the stick or the keys */
   let ix=0, iy=0;
   if(!busy){
