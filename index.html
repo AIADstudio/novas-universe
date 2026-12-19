@@ -89,6 +89,25 @@
     .label b{font-size:21px} .label{padding:6px 13px 7px 6px}
   }
 
+
+  /* Nova and Biscuit standing in the village */
+  .hero{position:absolute;z-index:1;pointer-events:none;aspect-ratio:.6719;
+    height:29%;left:30.5%;bottom:calc((100% - 100vh)/2 + 5vh)}
+  .hero .shadow{position:absolute;left:-4%;right:-6%;bottom:-3.5%;height:9%;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(70,40,80,.38),rgba(70,40,80,0));animation:shade 4.2s ease-in-out infinite alternate}
+  .hero img{position:absolute;display:block;height:auto;user-select:none;-webkit-user-drag:none}
+  .hero .nova{left:.11%;top:.15%;width:66.52%;transform-origin:50% 100%;animation:sway 4.2s ease-in-out infinite alternate}
+  .hero .pup{left:57%;top:62%;width:42.89%;transform-origin:50% 100%;animation:hop 5.5s ease-in-out infinite}
+  .hero .heart{position:absolute;left:4%;top:10%;font-style:normal;color:#ff6fae;font-size:clamp(14px,1.6vw,22px);
+    text-shadow:0 0 8px #fff;opacity:0;animation:heart 5.5s ease-out infinite}
+  .hero .heart.h2{left:10%;animation-delay:2.7s;color:#c37bff}
+  @keyframes sway{0%{transform:rotate(-1.1deg) scaleY(1)}100%{transform:rotate(1.1deg) scaleY(1.018)}}
+  @keyframes shade{from{transform:scaleX(1)}to{transform:scaleX(.94)}}
+  @keyframes hop{0%,62%,100%{transform:translateY(0) rotate(0)}68%{transform:translateY(-9%) rotate(-4deg)}
+    74%{transform:translateY(0) rotate(0)}80%{transform:translateY(-5%) rotate(3deg)}86%{transform:translateY(0) rotate(0)}}
+  @keyframes heart{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translateY(-140%) translateX(-30%) scale(1.1);opacity:0}}
+  @media (max-aspect-ratio:1/1){.hero{height:18%;left:12%;bottom:calc((100% - 100vh)/2 + 1.5vh)}}
+
   /* title on the sky */
   .title{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top));text-align:center;pointer-events:none;z-index:3}
   .title h1{font-weight:700;font-size:clamp(40px,9vw,76px);line-height:.95;
@@ -96,7 +115,7 @@
     filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 8px 22px rgba(176,79,214,.35))}
   .title p{font-family:var(--script);font-size:clamp(20px,4.6vw,28px);color:var(--plum);margin-top:4px;text-shadow:0 2px 10px #fff,0 0 2px #fff}
 
-  @media (prefers-reduced-motion:reduce){.art,.cloud,.swirl,.tw,.rise,.ring{animation:none}}
+  @media (prefers-reduced-motion:reduce){.art,.cloud,.swirl,.tw,.rise,.ring,.hero *{animation:none}}
 
   /* ---------- the pop-up pages ---------- */
   .sheet{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;
@@ -167,6 +186,13 @@
     <i class="tw g" style="left:44%;top:56%;animation-delay:.4s"></i><i class="tw p" style="left:60%;top:62%;animation-delay:1.3s"></i>
     <i class="rise" style="left:20%;animation-duration:11s"></i><i class="rise" style="left:47%;animation-duration:14s;animation-delay:3s"></i>
     <i class="rise" style="left:63%;animation-duration:12s;animation-delay:6s"></i><i class="rise" style="left:82%;animation-duration:15s;animation-delay:1.5s"></i>
+
+    <div class="hero" aria-hidden="true">
+      <span class="shadow"></span>
+      <img class="nova" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/a7273004-8101-444f-91a9-46ef3c78b919.webp" alt="" fetchpriority="high">
+      <img class="pup" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/009a91ae-0a75-4171-8107-725420d987f6.webp" alt="">
+      <i class="heart">♥</i><i class="heart h2">♥</i>
+    </div>
 
     <button class="spot s-watch" data-open="watch" aria-label="Watch the story"><span class="ring"></span><span class="label"><i>▶</i><b>Watch the story</b></span></button>
     <button class="spot s-play" data-open="play" aria-label="Play the game"><span class="ring"></span><span class="label"><i>★</i><b>Play the game</b></span></button>
