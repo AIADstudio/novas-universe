@@ -166,6 +166,26 @@
   .play:active{transform:translateY(6px);box-shadow:0 2px 0 #c42f78}
   .play i{width:0;height:0;border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
   .small{font-size:14px;color:var(--plum2);margin-top:14px}
+  .shop{display:grid;grid-template-columns:1fr;gap:22px;margin-top:22px;text-align:left}
+  @media (min-width:700px){.shop{grid-template-columns:1fr 1fr}}
+  .prod{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 14px 34px rgba(123,56,170,.14),0 2px 6px rgba(123,56,170,.06)}
+  .shot{position:relative;aspect-ratio:4/5;background:#efe6f7;overflow:hidden}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+  .shot img.fade{opacity:0}
+  .views{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:flex;gap:4px;padding:4px;border-radius:99px;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(75,35,99,.15)}
+  .views button{font-size:14px;font-weight:600;padding:6px 16px;border-radius:99px;color:var(--plum2)}
+  .views button.on{background:var(--plum);color:#fff}
+  .info{padding:18px 20px 22px}
+  .soon{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#b0527e;
+    background:#ffeaf3;border-radius:99px;padding:5px 12px}
+  .info h4{font-family:var(--script);font-weight:700;font-size:32px;line-height:1.05;margin:10px 0 4px}
+  .info p{font-size:15px;color:var(--plum2);line-height:1.4}
+  .colors{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .swatches{display:flex;gap:10px}
+  .sw{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(75,35,99,.18);transition:box-shadow .2s}
+  .sw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--plum)}
+  .cname{font-size:14px;font-weight:600;color:var(--plum2)}
   .closet{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
   .closet img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 22px 22px;border:5px solid #fff;box-shadow:0 10px 24px rgba(214,120,80,.2);background:#fff}
   .closet figcaption{font-family:var(--script);font-size:21px;margin-top:4px}
@@ -260,15 +280,31 @@
     <span class="ribbon">Nova's boutique</span>
     <h2>Wear the magic</h2>
     <p class="lead">The Christmas collection: Nova and Biscuit on the front, all seven friends in their worlds on the back.</p>
-    <div class="closet">
-      <figure><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163404_ead03b78-5b01-4823-994c-448bd9f1d3bb.png" alt="Tee, front"><figcaption>Tee, front</figcaption></figure>
-      <figure><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163408_dfd7e658-d6cc-481a-ad72-7de4cf3521d2.png" alt="Tee, back"><figcaption>Tee, back</figcaption></figure>
-      <figure><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163407_326ad0a6-f01e-41fd-b822-42eea37a776f.png" alt="Sweater, front"><figcaption>Sweater, front</figcaption></figure>
-      <figure><img loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/hf_20261219_163407_5ba5ff4c-535e-432c-b98f-b7937348c03a.png" alt="Sweater, back"><figcaption>Sweater, back</figcaption></figure>
-    </div>
-    <div class="artpair">
-      <div><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/c148ab85-dcb5-4b84-97e7-1d5e2ee82cdd.jpg" alt="Front art"><p>The front</p></div>
-      <div><img loading="lazy" src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/8edbc298-ed49-41b5-a147-6532b7a0b531.jpg" alt="Back art"><p>The back</p></div>
+    <div class="shop">
+      <article class="prod" data-item="tee">
+        <div class="shot">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/76911d38-1593-4966-897c-c54176f19e60.webp" alt="Nova's World Tee, front, midnight" loading="lazy">
+          <div class="views" role="group" aria-label="Side"><button class="on" data-v="front">Front</button><button data-v="back">Back</button></div>
+        </div>
+        <div class="info">
+          <span class="soon">Coming soon to the shop</span>
+          <h4>Nova's World Tee</h4>
+          <p>Nova and Biscuit in their snowy village on the front, all seven friends on the back.</p>
+          <div class="colors"><span class="swatches"><button class="sw on" data-c="midnight" style="--c:#2a1c4c" aria-label="Midnight"></button><button class="sw" data-c="plum" style="--c:#6a2f63" aria-label="Plum"></button></span><span class="cname">Midnight</span></div>
+        </div>
+      </article>
+      <article class="prod" data-item="sweater">
+        <div class="shot">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/7ff5ca3d-c798-4f24-b580-797f87832547.webp" alt="Seven Heroes Sweater, front, midnight" loading="lazy">
+          <div class="views" role="group" aria-label="Side"><button class="on" data-v="front">Front</button><button data-v="back">Back</button></div>
+        </div>
+        <div class="info">
+          <span class="soon">Coming soon to the shop</span>
+          <h4>Seven Heroes Sweater</h4>
+          <p>A cozy sweatshirt with Nova on the front and the whole crew of heroes across the back.</p>
+          <div class="colors"><span class="swatches"><button class="sw on" data-c="midnight" style="--c:#2a1c4c" aria-label="Midnight"></button><button class="sw" data-c="plum" style="--c:#6a2f63" aria-label="Plum"></button></span><span class="cname">Midnight</span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -289,6 +325,32 @@
     s.addEventListener("click",function(e){if(e.target===s)location.hash=""})});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")location.hash=""});
   window.addEventListener("hashchange",show); show();
+})();
+</script>
+
+<script>
+(function(){
+  var B="https://d2ol7oe51mr4n9.cloudfront.net/user_39SGRwNc0e48OX4kwigxqQ4IUJy/", IMG={
+    tee:{midnight:{front:"76911d38-1593-4966-897c-c54176f19e60",back:"cf2903dd-924d-4406-9260-820a5b01a83c"},
+         plum:{front:"4dd609ec-f180-4c80-8d53-ba23deebd764",back:"4eb75eda-9a56-4f9f-b7d6-49ac7f2342e8"}},
+    sweater:{midnight:{front:"7ff5ca3d-c798-4f24-b580-797f87832547",back:"da712a0f-fd77-48f1-9249-5d0782508bce"},
+         plum:{front:"dfea1c36-062e-4afa-89e1-11a740e214ff",back:"20763526-d6c5-427c-b163-0c8464ed132a"}}};
+  var NAMES={midnight:"Midnight",plum:"Plum"}, warmed=false;
+  function warm(){ if(warmed)return; warmed=true;
+    for(var k in IMG)for(var c in IMG[k])for(var v in IMG[k][c]){var i=new Image();i.src=B+IMG[k][c][v]+".webp";} }
+  [].forEach.call(document.querySelectorAll(".prod"),function(card){
+    var item=card.getAttribute("data-item"), st={c:"midnight",v:"front"}, img=card.querySelector(".shot img"),
+        title=card.querySelector("h4").textContent;
+    function show(){ var src=B+IMG[item][st.c][st.v]+".webp"; if(img.src===src)return;
+      img.classList.add("fade"); var n=new Image(); n.onload=function(){img.src=src;img.alt=title+", "+st.v+", "+NAMES[st.c].toLowerCase();img.classList.remove("fade")}; n.src=src;
+      card.querySelector(".cname").textContent=NAMES[st.c]; }
+    [].forEach.call(card.querySelectorAll(".views button"),function(b){ b.addEventListener("click",function(){
+      st.v=b.getAttribute("data-v"); [].forEach.call(card.querySelectorAll(".views button"),function(x){x.classList.toggle("on",x===b)}); show(); }) });
+    [].forEach.call(card.querySelectorAll(".sw"),function(b){ b.addEventListener("click",function(){
+      st.c=b.getAttribute("data-c"); [].forEach.call(card.querySelectorAll(".sw"),function(x){x.classList.toggle("on",x===b)}); show(); }) });
+  });
+  window.addEventListener("hashchange",function(){ if(location.hash==="#wear") warm(); });
+  if(location.hash==="#wear") warm();
 })();
 </script>
 </body>
