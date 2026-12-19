@@ -169,7 +169,7 @@ if(TOUCHY){
    On the public website the host puts a small "Powered by" badge in the bottom-right
    corner of the screen, on top of the game. Lift the right-hand thumb buttons (jump,
    power, shoot...) above that corner, keeping a safe gap. Inside Claude there is no
-   badge, so nothing moves there. */
+   badge, so nothing moves there. Buttons only move while a badge is really on screen. */
 (function(){
   var host=(typeof location!=="undefined"&&location.hostname)||"";
   if(!host || /claude/i.test(host)) return;
@@ -180,12 +180,14 @@ if(TOUCHY){
   function place(){
     var r=cv.getBoundingClientRect(); if(!r||!r.width||!r.height) return;
     var vw=window.innerWidth, vh=window.innerHeight;
+    var badge=false; try{ [].forEach.call(document.querySelectorAll("iframe"),function(f){
+      var b=f.getBoundingClientRect(); if(b.width>0&&b.height>0&&b.right>vw-260&&b.bottom>vh-140) badge=true }) }catch(e){}
     var zl=(vw-BADGE_W-r.left)/r.width*W, zt=(vh-BADGE_H-r.top)/r.height*H;
     GROUPS.forEach(function(G){
       var right=Object.keys(G).map(function(k){return G[k]})
         .filter(function(b){return b&&b.r&&b.x>W/2});
       var need=0;
-      right.forEach(function(b){ if(b.x+b.r>zl) need=Math.max(need,b.y0+b.r-zt) });
+      if(badge) right.forEach(function(b){ if(b.x+b.r>zl) need=Math.max(need,b.y0+b.r-zt) });
       var top=Math.min.apply(null,right.map(function(b){return b.y0-b.r}));
       need=Math.max(0,Math.min(need,top-96));  /* never push past the top bar */
       right.forEach(function(b){ b.y=b.y0-need });
