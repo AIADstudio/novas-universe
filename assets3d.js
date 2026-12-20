@@ -4,7 +4,12 @@
   window.H3_FILES={
     moves:C+"91a3dda2-bca6-486f-97fc-e20596ca4041.json",
     nova:C+"58201d78-42bd-4f53-9091-ffd70f7a1827.glb",
-    lumi:C+"7a83fb71-3b6d-4d22-976b-3a7b7486b435.glb"
+    lumi:C+"7a83fb71-3b6d-4d22-976b-3a7b7486b435.glb",
+    mochi:C+"29846c78-2446-4e92-a7da-536898eba907.glb",
+    posie:C+"85c087dd-891d-4417-8c24-78ec5bfbf93b.glb",
+    zuzu:C+"b56c33c1-1ba0-48b8-9e56-e3e5e7b54b86.glb",
+    taffy:C+"b360dafd-0ce0-4a69-854a-073925d1d3e0.glb",
+    sable:C+"acb85930-7517-4626-ad27-efd213dfc05f.glb"
   };
   window.T3_PAN=["ba5ef5d3-2409-4058-8319-979fa2652bd1","332d0ddc-58d9-4dac-ad89-63a5f88b4b37","727ae8b1-cb7e-4b93-a5b7-adabe61bc7a9",
     "475d90e4-9ef0-46ea-a430-abc648255cfa","6dc9df6e-580f-4157-a123-92d1775a9546","c778ece3-7d9c-4942-83a5-a819acaa191b",
