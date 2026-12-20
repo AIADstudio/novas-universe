@@ -43,7 +43,10 @@
 <script src="style.js"></script>
 <script src="phone.js"></script>
 <script src="keys.js"></script>
-<script type="module">import * as T from "./lib/three.module.min.js"; window.THREE=T;</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module">import * as T from "three"; import {GLTFLoader} from "./lib/loaders/GLTFLoader.js"; import * as SU from "./lib/utils/SkeletonUtils.js"; window.THREE=T; window.THREE_GLTF=GLTFLoader; window.THREE_SU=SU;</script>
+<script src="assets3d.js"></script>
+<script src="hero3d.js"></script>
 <script src="town3d.js"></script>
 <script src="race3d.js"></script>
 <script>

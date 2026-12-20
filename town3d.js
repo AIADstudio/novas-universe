@@ -89,6 +89,25 @@ function t3Cobble(a,b,line){
   tx.wrapS=tx.wrapT=THREE.RepeatWrapping; return tx;
 }
 
+/* ---------------- the painted world all the way round (from each world's painting) ---------------- */
+const T3_PAN=window.T3_PAN||[];
+function t3Pano(S,w){
+  const url=T3_PAN[w]; if(!url)return;
+  const im=new Image(); im.crossOrigin="anonymous";
+  im.onload=function(){
+    const c=document.createElement("canvas"); c.width=2048; c.height=Math.round(2048*im.height/im.width);
+    const g=c.getContext("2d"); g.drawImage(im,0,0,c.width,c.height);
+    g.globalCompositeOperation="destination-out";
+    const fh=c.height*0.34, gr=g.createLinearGradient(0,0,0,fh); gr.addColorStop(0,"rgba(0,0,0,1)"); gr.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle=gr; g.fillRect(0,0,c.width,fh);
+    const tx=new THREE.CanvasTexture(c); tx.colorSpace=THREE.SRGBColorSpace; tx.wrapS=THREE.MirroredRepeatWrapping; tx.repeat.x=4;
+    const R=430, hgt=2*Math.PI*R/(4*c.width/c.height);
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(R,R,hgt,72,1,true),new THREE.MeshBasicMaterial({map:tx,transparent:true,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false}));
+    m.position.y=hgt/2-(T3_THEME[w].panY||46); m.renderOrder=-9; S.add(m);
+  };
+  im.src=url;
+}
+
 /* ---------------- the world, piece by piece ---------------- */
 function t3World(w){
   const S=new THREE.Scene(), L={solid:[],cols:[],sq:[],anim:[],mapHouses:[]};
@@ -101,6 +120,7 @@ function t3World(w){
     vertexShader:"varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
     fragmentShader:"uniform vec3 top,mid,low,bot;varying vec3 vP;void main(){float h=vP.y;vec3 c=h>0.18?mix(mid,top,smoothstep(0.18,0.75,h)):(h>0.0?mix(low,mid,smoothstep(0.0,0.18,h)):mix(low,bot,smoothstep(0.0,-0.35,h)));gl_FragColor=vec4(c,1.0);\n#include <colorspace_fragment>\n}"}));
   sky.renderOrder=-10; S.add(sky);
+  t3Pano(S,w);
   /* sun glow */
   const sun=t3Sprite(t3Canvas(256,256,function(g){const r=g.createRadialGradient(128,128,4,128,128,128);
     r.addColorStop(0,"rgba(255,250,225,1)");r.addColorStop(.18,"rgba(255,240,200,.95)");r.addColorStop(.45,"rgba(255,215,190,.35)");r.addColorStop(1,"rgba(255,200,200,0)");
@@ -880,6 +900,15 @@ function t3HeroDeg(faceYaw,camYaw){
   /* 0 = facing us, 180 = her back to us */
   let d=(faceYaw-camYaw)*180/Math.PI; d=180-d; return ((d%360)+360)%360;
 }
+/* the 3D hero and the buddy hero for this town */
+function t3Rigs(){
+  if(typeof h3Make!=="function"||!T3.scene)return;
+  const id=CHARS[who].id, bid=buddyOf(world).id;
+  if(!T3.rig||T3.rig.id!==id){if(T3.rig&&T3.rig.root.parent)T3.rig.root.parent.remove(T3.rig.root); T3.rig=h3Make(id)}
+  if(T3.rig.root.parent!==T3.scene)T3.scene.add(T3.rig.root);
+  if(!T3.budRig||T3.budRig.id!==bid){if(T3.budRig&&T3.budRig.root.parent)T3.budRig.root.parent.remove(T3.budRig.root); T3.budRig=h3Make(bid)}
+  if(T3.budRig.root.parent!==T3.scene)T3.scene.add(T3.budRig.root);
+}
 function t3PetDraw(){
   const c=CHARS[who], key=c.id+"|"+(T3.P.petMv?1:0)+"|"+(T3.P.petFace>0?1:0);
   const im=sheetSprite("pals",PET[c.id]); if(!im)return;
@@ -958,7 +987,7 @@ function t3Speed(raw){
 }
 function t3Update(){
   const now=performance.now(); let dt=(now-T3.last)/1000; T3.last=now; if(dt<0.2&&!document.hidden)t3Speed(dt); dt=Math.min(0.05,Math.max(0.001,dt));
-  T3.tt+=dt;
+  T3.tt+=dt; T3.dt=dt;
   const P=T3.P, L=T3.L;
   L.anim.forEach(function(f){f(T3.tt,dt)});
   t3BurstStep(dt);
@@ -987,7 +1016,7 @@ function t3Update(){
     T3.idle=0;
   } else T3.idle+=dt;
   const tgt=mag>0.08?top*Math.max(0.45,mag):0;
-  P.spd+=(tgt-P.spd)*Math.min(1,dt*(tgt>P.spd?8:10));
+  P.spd+=(tgt-P.spd)*Math.min(1,dt*(tgt>P.spd?7:5.5));
   /* on ice you keep sliding where you were going */
   const ice=T3_THEME[world].ice, onIce=ice&&P.y<0.08&&Math.hypot(P.x-ice.x,P.z-ice.z)<ice.r;
   const wx=Math.sin(P.face)*P.spd, wz=Math.cos(P.face)*P.spd, kk=onIce?Math.min(1,dt*1.5):1;
@@ -1050,10 +1079,14 @@ function t3Render(){
   cam.lookAt(tx,ty+0.15,tz);
   /* sun follows so the shadows stay sharp near her */
   T3.sunL.position.set(P.x-26,48,P.z+30); T3.sunL.target.position.set(P.x,0,P.z);
-  /* hero cut-out */
+  /* hero: the real 3D one when she has loaded, the painted cut-out until then */
   const c=CHARS[who];
+  t3Rigs();
+  const rig3=T3.rig&&T3.rig.ready;
+  T3.hero.visible=!rig3;
+  if(rig3)h3Step(T3.rig,T3.dt||0.016,{x:P.x,y:P.y,z:P.z,face:P.face,spd:P.spd,ground:P.ground,squash:T3.land>0?T3.land:0});
   const deg=t3HeroDeg(P.face,T3.camYaw);
-  t3DrawInto(T3.hc,function(){
+  if(!rig3)t3DrawInto(T3.hc,function(){
     const sq=T3.land>0?1-T3.land*0.9:1, st=P.ground&&P.spd>0.4?Math.abs(Math.sin(P.walk*2.4))*0.05:0;
     ctx.translate(HPX/2,330); ctx.scale(1+(1-sq)*0.6,sq*(1-st*0.4)); ctx.translate(-HPX/2,-330);
     drawSpinHero(c,HPX/2,330,HPH,deg)});
@@ -1087,7 +1120,10 @@ function t3Render(){
   const bd=buddyOf(world);
   const by=Math.atan2(P.x-L.buddy.x,P.z-L.buddy.z), bdeg=Math.round(t3HeroDeg(by,T3.camYaw)/15)*15;
   const bkey=bd.id+"|"+bdeg+"|"+(t%4===0?t:0);
-  if(T3.budId!==bkey&&(T3.budId.split("|")[1]!==String(bdeg)||t%4===0||T3.budId.split("|")[0]!==bd.id)){
+  const brig=T3.budRig&&T3.budRig.ready&&T3.budRig.id===bd.id;
+  T3.bud.visible=!brig;
+  if(brig)h3Idle(T3.budRig,T3.dt||0.016,L.buddy.x,0,L.buddy.z,by);
+  if(!brig&&T3.budId!==bkey&&(T3.budId.split("|")[1]!==String(bdeg)||t%4===0||T3.budId.split("|")[0]!==bd.id)){
     t3DrawInto(T3.bc,function(){drawSpinHero(bd,HPX/2,330,HPH,bdeg)}); T3.btx.needsUpdate=true; T3.budId=bkey}
   T3.bud.position.y=Math.abs(Math.sin(tt*2))*0.03;
   if(T3.budNameId!==bd.id){T3.scene.remove(T3.budName);T3.budName=t3Label(bd.name,"#ffffff");T3.scene.add(T3.budName);T3.budNameId=bd.id}
