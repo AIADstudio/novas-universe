@@ -47,7 +47,7 @@ function r3Build(stage){
     uniforms:{top:{value:new THREE.Color("#5b3bc4")},mid:{value:new THREE.Color("#c065c8")},low:{value:new THREE.Color("#ffab7e")},bot:{value:new THREE.Color("#ffe3a8")}},
     vertexShader:"varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
     fragmentShader:"uniform vec3 top,mid,low,bot;varying vec3 vP;void main(){float h=vP.y;vec3 c=h>0.15?mix(mid,top,smoothstep(0.15,0.7,h)):(h>0.0?mix(low,mid,smoothstep(0.0,0.15,h)):mix(low,bot,smoothstep(0.0,-0.3,h)));gl_FragColor=vec4(c,1.0);\n#include <colorspace_fragment>\n}"}));
-  S.add(sky);
+  S.add(sky); if(typeof t3Pano==="function")t3Pano(S,1);
   const sun=t3Sprite(t3Canvas(256,256,function(g){const r=g.createRadialGradient(128,128,4,128,128,128);
     r.addColorStop(0,"rgba(255,248,220,1)");r.addColorStop(.2,"rgba(255,226,170,.95)");r.addColorStop(.5,"rgba(255,170,150,.3)");r.addColorStop(1,"rgba(255,150,150,0)");g.fillStyle=r;g.fillRect(0,0,256,256)}),220,220,0.5);
   sun.material.alphaTest=0; sun.material.fog=false; sun.material.depthWrite=false; sun.position.set(300,70,-420); S.add(sun);
