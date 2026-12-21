@@ -31,7 +31,17 @@ function p3Bake(src,cf){
   const box=new THREE.Box3(); parts.forEach(function(p){p.g.computeBoundingBox(); box.union(p.g.boundingBox)});
   const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3());
   const s=cf.h/sz.y, M=new THREE.Matrix4().makeRotationY(cf.yaw||0).multiply(new THREE.Matrix4().makeScale(s,s,s)).multiply(new THREE.Matrix4().makeTranslation(-c.x,-box.min.y,-c.z));
-  const b2=new THREE.Box3(); parts.forEach(function(p){p.g.applyMatrix4(M); p.g.computeBoundingBox(); b2.union(p.g.boundingBox)});
+  parts.forEach(function(p){p.g.applyMatrix4(M)});
+  /* line the body up with its nose: the long way of the body becomes front-to-back */
+  if(cf.gait!=="owl"){
+    let sxx=0,szz=0,sxz=0,n=0;
+    parts.forEach(function(p){const a=p.g.attributes.position; for(let i=0;i<a.count;i+=3){const y=a.getY(i); if(y<cf.h*0.3)continue; const x=a.getX(i),z=a.getZ(i); sxx+=x*x;szz+=z*z;sxz+=x*z;n++}});
+    if(n){const ang=0.5*Math.atan2(2*sxz,sxx-szz); let dx=Math.cos(ang), dz=Math.sin(ang); if(dz<0){dx=-dx;dz=-dz}
+      const hd=Math.atan2(dx,dz); if(Math.abs(hd)<1.2){const R2=new THREE.Matrix4().makeRotationY(-hd); parts.forEach(function(p){p.g.applyMatrix4(R2)})}}
+  }
+  const b1=new THREE.Box3(); parts.forEach(function(p){p.g.computeBoundingBox(); b1.union(p.g.boundingBox)});
+  const c1=b1.getCenter(new THREE.Vector3()), M2=new THREE.Matrix4().makeTranslation(-c1.x,-b1.min.y,-c1.z);
+  const b2=new THREE.Box3(); parts.forEach(function(p){p.g.applyMatrix4(M2); p.g.computeBoundingBox(); b2.union(p.g.boundingBox)});
   return {parts:parts,box:b2};
 }
 /* our own bones, placed from the shape */
