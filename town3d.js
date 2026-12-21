@@ -908,6 +908,14 @@ function t3Rigs(){
   if(T3.rig.root.parent!==T3.scene)T3.scene.add(T3.rig.root);
   if(!T3.budRig||T3.budRig.id!==bid){if(T3.budRig&&T3.budRig.root.parent)T3.budRig.root.parent.remove(T3.budRig.root); T3.budRig=h3Make(bid)}
   if(T3.budRig.root.parent!==T3.scene)T3.scene.add(T3.budRig.root);
+  /* 3D pets: hers follows her, the town's own friend waits by its home */
+  if(typeof p3Make==="function"){
+    const pk=P3.kinds[PET[id]], wk=P3.kinds[world];
+    if(!T3.petRig||T3.petRig.kind!==pk){if(T3.petRig&&T3.petRig.root&&T3.petRig.root.parent)T3.petRig.root.parent.remove(T3.petRig.root); T3.petRig=p3Make(pk)}
+    if(T3.petRig.root&&T3.petRig.root.parent!==T3.scene)T3.scene.add(T3.petRig.root);
+    if(!T3.palRig||T3.palRig.kind!==wk){if(T3.palRig&&T3.palRig.root&&T3.palRig.root.parent)T3.palRig.root.parent.remove(T3.palRig.root); T3.palRig=p3Make(wk)}
+    if(T3.palRig.root&&T3.palRig.root.parent!==T3.scene)T3.scene.add(T3.palRig.root);
+  }
 }
 function t3PetDraw(){
   const c=CHARS[who], key=c.id+"|"+(T3.P.petMv?1:0)+"|"+(T3.P.petFace>0?1:0);
@@ -1045,8 +1053,11 @@ function t3Update(){
   /* pet trots after you */
   const bx=P.x-Math.sin(P.face+0.5)*1.5, bz=P.z-Math.cos(P.face+0.5)*1.5;
   const pdx=bx-P.petX, pdz=bz-P.petZ, pd=Math.hypot(pdx,pdz);
-  if(pd>12){P.petX=bx;P.petZ=bz}
-  else if(pd>0.25){const sp=Math.min(pd*3.2,9)*dt; P.petX+=pdx/pd*sp; P.petZ+=pdz/pd*sp; P.petMv=true} else P.petMv=false;
+  if(pd>12){P.petX=bx;P.petZ=bz;P.petV=0}
+  else { const want=pd>0.55?Math.min(9.5,(pd-0.45)*3.4):0; P.petV=(P.petV||0)+(want-(P.petV||0))*Math.min(1,dt*(want>(P.petV||0)?5:7));
+    if(P.petV>0.02&&pd>0.05){const st=Math.min(pd,P.petV*dt); P.petX+=pdx/pd*st; P.petZ+=pdz/pd*st}
+    P.petMv=P.petV>0.3 }
+  { let yy=P.petV>0.3?Math.atan2(pdx,pdz):Math.atan2(P.x-P.petX,P.z-P.petZ); P.petYaw=yy }
   P.petY+=((P.ground?P.y:Math.max(0,P.y-1))-P.petY)*Math.min(1,dt*6);
   /* things to find */
   if(!busy){
@@ -1105,9 +1116,12 @@ function t3Render(){
   /* carried thing */
   T3.carry.visible=!!Z.carry; if(Z.carry)T3.carry.position.set(P.x,P.y+2.25+Math.sin(tt*5)*0.06,P.z);
   /* pet (none if the town's own pal is her pet) */
-  const petHere=PET[c.id]!==world;
-  T3.pet.visible=T3.pshadow.visible=petHere;
-  if(petHere){
+  const petHere=PET[c.id]!==world, pet3=T3.petRig&&T3.petRig.ready;
+  T3.pet.visible=petHere&&!pet3; T3.pshadow.visible=petHere;
+  if(T3.petRig&&T3.petRig.root)T3.petRig.root.visible=petHere&&pet3;
+  if(petHere&&pet3){p3Step(T3.petRig,T3.dt||0.016,{x:P.petX,y:P.petY,z:P.petZ,face:P.petYaw||0,spd:P.petV||0,air:P.y-P.petY});
+    T3.pshadow.position.set(P.petX,t3GroundBelow(P.petX,P.petZ,P.petY)+0.04,P.petZ)}
+  else if(petHere){
     const sx=(P.petX-cam.position.x)*Math.cos(T3.camYaw)-(P.petZ-cam.position.z)*Math.sin(T3.camYaw);
     const px=(P.x-cam.position.x)*Math.cos(T3.camYaw)-(P.z-cam.position.z)*Math.sin(T3.camYaw);
     P.petFace=px<sx?-1:1;
@@ -1121,6 +1135,9 @@ function t3Render(){
   if(pim){const happy=Z.cheer>0||TST.q[world]>=3, hop=happy?Math.abs(Math.sin(tt*9))*0.25:Math.abs(Math.sin(tt*3))*0.04;
     if(!T3.palDrawn){t3DrawInto(T3.palc,function(){const hh=240, ww=hh*pim.w/pim.h; ctx.drawImage(pim.img,pim.x,pim.y,pim.w,pim.h,128-ww/2,250-hh,ww,hh)});T3.paltx.needsUpdate=true;T3.palDrawn=true}
     T3.palS.position.y=hop}
+  const pal3=T3.palRig&&T3.palRig.ready; T3.palS.visible=!pal3;
+  if(pal3){const happy=Z.cheer>0||TST.q[world]>=3, py=Math.atan2(P.x-L.pal.x,P.z-L.pal.z), near=Math.hypot(P.x-L.pal.x,P.z-L.pal.z)<9;
+    p3Step(T3.palRig,T3.dt||0.016,{x:L.pal.x,y:0,z:L.pal.z,face:near?py:(L.pal.face||0),spd:happy&&Z.cheer>0?2.5:0,air:0})}
   T3.palName.position.set(L.pal.x,2.0,L.pal.z);
   /* buddy turns to look at you */
   const bd=buddyOf(world);
@@ -1303,22 +1320,22 @@ function t3Grab(x,y,z,R){
   const L=T3.L, P=T3.P;
   if(TST.q[world]===1&&Math.hypot(L.item.x-x,L.item.z-z)<R){L.item.x=P.x;L.item.z=P.z;L.item.y=P.y+0.8;T3.item.position.set(L.item.x,L.item.y,L.item.z)}
 }
-function t3Mat(col,op){return new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op===undefined?0.9:op,depthWrite:false})}
+function t3PMat(col,op){return new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op===undefined?0.9:op,depthWrite:false})}
 /* steps in the air in front of her; each one you can stand on */
 function t3Steps(n,rise,gap,cols,w2,life){
   const P=T3.P, w=T3.pw, f=P.face, sx=Math.sin(f), cz=Math.cos(f);
   for(let i=0;i<n;i++){
     const d=1.6+i*gap, top=P.y+rise*(i+1), x=P.x+sx*d, z=P.z+cz*d;
-    const g=new THREE.BoxGeometry(w2,0.22,1.25), m=new THREE.Mesh(g,t3Mat(cols[i%cols.length],0.9));
+    const g=new THREE.BoxGeometry(w2,0.22,1.25), m=new THREE.Mesh(g,t3PMat(cols[i%cols.length],0.9));
     m.position.set(x,top-0.11,z); m.rotation.y=f; T3.scene.add(m);
     const col=t3Col({x:x,z:z,hw:w2/2,hd:0.62,a:f,top:top,bot:top-0.3});
     w.steps.push({mesh:m,col:col,life:life+i*0.15});
     t3Burst(x,top,z,5,[cols[i%cols.length],"#ffffff"]);
   }
 }
-function t3Ring(col,move){
+function t3PRing(col,move){
   const P=T3.P, w=T3.pw;
-  const m=new THREE.Mesh(new THREE.TorusGeometry(1,0.09,8,40),t3Mat(col,0.85));
+  const m=new THREE.Mesh(new THREE.TorusGeometry(1,0.09,8,40),t3PMat(col,0.85));
   m.rotation.x=move?0:Math.PI/2;
   if(move){m.rotation.y=P.face}
   m.position.set(P.x,P.y+(move?1.1:0.3),P.z); T3.scene.add(m);
@@ -1346,13 +1363,13 @@ function t3Power(n){
   else if(k==="mochi2"){w.big=7;w.small=0;T3.land=0.18;t3Burst(P.x,P.y+0.1,P.z,40,["#c48cff","#ffffff","#e8d6ff"])}
   else if(k==="posie1"){t3Steps(6,0.75,1.05,["#ffffff","#e6d4ff","#fff3b0"],1.2,10)}
   else if(k==="posie2"){
-    const g=new THREE.Group(), petals=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.2,0.18,10),t3Mat("#ff8ec0",0.95)), mid=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,0.24,16),t3Mat("#ffd23f",1));
+    const g=new THREE.Group(), petals=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.2,0.18,10),t3PMat("#ff8ec0",0.95)), mid=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,0.24,16),t3PMat("#ffd23f",1));
     g.add(petals); g.add(mid); g.position.set(P.x,t3GroundBelow(P.x,P.z,P.y)+0.1,P.z); T3.scene.add(g);
     if(w.spring)T3.scene.remove(w.spring.mesh);
     w.spring={mesh:g,x:P.x,y:g.position.y-0.1,z:P.z,life:9};
     P.vy=15;P.ground=false;P.jumps=1}
-  else if(k==="zuzu1"){t3Ring("#5fe8ff",false);t3Pull(P.x,P.z,11,1,true)}
-  else if(k==="zuzu2"){t3Ring("#ff6fb5",true)}
+  else if(k==="zuzu1"){t3PRing("#5fe8ff",false);t3Pull(P.x,P.z,11,1,true)}
+  else if(k==="zuzu2"){t3PRing("#ff6fb5",true)}
   else if(k==="taffy1"){t3Dash(17,0.45,["#ffd23f","#ffb06a","#ffffff","#ff8ec0"])}
   else if(k==="taffy2"){P.vy=15;P.ground=false;P.jumps=2;t3Dash(9,0.8,["#ff8ec0","#ffb06a","#ffffff"])}
   else if(k==="sable1"){w.light=10; if(!w.lightObj){w.lightObj=new THREE.PointLight("#cdb8ff",40,14,1.6);T3.scene.add(w.lightObj)}}
