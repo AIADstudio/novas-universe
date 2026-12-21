@@ -51,7 +51,7 @@ function p3Skel(box,gait){
   const cy=H*0.5;
   const root=mk("root",0,0,0); const body=mk("body",0,cy,0,null); root.add(body); body.userData.wx=0;body.userData.wy=cy;body.userData.wz=0;
   const rel=function(b,par){b.position.set(b.userData.wx-par.userData.wx,b.userData.wy-par.userData.wy,b.userData.wz-par.userData.wz)};
-  const hipY=gait==="owl"?H*0.18:gait==="seal"?H*0.25:H*0.42;
+  const hipY=gait==="owl"?H*0.18:gait==="seal"?H*0.25:gait==="hop"?H*0.34:H*0.38;
   const fz=mn.z+L*(gait==="hop"?0.70:0.74), bz=mn.z+L*(gait==="hop"?0.30:0.25), lx=Wd*0.22;
   if(gait==="owl"){
     mk("wingL",-Wd*0.22,H*0.55,0,body); mk("wingR",Wd*0.22,H*0.55,0,body);
@@ -140,12 +140,12 @@ function p3Step(pet,dt,o){
   if(cf.gait==="quad"){
     const run=s>3.2, freq=run?(3.2+s*0.45):(1.6+s*1.15);
     pet.ph+=dt*freq*Math.PI*2*(moving?1:0.0);
-    const amp=Math.min(0.75,s*0.22+(run?0.15:0)), p=pet.ph;
+    const amp=Math.min(0.55,s*0.15+(run?0.12:0)), p=pet.ph;
     if(moving){
       if(run){ /* gallop: front pair, then back pair */
         B.FL.rotation.x=Math.sin(p)*amp; B.FR.rotation.x=Math.sin(p+0.5)*amp;
         B.BL.rotation.x=Math.sin(p+Math.PI)*amp; B.BR.rotation.x=Math.sin(p+Math.PI+0.5)*amp;
-        body.rotation.x=Math.sin(p+Math.PI/2)*0.12; body.position.y=by+Math.abs(Math.sin(p))*H*0.08;
+        body.rotation.x=Math.sin(p+Math.PI/2)*0.07; body.position.y=by+Math.abs(Math.sin(p))*H*0.06;
       } else { /* trot: diagonal pairs */
         B.FL.rotation.x=B.BR.rotation.x=Math.sin(p)*amp; B.FR.rotation.x=B.BL.rotation.x=Math.sin(p+Math.PI)*amp;
         body.position.y=by+Math.abs(Math.sin(p))*H*0.03; body.rotation.z=Math.sin(p)*0.03;
