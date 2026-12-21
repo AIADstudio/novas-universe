@@ -117,7 +117,7 @@
     if(scene==="closet") return "ARROWS  CHOOSE      SPACE  GO      M  SOUND";
     if(scene==="stages") return "ARROWS  CHOOSE      SPACE  PLAY      ESC  BACK";
     if(scene==="result") return "SPACE  NEXT      R  AGAIN      ESC  STARMAP";
-    if(scene==="town"&&typeof T3!=="undefined"&&T3.on) return "WASD  WALK      SHIFT  RUN      Q E  LOOK AROUND      SPACE  JUMP / TALK      T  TASKS      ESC  MAP";
+    if(scene==="town"&&typeof T3!=="undefined"&&T3.on) return "WASD  WALK      SHIFT  RUN      Q E  LOOK AROUND      SPACE  JUMP / TALK      R  POWER      G  POWER 2      T  TASKS      ESC  MAP";
     if(scene==="town") return "LEFT RIGHT  WALK      UP  JUMP      SPACE  TALK / ENTER      T  TASKS      1-7  FRIEND      ESC  MAP";
     if(scene==="tasks") return "UP DOWN  CHOOSE      SPACE  GO      ESC  BACK";
     if(scene==="boutique") return "ARROWS  CHOOSE      SPACE  WEAR      1-7  FRIEND      ESC  BACK";
