@@ -1265,7 +1265,7 @@ function t3Hud(){
 }
 
 /* ---------------- hero powers in 3D: two buttons, every hero different ---------------- */
-const T3P={p1:{x:902,y:298,r:44},p2:{x:788,y:360,r:41}};
+const T3P={p1:{x:902,y:308,r:43},p2:{x:788,y:366,r:41}};
 const T3PCD={nova:[10,8],lumi:[6,7],mochi:[7,9],posie:[6,8],zuzu:[4,6],taffy:[3,6],sable:[8,5]};
 function t3PowReset(){T3.pw={fly:0,flyY:0,flyBase:0,cd1:0,cd2:0,m1:1,m2:1,scale:1,tscale:1,spd:1,small:0,big:0,glide:0,mag:0,light:0,dash:0,dx:0,dz:0,trail:0,tcol:null,steps:[],rings:[],spring:null}}
 function t3PowStep(dt){

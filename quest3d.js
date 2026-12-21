@@ -4,7 +4,7 @@
    a fallen log Mochi squishes under, a gap Nova flies over, rocks Posie
    sketches steps up, thorns Taffy dashes through, and dark mist Sable lights.
    Same rules and maps as the old one, so nothing about winning changes. */
-const Q3={on:false,T:2.6};
+const Q3={on:false,T:3.4};
 const Q3B={clue:{x:902,y:196,r:34}};
 function q3Ok(){return typeof THREE!=="undefined"&&window.THREE&&typeof t3Can==="function"&&!T3.failed&&t3Init()}
 function q3Pos(c,r){return {x:(c-(M.cols-1)/2)*Q3.T, z:(r-(M.rows-1)/2)*Q3.T}}
@@ -32,7 +32,7 @@ function q3Build(){
     fragmentShader:"uniform vec3 top,mid,low,bot;varying vec3 vP;void main(){float h=vP.y;vec3 c=h>0.18?mix(mid,top,smoothstep(0.18,0.75,h)):(h>0.0?mix(low,mid,smoothstep(0.0,0.18,h)):mix(low,bot,smoothstep(0.0,-0.35,h)));gl_FragColor=vec4(c,1.0);\n#include <colorspace_fragment>\n}"}));
   sky.renderOrder=-10; S.add(sky);
   if(typeof t3Pano==="function")t3Pano(S,4);
-  S.add(new THREE.HemisphereLight(TH.hemi[0],TH.hemi[1],1.35));
+  S.add(new THREE.HemisphereLight(TH.hemi[0],TH.hemi[1],1.7));
   const dl=new THREE.DirectionalLight(TH.sun,2.0); dl.castShadow=true; dl.shadow.mapSize.set(1536,1536);
   const sc=dl.shadow.camera; sc.left=-30;sc.right=30;sc.top=30;sc.bottom=-30;sc.near=1;sc.far=140; dl.shadow.bias=-0.0006; dl.shadow.normalBias=0.03;
   S.add(dl); S.add(dl.target); Q3.sun=dl;
@@ -49,29 +49,36 @@ function q3Build(){
   const ptx=new THREE.CanvasTexture(pc); ptx.colorSpace=THREE.SRGBColorSpace;
   const path=new THREE.Mesh(new THREE.PlaneGeometry(Wd,Hd),new THREE.MeshStandardMaterial({map:ptx,transparent:true,roughness:0.9,depthWrite:false}));
   path.rotation.x=-Math.PI/2; path.position.y=0.02; path.receiveShadow=true; S.add(path);
-  /* trees and bushes for every wall square */
+  /* hedges for every wall square, tall trees along the edge and here and there,
+     with their leaves high up so you can always see her from behind */
   const walls=[]; for(let r=0;r<M.rows;r++)for(let c=0;c<M.cols;c++)if(M.map[r][c]==="#")walls.push([c,r]);
-  const nTree=walls.length, trunkG=new THREE.CylinderGeometry(0.22,0.36,2.6,8); trunkG.translate(0,1.3,0);
-  const leafG=new THREE.IcosahedronGeometry(1,1), bushG=new THREE.IcosahedronGeometry(1,1);
-  const trunks=new THREE.InstancedMesh(trunkG,new THREE.MeshStandardMaterial({color:"#6b4a3a",roughness:0.9}),nTree);
-  const leaves=new THREE.InstancedMesh(leafG,new THREE.MeshStandardMaterial({color:"#ffffff",roughness:0.8,flatShading:true}),nTree*3);
-  const bushes=new THREE.InstancedMesh(bushG,new THREE.MeshStandardMaterial({color:"#ffffff",roughness:0.85,flatShading:true}),nTree*2);
-  [trunks,leaves,bushes].forEach(function(m){m.castShadow=true;m.receiveShadow=true});
+  const trees=walls.filter(function(w){const edge=w[0]===0||w[1]===0||w[0]===M.cols-1||w[1]===M.rows-1; return edge?R()<0.7:R()<0.2});
+  const trunkG=new THREE.CylinderGeometry(0.2,0.34,5.2,8); trunkG.translate(0,2.6,0);
+  const leafG=new THREE.IcosahedronGeometry(1,1), bushG=new THREE.IcosahedronGeometry(1,1), hedgeG=new THREE.BoxGeometry(1,1,1);
+  const trunks=new THREE.InstancedMesh(trunkG,new THREE.MeshStandardMaterial({color:"#6b4a3a",roughness:0.9}),trees.length);
+  const leaves=new THREE.InstancedMesh(leafG,new THREE.MeshStandardMaterial({color:"#ffffff",roughness:0.8,flatShading:true}),trees.length*3);
+  const hedges=new THREE.InstancedMesh(hedgeG,new THREE.MeshStandardMaterial({color:"#ffffff",roughness:0.9}),walls.length);
+  const bushes=new THREE.InstancedMesh(bushG,new THREE.MeshStandardMaterial({color:"#ffffff",roughness:0.85,flatShading:true}),walls.length*3);
+  [trunks,leaves,hedges,bushes].forEach(function(m){m.castShadow=true;m.receiveShadow=true});
   const LEAF=["#2f8f6b","#3fae7e","#55c993","#2a6f63","#3a9c86","#ff9ec8","#b49cff","#68d6a8"], o=new THREE.Object3D(), col=new THREE.Color();
   let li=0, bi=0;
   walls.forEach(function(w,i){
-    const p=q3Pos(w[0],w[1]), edge=w[0]===0||w[1]===0||w[0]===M.cols-1||w[1]===M.rows-1, s=(edge?1.25:0.95)+R()*0.35;
-    const tx=p.x+(R()-0.5)*0.6, tz=p.z+(R()-0.5)*0.6;
-    o.position.set(tx,0,tz); o.rotation.set(0,R()*6,0); o.scale.set(s,s*(0.9+R()*0.4),s); o.updateMatrix(); trunks.setMatrixAt(i,o.matrix);
+    const p=q3Pos(w[0],w[1]);
+    o.position.set(p.x,0.6,p.z); o.rotation.set(0,0,0); o.scale.set(T*1.01,1.2,T*1.01); o.updateMatrix(); hedges.setMatrixAt(i,o.matrix);
+    col.set(i%2?"#2f7f5c":"#2a7556"); hedges.setColorAt(i,col);
     for(let k=0;k<3;k++){
-      o.position.set(tx+(R()-0.5)*1.1,2.6*s+0.4+k*0.75*s+(R()-0.5)*0.3,tz+(R()-0.5)*1.1); o.rotation.set(R(),R(),R());
-      const ls=(1.35-k*0.25)*s*(0.9+R()*0.3); o.scale.set(ls,ls*0.85,ls); o.updateMatrix(); leaves.setMatrixAt(li,o.matrix);
-      col.set(LEAF[(R()<0.16?5+Math.floor(R()*2):Math.floor(R()*5))]); col.offsetHSL(0,0,(R()-0.5)*0.06); leaves.setColorAt(li,col); li++}
-    for(let k=0;k<2;k++){
-      o.position.set(p.x+(R()-0.5)*1.6,0.35,p.z+(R()-0.5)*1.6); o.rotation.set(0,R()*6,0); const bs=0.7+R()*0.45; o.scale.set(bs,bs*0.75,bs); o.updateMatrix();
-      bushes.setMatrixAt(bi,o.matrix); col.set(R()<0.2?"#ff9ec8":(R()<0.5?"#3d9a6c":"#2f7f5c")); bushes.setColorAt(bi,col); bi++}
+      o.position.set(p.x+(R()-0.5)*T*0.7,1.25+R()*0.25,p.z+(R()-0.5)*T*0.7); o.rotation.set(0,R()*6,0); const bs=0.75+R()*0.4; o.scale.set(bs,bs*0.7,bs); o.updateMatrix();
+      bushes.setMatrixAt(bi,o.matrix); col.set(R()<0.22?(R()<0.5?"#ff9ec8":"#c9a8ff"):(R()<0.5?"#3d9a6c":"#48ad79")); bushes.setColorAt(bi,col); bi++}
   });
-  S.add(trunks); S.add(leaves); S.add(bushes);
+  trees.forEach(function(w,i){
+    const p=q3Pos(w[0],w[1]), s=0.9+R()*0.35, tx=p.x+(R()-0.5)*0.8, tz=p.z+(R()-0.5)*0.8;
+    o.position.set(tx,0,tz); o.rotation.set(0,R()*6,0); o.scale.set(s,s*(0.95+R()*0.25),s); o.updateMatrix(); trunks.setMatrixAt(i,o.matrix);
+    for(let k=0;k<3;k++){
+      o.position.set(tx+(R()-0.5)*1.4,5.4*s+0.3+k*0.8*s,tz+(R()-0.5)*1.4); o.rotation.set(R(),R(),R());
+      const ls=(1.7-k*0.3)*s*(0.9+R()*0.3); o.scale.set(ls,ls*0.8,ls); o.updateMatrix(); leaves.setMatrixAt(li,o.matrix);
+      col.set(LEAF[(R()<0.18?5+Math.floor(R()*2):Math.floor(R()*5))]); col.offsetHSL(0,0,(R()-0.5)*0.06); leaves.setColorAt(li,col); li++}
+  });
+  S.add(trunks); S.add(leaves); S.add(hedges); S.add(bushes);
   /* glowing mushrooms and flowers along the paths */
   const mush=new THREE.Group(); S.add(mush);
   const capG=new THREE.SphereGeometry(0.28,12,8,0,Math.PI*2,0,Math.PI/2), stemG=new THREE.CylinderGeometry(0.07,0.09,0.3,6); stemG.translate(0,0.15,0);
@@ -169,7 +176,7 @@ function q3Enter(){
     for(let r=0;r<M.rows;r++)for(let c=0;c<M.cols;c++)if(M.map[r][c]==="."&&!sx&&r===Math.floor((M.py-QOY)/TS)&&c===Math.floor((M.px-QOX)/TS)){const p=q3Pos(c,r);sx=p.x;sz=p.z}
     if(!sx){const c=Math.floor((M.px-QOX)/TS), r=Math.floor((M.py-QOY)/TS), p=q3Pos(c,r); sx=p.x; sz=p.z}
     Q3.P={x:sx,z:sz,y:0,vy:0,ground:true,face:Math.PI/2,spd:0,vx:0,vz:0,petX:sx-1.4,petZ:sz,petY:0,petV:0,petYaw:Math.PI/2};
-    Q3.camYaw=Math.PI/2; Q3.camPitch=0.42; Q3.cd=6.2; Q3.last=performance.now(); Q3.tt=0; Q3.fly=0; Q3.dash=0; Q3.light=0; Q3.cd1=0; Q3.cd2=0; Q3.land=0; Q3.mag=0;
+    Q3.camYaw=Math.PI/2; Q3.camPitch=0.6; Q3.cd=7.6; Q3.last=performance.now(); Q3.tt=0; Q3.fly=0; Q3.dash=0; Q3.light=0; Q3.cd1=0; Q3.cd2=0; Q3.land=0; Q3.mag=0;
     Q3.rig=null; Q3.pet=null; Q3.on=true; JS.id=null; DR.id=null;
     return true;
   }catch(e){try{console.error(e)}catch(_){} Q3.on=false; return false}
