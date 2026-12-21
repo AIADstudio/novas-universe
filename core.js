@@ -18,7 +18,7 @@ const GOLD="#ffc95c", MAG="#ff5aa8", CYAN="#5fe8ff", VIOLET="#9b6bff", MINT="#5f
 
 /* ---------------- cast ---------------- */
 const CHARS=[
-{id:"nova",name:"Nova",power:"Double Jump",power2:"Heart Magnet",tok:"#ff6fb5",build:1.00,
+{id:"nova",name:"Nova",power:"Flying",power2:"Heart Magnet",tok:"#ff6fb5",build:1.00,
  skin:"#a3693d",skinSh:"#75462a",hair:"#2b1a24",hairLt:"#59374a",
  s1:"#ff7cbe",s2:"#b63c86",pants:"#6b43b8",pantsSh:"#452a7c",trim:"#ffd470",boot:"#fff6ff"},
 {id:"lumi",name:"Lumi",power:"Rainbow Bridge",power2:"Rainbow Glide",tok:"#f0dcff",build:0.99,

@@ -117,7 +117,7 @@
     if(scene==="closet") return "ARROWS  CHOOSE      SPACE  GO      M  SOUND";
     if(scene==="stages") return "ARROWS  CHOOSE      SPACE  PLAY      ESC  BACK";
     if(scene==="result") return "SPACE  NEXT      R  AGAIN      ESC  STARMAP";
-    if(scene==="town"&&typeof T3!=="undefined"&&T3.on) return "WASD  WALK      SHIFT  RUN      Q E  LOOK AROUND      SPACE  JUMP / TALK      T  TASKS      ESC  MAP";
+    if(scene==="town"&&typeof T3!=="undefined"&&T3.on) return "WASD  WALK      SHIFT  RUN      Q E  LOOK AROUND      SPACE  JUMP / TALK      R  POWER      G  POWER 2      T  TASKS      ESC  MAP";
     if(scene==="town") return "LEFT RIGHT  WALK      UP  JUMP      SPACE  TALK / ENTER      T  TASKS      1-7  FRIEND      ESC  MAP";
     if(scene==="tasks") return "UP DOWN  CHOOSE      SPACE  GO      ESC  BACK";
     if(scene==="boutique") return "ARROWS  CHOOSE      SPACE  WEAR      1-7  FRIEND      ESC  BACK";
@@ -128,6 +128,7 @@
     if(ty==="race"&&M.r3) return "LEFT RIGHT  STEER      HOLD SPACE  DRIFT      E  ITEM      DOWN  BRAKE";
     if(ty==="race") return "LEFT RIGHT  STEER      UP  HOP      DOWN  SLOW      SPACE  ITEM";
     if(ty==="contest") return "UP DOWN  AIM      HOLD SPACE, LET GO  SHOOT";
+    if(ty==="quest"&&typeof Q3!=="undefined"&&Q3.on) return "WASD  WALK      Q E  LOOK      SPACE  JUMP      R  POWER      G  POWER 2      H  CLUE";
     if(ty==="quest") return "ARROWS  MOVE      SPACE  POWER      H  CLUE      1-7  FRIEND";
     if(ty==="fly") return "ARROWS  FLY AND DODGE";
     if(ty==="swim") return "UP DOWN  SWIM";

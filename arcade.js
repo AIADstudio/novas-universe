@@ -345,7 +345,7 @@ function castFX(name,col,x,y){
   const P0=MODE_platform, oPow=P0.power, oPress=P0.press, oTap=P0.tap, oUpd=P0.update, oDraw=P0.draw, oInit=P0.init;
   P0.init=function(){
     oInit.call(this);
-    M.cool2=0; M.magT=0; M.glideT=0; M.bigT=0; M.springs=[]; M.waves=[]; M.flashT=0; M.fx2=[];
+    M.cool2=0; M.magT=0; M.flyT=0; M.glideT=0; M.bigT=0; M.springs=[]; M.waves=[]; M.flashT=0; M.fx2=[];
   };
   /* power 1: same idea as before, now stronger and with a big show */
   P0.power=function(){
@@ -359,7 +359,7 @@ function castFX(name,col,x,y){
       b.alive=false;burst(b.x+b.w/2,b.y+b.h/2,20,[CYAN,"#fff"])}});
     if(id==="taffy")P.dash=40;
     if(id==="sable")M.lightT=560;
-    if(id==="nova"){P.vy=-14.6;M.fx2.push({k:"hearts",x:P.x,y:P.y+P.h,life:40})}
+    if(id==="nova"){M.flyT=330;P.vy=-7;P.ground=false;P.cool=420;M.fx2.push({k:"hearts",x:P.x,y:P.y+P.h,life:40})}
     if(id==="mochi"&&!P.squish)return;
     castFX(c.power,c.tok,P.x,P.y+P.h/2);
   };
@@ -405,6 +405,9 @@ function castFX(name,col,x,y){
       M.sq.forEach(function(s){if(s.got)return;const dx=cx-s.x,dy=cy-s.y;
         if(dx*dx+dy*dy<320*320){s.x+=dx*0.08;s.y+=dy*0.08}});
       if(t%4===0)M.fx2.push({k:"heart",x:cx+(Math.random()-.5)*60,y:cy-30,life:34})}
+    /* Flying: Nova's wings hold her up, tap jump to climb */
+    if(M.flyT>0){M.flyT--; if(M.flyT>300)P.vy=-6.5; else if(P.vy>0.35)P.vy=0.35; P.ground=false;
+      if(t%3===0)M.fx2.push({k:"heart",x:P.x-P.face*16,y:P.y+P.h*0.5,life:30})}
     /* Rainbow Glide: float down slowly */
     if(M.glideT>0){M.glideT--; if(!P.ground&&P.vy>1.1)P.vy=1.1;
       if(t%2===0)M.fx2.push({k:"rb",x:P.x-P.face*14,y:P.y+P.h*0.6,life:40})}
@@ -472,7 +475,8 @@ function castFX(name,col,x,y){
     /* which powers this hero has */
     label(c.power2.toUpperCase(),b.x,b.y-b.r-8,12,"#fff");
     const pb=PLAT_BTN.power; label(c.power.toUpperCase(),pb.x-pb.r-6,pb.y+5,12,"#fff","right");
-    let tm=M.magT||M.glideT||M.bigT;
+    let tm=M.magT||M.glideT||M.bigT, fl=M.flyT>0;
+    if(fl){const pb2=PLAT_BTN.power; bar(pb2.x-50,pb2.y-pb2.r-22,100,8,M.flyT/330,c.tok)}
     if(tm>0)bar(b.x-50,b.y-b.r-34,100,8,tm/420,c.tok);
   };
 })();

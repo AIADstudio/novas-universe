@@ -98,7 +98,7 @@ const SP={a:0,v:0.7,auto:true,drag:null,lastX:0,pw:null,idle:0,from:"boutique",n
 const SP_L={x:110,y:438,r:32}, SP_R={x:540,y:438,r:32};
 const SP_P1={x:606,y:206,w:330,h:96}, SP_P2={x:606,y:318,w:330,h:96};
 const POWER_TXT={
- "Double Jump":"Two big jumps, one right after the other",
+ "Flying":"Her wings lift her up so she can fly all around",
  "Heart Magnet":"Pulls every heart and star to her",
  "Rainbow Bridge":"Builds a rainbow you can walk on",
  "Rainbow Glide":"Floats down slowly on a rainbow",
@@ -162,10 +162,9 @@ function powerShow(c,P,x,y,H){
   const id=c.id, k=P.k, col=c.tok;
   function once(key,fn){if(!P.fired[key]){P.fired[key]=1;fn()}}
   if(id==="nova"&&k===1){
-    const a=p<0.45?Math.sin(p/0.45*Math.PI)*0.28:(p<0.95?Math.sin((p-0.45)/0.5*Math.PI)*0.42:0);
-    o.dy=-a*H;
-    once("j1",function(){burst(x,y,16,["#ff6fb5","#fff",GOLD]);sfx("jump")});
-    if(p>0.45)once("j2",function(){burst(x,y-H*0.28,20,["#ff6fb5","#fff",GOLD]);sfx("jump")});
+    const up=p<0.25?Math.sin(p/0.25*Math.PI/2):(p<0.8?1:Math.cos((p-0.8)/0.2*Math.PI/2)), a=up*0.4+(p>0.2&&p<0.85?Math.sin(p*30)*0.025:0);
+    o.dy=-a*H; o.dx=Math.sin(p*Math.PI*2)*H*0.12;
+    once("j1",function(){burst(x,y,22,["#ff6fb5","#fff",GOLD]);sfx("jump")});
     o.after=function(){for(let i=0;i<6;i++){const q=(p*6+i*0.17)%1;ctx.save();ctx.globalAlpha=(1-q)*0.8;
       ctx.fillStyle="#ff6fb5";heartPath(x+Math.sin(i*2.3)*40,y-q*H*0.5,9+i);ctx.fill();ctx.restore()}};
   }

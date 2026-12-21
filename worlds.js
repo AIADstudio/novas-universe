@@ -287,7 +287,7 @@ const MODE_platform={
   const P=M.P,id=CHARS[who].id;
   if(P.squish){P.squish=false;P.vy=-15.6;P.ground=false;burst(P.x,P.y+P.h,8,["#fff"]);return}
   if(P.ground){P.vy=-13.4;P.ground=false;P.jumps=1;P.sqz=-0.2;burst(P.x,P.y+P.h,7,["#fff"])}
-  else if(id==="nova"&&P.jumps<2){P.vy=-11.8;P.jumps=2;ring(P.x,P.y+32,CHARS[0].tok)}
+  else if(id==="nova"&&M.flyT>0){P.vy=-8;ring(P.x,P.y+32,CHARS[0].tok)}
  },
  press:function(code){
   if(code==="ArrowUp"||code==="KeyW")this.jump();
