@@ -25,9 +25,9 @@ function fl3Build(){
   const S=new THREE.Scene(); FL3.scene=S; FL3.anim=[];
   S.fog=new THREE.Fog("#2a1a5e",60,260);
   const sky=new THREE.Mesh(new THREE.SphereGeometry(600,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
-    uniforms:{top:{value:new THREE.Color("#0b0a2e")},mid:{value:new THREE.Color("#2a1a6a")},low:{value:new THREE.Color("#8a4fb8")},bot:{value:new THREE.Color("#2a1a5e")}},
+    uniforms:{top:{value:new THREE.Color("#0b0a2e")},mid:{value:new THREE.Color("#2a1a6a")},low:{value:new THREE.Color("#8a4fb8")},bot:{value:new THREE.Color("#f0c8f0")}},
     vertexShader:"varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
-    fragmentShader:"uniform vec3 top,mid,low,bot;varying vec3 vP;void main(){float h=vP.y;vec3 c=h>0.12?mix(mid,top,smoothstep(0.12,0.7,h)):(h>-0.05?mix(low,mid,smoothstep(-0.05,0.12,h)):mix(low,bot,smoothstep(-0.05,-0.4,h)));gl_FragColor=vec4(c,1.0);}"}));
+    fragmentShader:"uniform vec3 top,mid,low,bot;varying vec3 vP;void main(){float h=vP.y;vec3 c=h>0.12?mix(mid,top,smoothstep(0.12,0.7,h)):(h>-0.05?mix(low,mid,smoothstep(-0.05,0.12,h)):mix(low,bot,smoothstep(-0.05,-0.25,h)));gl_FragColor=vec4(c,1.0);}"}));
   sky.renderOrder=-10; FL3.sky=sky; S.add(sky);
   if(typeof t3Pano==="function")t3Pano(S,6);
   S.add(new THREE.HemisphereLight("#d8c8ff","#3a2a6a",1.3));
@@ -45,6 +45,12 @@ function fl3Build(){
     const geo=new THREE.PlaneGeometry(260,70,40,1), m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:at,color:a[0],transparent:true,opacity:0.55,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,fog:false}));
     m.position.set(a[1],38+i*8,170+i*30); m.rotation.y=(i-1)*0.25; S.add(m);
     FL3.aur.push({m:m,base:geo.attributes.position.array.slice(),ph:a[2]})});
+  /* a sea of soft clouds far below */
+  const sea=t3Canvas(512,512,function(g,w,h){g.fillStyle="#e8c8f4"; g.fillRect(0,0,w,h); const r2=t3Rng(5);
+    for(let i=0;i<220;i++){const x=r2()*w, y=r2()*h, rr2=20+r2()*60, gr=g.createRadialGradient(x,y,2,x,y,rr2); gr.addColorStop(0,r2()<0.5?"rgba(255,255,255,.9)":"rgba(255,214,240,.85)"); gr.addColorStop(1,"rgba(255,255,255,0)"); g.fillStyle=gr; g.fillRect(x-rr2,y-rr2,rr2*2,rr2*2)}});
+  sea.wrapS=sea.wrapT=THREE.RepeatWrapping; sea.repeat.set(6,6); FL3.seaT=sea;
+  FL3.sea=new THREE.Mesh(new THREE.PlaneGeometry(700,700),new THREE.MeshStandardMaterial({map:sea,roughness:1,emissive:"#5a3a8a",emissiveIntensity:0.25}));
+  FL3.sea.rotation.x=-Math.PI/2; FL3.sea.position.y=-18; S.add(FL3.sea);
   /* clouds far below, recycled as you fly */
   FL3.clouds=[]; const saveL=T3.L; T3.L={cols:[],solid:[],anim:[],mapHouses:[]};
   try{for(let i=0;i<14;i++){const g=new THREE.Group(); S.add(g); t3Cloud(g,T3.L,0,0,0,3+R()*3); g.position.set((R()-0.5)*90,-14-R()*6,R()*240); FL3.clouds.push(g)}}finally{T3.L=saveL}
@@ -59,7 +65,7 @@ function fl3Build(){
   sh.moveTo(-1.6,0.1); sh.quadraticCurveTo(-0.7,0.42,0,0.2); sh.quadraticCurveTo(0.7,0.42,1.6,0.1); sh.quadraticCurveTo(0.7,-0.28,0,-0.24); sh.quadraticCurveTo(-0.7,-0.28,-1.6,0.1);
   const gg=new THREE.ExtrudeGeometry(sh,{depth:0.06,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.03,bevelSegments:2}); gg.rotateX(-Math.PI/2); gg.center();
   FL3.glider=new THREE.Mesh(gg,t3Mat(c.s1,{emissive:c.s2,emissiveIntensity:0.35,roughness:0.35,metalness:0.2})); S.add(FL3.glider);
-  FL3.trail=[]; for(let i=0;i<2;i++){const tg=new THREE.BufferGeometry(); const arr=new Float32Array(40*3); tg.setAttribute("position",new THREE.BufferAttribute(arr,3));
+  FL3.trail=[]; for(let i=0;i<2;i++){const tg=new THREE.BufferGeometry(); const arr=new Float32Array(14*3); tg.setAttribute("position",new THREE.BufferAttribute(arr,3));
     const l=new THREE.Line(tg,new THREE.LineBasicMaterial({color:c.tok,transparent:true,opacity:0.6})); l.frustumCulled=false; S.add(l); FL3.trail.push({l:l,a:arr,n:0})}
   /* the obstacles are made as they come near */
   FL3.objs=new Map();
@@ -115,7 +121,7 @@ function fl3Update(){
   for(let i=0;i<FL3.bl.length;i++){if(FL3.bl[i]<=0)continue; FL3.bl[i]-=dt; FL3.bp[i*3]+=FL3.bv[i*3]*dt; FL3.bp[i*3+1]+=FL3.bv[i*3+1]*dt; FL3.bp[i*3+2]+=FL3.bv[i*3+2]*dt; if(FL3.bl[i]<=0)FL3.bp[i*3+1]=-999}
   FL3.pts.geometry.attributes.position.needsUpdate=true; FL3.pts.geometry.attributes.color.needsUpdate=true;
   /* sky things travel with you */
-  FL3.sky.position.set(P.x,0,P.z); FL3.stars.position.set(P.x,0,P.z);
+  FL3.sky.position.set(P.x,0,P.z); FL3.stars.position.set(P.x,0,P.z); FL3.sea.position.set(P.x,-18,P.z+100); FL3.seaT.offset.set(P.x/700*6,-P.z/700*6);
   FL3.aur.forEach(function(a,i){a.m.position.z=P.z+170+i*30; const arr=a.m.geometry.attributes.position.array;
     for(let k=0;k<arr.length;k+=3){arr[k+2]=a.base[k+2]+Math.sin(a.base[k]*0.05+tt*0.6+a.ph)*8} a.m.geometry.attributes.position.needsUpdate=true;
     a.m.material.opacity=0.45+Math.sin(tt*0.4+a.ph)*0.12});
@@ -170,7 +176,7 @@ function fl3Render(){
   FL3.glider.visible=!nova&&!blink; FL3.glider.position.set(P.x,P.y-0.22,P.z); FL3.glider.rotation.set(pitch,0,bank);
   /* ribbon trails from the wingtips */
   FL3.trail.forEach(function(tr,i){const d=i?1:-1, a=tr.a; for(let k=a.length/3-1;k>0;k--){a[k*3]=a[(k-1)*3];a[k*3+1]=a[(k-1)*3+1];a[k*3+2]=a[(k-1)*3+2]-0.0}
-    a[0]=P.x+d*1.5*Math.cos(bank); a[1]=P.y-0.2+d*1.5*Math.sin(bank); a[2]=P.z; if(tr.n<40){for(let k=1;k<40;k++){a[k*3]=a[0];a[k*3+1]=a[1];a[k*3+2]=a[2]} tr.n=40}
+    a[0]=P.x+d*1.5*Math.cos(bank); a[1]=P.y-0.2+d*1.5*Math.sin(bank); a[2]=P.z; if(tr.n<14){for(let k=1;k<14;k++){a[k*3]=a[0];a[k*3+1]=a[1];a[k*3+2]=a[2]} tr.n=14}
     tr.l.geometry.attributes.position.needsUpdate=true});
   if(FL3.pet&&FL3.pet.root){FL3.pet.root.visible=!blink; p3Step(FL3.pet,dt,{x:P.x+1.3,y:P.y-0.2,z:P.z-1.6,face:0,spd:0,air:1}); if(FL3.pet.root)FL3.pet.root.position.y=P.y-0.1+Math.sin(tt*3)*0.15}
   try{rsBuild(); rsPlace(dt)}catch(e){}
@@ -204,7 +210,7 @@ function fl3Hud(){
 (function(){
   const Q=MODE_fly, oInit=Q.init, oUpd=Q.update, oDraw=Q.draw, oTap=Q.tap;
   const prevTop=ROS.cardTop; ROS.cardTop=function(){return FL3.on||(prevTop?prevTop():false)};
-  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:-2,fw:1,snap:true,get pin(){const P=FL3.P; return {x:P.x-2.4,y:P.y+0.4,z:P.z+2.6}},
+  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:-2,fw:1,snap:true,get pin(){const P=FL3.P; return {x:P.x-3.0,y:P.y+0.7,z:P.z+4.5}},
     on:function(){return FL3.on&&scene==="play"},get scene(){return FL3.scene},get P(){return FL3.P},get tt(){return FL3.tt},get dt(){return FL3.dt||0.016},ground:function(){return -99}});
   Q.init=function(){ oInit.apply(this,arguments); FL3.on=false; FL3.want=true };
   Q.update=function(){ if(FL3.want&&!FL3.on){FL3.want=false; fl3Enter()} oUpd.apply(this,arguments); if(FL3.on)fl3Update() };
