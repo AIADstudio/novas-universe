@@ -439,6 +439,7 @@ function r3Render(){
   for(let i=0;i<R3.bl.length;i++){ if(R3.bl[i]<=0)continue; R3.bl[i]-=dt; R3.bv[i*3+1]-=6*dt;
     R3.bp[i*3]+=R3.bv[i*3]*dt;R3.bp[i*3+1]+=R3.bv[i*3+1]*dt;R3.bp[i*3+2]+=R3.bv[i*3+2]*dt; if(R3.bl[i]<=0)R3.bp[i*3+1]=-999}
   R3.pts.geometry.attributes.position.needsUpdate=true; R3.pts.geometry.attributes.color.needsUpdate=true;
+  try{if(typeof rsBuild==="function"){rsBuild(); rsPlace(0.016)}}catch(e){}
   T3.r.render(R3.scene,cam);
   ctx.drawImage(T3.cv,0,0,W,H);
 }

@@ -11,6 +11,21 @@
     taffy:C+"b360dafd-0ce0-4a69-854a-073925d1d3e0.glb",
     sable:C+"acb85930-7517-4626-ad27-efd213dfc05f.glb",
     rossy:C+"7539e46c-1fd9-47c3-9638-ac6a255a10a7.glb",
+    /* Rossy's Closet: hair (0 curls, 1 braid, 2 ponytail) then outfit (0-4); only the picked one is loaded */
+    rossy01:C+"08b72f28-c2c7-4697-bce7-88301b6aa172.glb",
+    rossy02:C+"78cd6c55-6d7e-4da1-b1ba-c416ab844aad.glb",
+    rossy03:C+"19e856b9-a524-4e19-b0f5-7e074b71e266.glb",
+    rossy04:C+"0977adb2-efd1-4202-a946-f2ad599ab38e.glb",
+    rossy10:C+"8fed32ef-b5c5-4c5a-afd7-b77c065c4533.glb",
+    rossy11:C+"c7fda554-4045-4aa4-be30-94c8afb184e3.glb",
+    rossy12:C+"d16cb1cc-11ee-485e-b97f-8cd07f8601bd.glb",
+    rossy13:C+"ed44f9c6-cecc-47ad-88b8-d469201344bd.glb",
+    rossy14:C+"fef3a6e4-6a3c-4e42-88b8-a68cac1fd351.glb",
+    rossy20:C+"68ff2117-4a0e-41f2-9d9a-27242671a5cd.glb",
+    rossy21:C+"6983d117-2939-467c-b02b-4de23e29a2ff.glb",
+    rossy22:C+"71ae3759-9a19-4f62-9c17-7e7f25c36317.glb",
+    rossy23:C+"b1726016-a4dd-49ca-9dc4-dfac3bd0d399.glb",
+    rossy24:C+"19b11b39-f03c-402b-b41b-6d3d1b22a519.glb",
     pets:{bunny:C+"c6c2c6b9-2d90-4fd3-bc3b-a5d2681f37e5.glb",kitten:C+"123861fb-305f-4a1e-b3b5-a81861bf49a0.glb",pony:C+"4deef538-edcb-424d-be6a-a9715a03eaea.glb",
       puppy:C+"3792703b-9e4f-4f3f-afa9-4eb1f951c122.glb",fox:C+"f252243f-d0fe-4f85-8c5a-9eb26c1f210c.glb",seal:C+"5a5a79c0-f14f-4466-8099-ea8ec96990ab.glb",owl:C+"da704f3b-063a-4cbd-bf79-e5184fef5c77.glb"}
   };

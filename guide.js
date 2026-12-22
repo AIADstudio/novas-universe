@@ -10,7 +10,11 @@ const ROS={card:null,key:"",lastGoalT:0,lead:0,leadT:null,quiet:0,btn:{x:62,y:19
 try{const s=JSON.parse(localStorage.getItem("novaRossy")||"{}"); if(s.stars)ROS.stars=s.stars; ROS.trail=!!s.trail}catch(e){}
 function rsSave(){try{localStorage.setItem("novaRossy",JSON.stringify({stars:ROS.stars,trail:ROS.trail}))}catch(e){}}
 cimg(ROSF.face); cimg(ROSF.wings); cimg(ROSF.full);
-if(typeof H3_IDS!=="undefined"&&H3_IDS.indexOf("rossy")<0)H3_IDS.push("rossy");
+/* her main look is "rossy"; every other hair + outfit has its own 3D model, "rossy" + hair + outfit */
+if(typeof H3_IDS!=="undefined"){
+  if(H3_IDS.indexOf("rossy")<0)H3_IDS.push("rossy");
+  Object.keys(window.H3_FILES||{}).forEach(function(k){if(/^rossy\d\d$/.test(k)&&H3_IDS.indexOf(k)<0)H3_IDS.push(k)});
+}
 
 /* ---------------- her voice ---------------- */
 function rsVoice(){
@@ -33,10 +37,11 @@ function rsSay(text,icon,quiet){
   if(!quiet)rsSpeak(text.replace(/!/g,"! "));
 }
 function rsFace(x,y,r){
-  const im=cimg(ROSF.face);
+  const im=cimg(ROSF.face), L=ROS.look&&(ROS.look.h||ROS.look.o)?rsLookImg(ROS.look.h,ROS.look.o):null;
   ctx.save(); ctx.beginPath(); ctx.arc(x,y,r+3,0,7); ctx.fillStyle="#ff6fb5"; ctx.fill();
   ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle="#ffd6ec"; ctx.fill(); ctx.clip();
-  if(im)ctx.drawImage(im,x-r,y-r,r*2,r*2);
+  if(L)ctx.drawImage(L.im,L.x+191-58,L.y+104-58,116,116,x-r,y-r,r*2,r*2);
+  else if(im)ctx.drawImage(im,x-r,y-r,r*2,r*2);
   ctx.restore();
 }
 function rsIcon(k,x,y){
@@ -114,6 +119,7 @@ function rsCount(w){let n=0;for(let i=0;i<ROS.n;i++)if(ROS.stars[w]&(1<<i))n++;r
 /* ---------------- Rossy in 3D: her model, wings, halo, sparkle trail ---------------- */
 function rsWings(rig){
   const im=cimg(ROSF.wings);
+  if(rig.gone)return;
   if(!im){setTimeout(function(){if(rig.model)rsWings(rig)},400);return}
   const hw=im.width/2, wh=im.height, wy=1.25, ww=wy*hw/wh;
   rig.wings=new THREE.Group(); rig.body.add(rig.wings);
@@ -157,9 +163,32 @@ function rsBuild(){
   }
   const g=ROS.g;
   [g.root,g.trail,g.beam,g.arrow].forEach(function(o){if(o.parent!==S){if(o.parent)o.parent.remove(o);S.add(o)}});
-  if(!g.rig&&typeof h3Make==="function"&&window.H3_FILES&&H3_FILES.rossy){
-    g.rig=h3Make("rossy"); g.rig.root.scale.setScalar(1.15); g.root.add(g.rig.root);
-  }
+  rsDress(g);
+}
+/* which 3D model goes with the look picked in her closet */
+function rsLookId(){
+  const L=ROS.look||{h:0,o:0}, id=L.h||L.o?"rossy"+L.h+L.o:"rossy";
+  return window.H3_FILES&&H3_FILES[id]?id:"rossy";
+}
+/* put her in the picked look. Only that one is downloaded; the old one stays on until it is ready, then is let go */
+function rsDress(g){
+  if(typeof h3Make!=="function"||!window.H3_FILES||!H3_FILES.rossy)return;
+  let id=rsLookId(); if(g.bad&&g.bad[id])id="rossy";
+  if(g.next&&g.next.id!==id){rsLetGo(g.next); g.next=null}
+  if(!g.next&&(!g.rig||g.rig.id!==id)){g.next=h3Make(id); g.next.root.scale.setScalar(1.15)}
+  const n=g.next; if(!n)return;
+  if(n.failed){(g.bad=g.bad||{})[n.id]=1; delete H3.gl[n.id]; g.next=null; return}
+  if(!n.ready)return;
+  const had=g.rig; g.next=null; g.rig=n; g.root.add(n.root);
+  if(had){rsLetGo(had); if(g.pos&&rsHost().stage!==true&&typeof t3Burst==="function")t3Burst(g.pos.x,g.pos.y+1.1,g.pos.z,30,RAINBOW)}
+}
+/* free an old look's memory on the phone */
+function rsLetGo(r){
+  if(r.root.parent)r.root.parent.remove(r.root);
+  r.gone=true; r.mix=null;
+  if(r.wings)r.wings.traverse(function(o){if(o.isMesh){o.geometry.dispose(); if(o.material.map)o.material.map.dispose(); o.material.dispose()}});
+  const p=H3.gl[r.id]; delete H3.gl[r.id];
+  if(p)p.then(function(gl){gl.scene.traverse(function(o){if(o.isMesh){o.geometry.dispose(); const m=o.material; if(m){if(m.map)m.map.dispose(); m.dispose()}}})}).catch(function(){});
 }
 function rsHeroPainted(){
   const g=ROS.g, im=cimg(ROSF.full); if(!im||g.drawn)return;
@@ -187,8 +216,9 @@ function rsPlace(dt){
   let df=face-g.pos.face; df=Math.atan2(Math.sin(df),Math.cos(df)); g.pos.face+=df*Math.min(1,dt*5);
   g.root.position.set(g.pos.x,g.pos.y,g.pos.z);
   const rig=g.rig, ready=rig&&rig.ready;
-  g.spr.visible=!ready;
-  if(!ready){rsHeroPainted(); g.halo.position.set(0,2.32,0)}
+  /* the painted stand-in is her main look, so another look waits as a glowing halo instead */
+  g.spr.visible=!ready&&rsLookId()==="rossy";
+  if(!ready){if(g.spr.visible)rsHeroPainted(); g.halo.position.set(0,2.32,0)}
   else{
     if(!rig.wings&&!rig.wingTry){rig.wingTry=1; rsWings(rig)}
     h3Step(rig,dt,{x:0,y:0,z:0,face:g.pos.face,spd:0,ground:true});
@@ -369,7 +399,9 @@ const ROS_FIT=["Butterfly Gown","Evening Gown","Pink Jacket","Winter Coat","Trac
 const ROS_ATLAS={id:"85b4d3c9-862f-471d-8a1a-cce736333a90",cw:400,ch:533};   /* one picture: a row per hairstyle, a column per outfit */
 ROS.look={h:0,o:0};
 try{const s=JSON.parse(localStorage.getItem("novaRossyLook")||"{}"); if(s.h>=0&&s.h<3)ROS.look.h=s.h; if(s.o>=0&&s.o<5)ROS.look.o=s.o}catch(e){}
-function rsLookSave(){try{localStorage.setItem("novaRossyLook",JSON.stringify(ROS.look))}catch(e){}}
+function rsLookSave(){try{localStorage.setItem("novaRossyLook",JSON.stringify(ROS.look))}catch(e){} cimg(ROS_ATLAS.id);
+  if(ROS.g&&ROS.g.bad)ROS.g.bad=null}
+if(ROS.look.h||ROS.look.o)cimg(ROS_ATLAS.id);
 function rsLookImg(h,o){const im=ROS_ATLAS.id?cimg(ROS_ATLAS.id):null; return im?{im:im,x:o*ROS_ATLAS.cw,y:h*ROS_ATLAS.ch,w:ROS_ATLAS.cw,h:ROS_ATLAS.ch}:null}
 function rsLookCover(L,x,y,w,h,fy){ /* draw one look to fill a box, keeping her face in view */
   if(!L.im){L={im:L,x:0,y:0,w:L.width,h:L.height}}
@@ -426,6 +458,12 @@ EXTRA.rossy={
  }
 };
 function RSF_FULL(){return ROSF.full}
+/* she also flies along in the forest maze and beside the kart */
+(ROS.hosts=ROS.hosts||[]).push({stage:true,sd:1.7,fw:0.5,on:function(){return scene==="play"&&typeof Q3!=="undefined"&&Q3.on},get scene(){return Q3.scene},get P(){return Q3.P},
+  get tt(){return Q3.tt},get dt(){return Q3.dt||0.016},ground:function(){return 0}});
+(ROS.hosts=ROS.hosts||[]).push({stage:true,snap:true,on:function(){return scene==="play"&&!!(M&&M.r3&&M.me)},get scene(){return R3.scene},
+  get P(){const k=M.me; return {x:k.x,y:k.y,z:k.z,face:k.h}},get pin(){const k=M.me,s=Math.sin(k.h),c=Math.cos(k.h); return {x:k.x+c*3.1+s*3.6,y:k.y+0.7,z:k.z-s*3.1+c*3.6}},
+  get tt(){return R3.tt||0},get dt(){return 0.016},ground:function(){return 0}});
 /* a door to her closet from the boutique */
 const _rsBqDraw=EXTRA.boutique.draw, _rsBqTap=EXTRA.boutique.tap;
 EXTRA.boutique.draw=function(){

@@ -309,6 +309,7 @@ function q3Render(){
   Q3.shadow.position.set(P.x,0.05,P.z); Q3.shadow.scale.setScalar(Math.max(0.4,1-P.y*0.2)*(M.squish?0.6:1));
   if(Q3.pet&&Q3.pet.root){const fy=Q3.fly>0?1:0; p3Step(Q3.pet,Q3.dt||0.016,{x:P.petX,y:0,z:P.petZ,face:P.petYaw,spd:P.petV,air:P.y})}
   Q3.clueBeam.visible=M.clueT>0&&!!Q3.clueAt; if(Q3.clueBeam.visible){Q3.clueBeam.position.x=Q3.clueAt.x;Q3.clueBeam.position.z=Q3.clueAt.z;Q3.clueBeam.material.opacity=0.25+Math.sin(tt*5)*0.12}
+  try{if(typeof rsBuild==="function"){rsBuild(); rsPlace(Q3.dt||0.016)}}catch(e){}
   T3.r.render(Q3.scene,cam);
   ctx.drawImage(T3.cv,0,0,W,H);
 }
