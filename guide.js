@@ -166,7 +166,7 @@ let ROSV=null;
 function rsPlace(dt){
   const g=ROS.g; if(!g)return;
   const P=T3.P, tt=T3.tt, f=P.face, fx=Math.sin(f), fz=Math.cos(f), rx=Math.cos(f), rz=-Math.sin(f);
-  let want={x:P.x-rx*1.6-fx*0.5, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*1.6-fz*0.5};
+  let want={x:P.x-rx*1.8+fx*0.6, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*1.8+fz*0.6};
   let face=f;
   if(ROS.lead>0&&ROS.tg){
     const dx=ROS.tg.x-P.x, dz=ROS.tg.z-P.z, d=Math.hypot(dx,dz)||1, k=Math.min(d-1.2,6.5);
