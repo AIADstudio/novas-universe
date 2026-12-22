@@ -261,8 +261,8 @@ function sn3Render(){
   if(cam.fov!==60){cam.fov=60;cam.updateProjectionMatrix()}
   T3.r.toneMappingExposure=T3_THEME[5].exp||0.85;
   if(sp==="skate"){
-    SN3.camX+=(P.x*0.35-SN3.camX)*Math.min(1,dt*2);
-    cam.position.set(SN3.camX,6.2,-6.8); cam.lookAt(SN3.camX*0.6,0.6,6.2);
+    SN3.camX+=(P.x*0.6-SN3.camX)*Math.min(1,dt*2); SN3.camZ+=(P.z*0.5-SN3.camZ)*Math.min(1,dt*2);
+    cam.position.set(SN3.camX,4.4,-3.2+SN3.camZ*0.4); cam.lookAt(SN3.camX*1.1,0.7,P.z+1.5);
     SN3.spot.position.set(P.x,12,P.z-2); SN3.spot.target.position.set(P.x,0,P.z);
     SN3.sun.position.set(-10,30,-12); SN3.sun.target.position.set(0,0,6);
   } else if(sp==="blade"){
@@ -368,6 +368,7 @@ function sn3Hud(){
   (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:2.2,fw:-0.8,on:function(){return SN3.on&&scene==="play"},get scene(){return SN3.scene},
     get P(){const P=SN3.P; return {x:P.x,y:SN3.sport==="ski"?P.y:Math.max(0,P.y),z:P.z,face:SN3.sport==="skate"?P.face:0}},get tt(){return SN3.tt},get dt(){return SN3.dt||0.016},
     ground:function(x,z){return SN3.sport==="ski"?sn3SkiY(z):0}});
+  const prevTop=ROS.cardTop; ROS.cardTop=function(){return SN3.on||(prevTop?prevTop():false)};
   Q.init=function(){ oInit.apply(this,arguments); SN3.on=false; SN3.want=true };
   Q.update=function(){ if(SN3.want&&!SN3.on){SN3.want=false; sn3Enter()} oUpd.apply(this,arguments); if(SN3.on)sn3Update() };
   Q.draw=function(){ if(!SN3.on)return oDraw.apply(this,arguments);
