@@ -127,9 +127,9 @@ function rsWings(rig){
     if(side<0)rig.wingL=pv; else rig.wingR=pv;
   });
 }
-/* where she is flying right now: a town, or a 3D star-gate stage that sets ROS.host */
+/* where she is flying right now: a town, or a 3D star-gate stage that adds itself to ROS.hosts */
 function rsHost(){
-  if(ROS.host&&ROS.host.on())return ROS.host;
+  const hs=ROS.hosts||[]; for(let i=0;i<hs.length;i++)if(hs[i].on())return hs[i];
   return {scene:T3.scene,P:T3.P,tt:T3.tt,dt:T3.dt||0.016,ground:t3GroundBelow};
 }
 function rsBuild(){
@@ -171,12 +171,12 @@ let ROSV=null;
 function rsPlace(dt){
   const g=ROS.g; if(!g)return;
   const HO=rsHost(), P=HO.P, tt=HO.tt, f=P.face, fx=Math.sin(f), fz=Math.cos(f), rx=Math.cos(f), rz=-Math.sin(f);
-  const sd=ROS.host&&ROS.host.on()?2.3:1.8, fw=ROS.host&&ROS.host.on()?1.6:0.6;
+  const stg=HO!==null&&HO.stage===true, sd=stg?(HO.sd||2.3):1.8, fw=stg?(HO.fw===undefined?1.6:HO.fw):0.6;
   let want={x:P.x-rx*sd+fx*fw, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*sd+fz*fw};
   let face=f;
   if(ROS.lead>0&&ROS.tg){
     const dx=ROS.tg.x-P.x, dz=ROS.tg.z-P.z, d=Math.hypot(dx,dz)||1, k=Math.min(d-1.2,6.5);
-    if(ROS.host&&ROS.host.on()){const k2=Math.max(3.2,Math.min(d,6.5)); want={x:P.x+dx/d*k2-rx*1.7, y:Math.max(P.y,ROS.tg.y)+1.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k2-rz*1.7}}
+    if(stg){const k2=Math.max(3.2,Math.min(d,6.5)); want={x:P.x+dx/d*k2-rx*1.7, y:Math.max(P.y,ROS.tg.y)+1.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k2-rz*1.7}}
     else want={x:P.x+dx/d*k, y:Math.max(P.y,ROS.tg.y)+0.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k};
     face=Math.atan2(dx,dz);
   }
@@ -328,7 +328,8 @@ function rsTip(){
   const ty=WORLDS[world].type;
   if(ty==="platform")return {icon:"flag",text:"Run to the golden flag! Tap JUMP to hop over gaps, and tap it again in the air to go higher. Grab the 5 squishies on the way!"};
   if(ty==="race")return {icon:"car",text:"Race to the finish line! Drive through the rainbow boxes for surprises. Try to come first!"};
-  if(ty==="contest")return {icon:"bow",text:"Tap a target to shoot your arrow at it! Hit them all to win."};
+  if(ty==="contest"){if(M.kind===1)return {icon:"bow",text:"Tap the balloons to pop them before they float away! Shoot the green lucky clovers for an extra star."};
+    return {icon:"bow",text:"Tap a target and your arrow flies to it! Hit them all to win. Shoot the green lucky clovers for an extra star."}}
   if(ty==="quest")return {icon:"gem",text:"Find all the gold star shards in the forest, then go through the portal! Blue gems give you clues."};
   if(ty==="fly")return {icon:"star",text:"Fly as far as you can! Steer up and down and dodge the clouds."};
   if(ty==="snow"){const sp=M.sport||"";

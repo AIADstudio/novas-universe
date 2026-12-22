@@ -359,7 +359,7 @@ function pl3Tap(p,ph,id){
 /* ---------- plug into the old jump stages ---------- */
 (function(){
   const Q=MODE_platform, oInit=Q.init, oUpd=Q.update, oDraw=Q.draw, oTap=Q.tap, oPress=Q.press;
-  ROS.host={on:function(){return PL.on&&scene==="play"},get scene(){return PL.scene},get P(){return PL.P},get tt(){return PL.tt},get dt(){return PL.dt||0.016},ground:function(x,z,y){return pl3Ground(x,z,y)}};
+  (ROS.hosts=ROS.hosts||[]).push({stage:true,on:function(){return PL.on&&scene==="play"},get scene(){return PL.scene},get P(){return PL.P},get tt(){return PL.tt},get dt(){return PL.dt||0.016},ground:function(x,z,y){return pl3Ground(x,z,y)}});
   Q.init=function(){ oInit.apply(this,arguments); PL.on=false; PL.want=true };
   Q.update=function(){ if(PL.want&&!PL.on){PL.want=false; pl3Enter()} if(!PL.on)return oUpd.apply(this,arguments); pl3Update() };
   Q.draw=function(){ if(!PL.on)return oDraw.apply(this,arguments);
