@@ -267,7 +267,7 @@ function sn3Render(){
     SN3.sun.position.set(-10,30,-12); SN3.sun.target.position.set(0,0,6);
   } else if(sp==="blade"){
     SN3.camZ+=(P.z-SN3.camZ)*Math.min(1,dt*6); SN3.camY+=(P.y-SN3.camY)*Math.min(1,dt*3);
-    cam.position.set(3.6,2.7+SN3.camY*0.7,SN3.camZ-5.2); cam.lookAt(0.4,1.0+SN3.camY*0.8,SN3.camZ+4.5);
+    cam.position.set(1.7,2.5+SN3.camY*0.7,SN3.camZ-4.6); cam.lookAt(0.0,1.0+SN3.camY*0.8,SN3.camZ+5);
     SN3.sun.position.set(-12,30,P.z-10); SN3.sun.target.position.set(0,0,P.z+6);
   } else {
     SN3.camX+=(P.x-SN3.camX)*Math.min(1,dt*4); SN3.camZ=P.z; const gy=sn3SkiY(P.z);
@@ -365,7 +365,8 @@ function sn3Hud(){
 /* ---------- plug into the old snow sports ---------- */
 (function(){
   const Q=MODE_snow, oInit=Q.init, oUpd=Q.update, oDraw=Q.draw, oTap=Q.tap, oPress=Q.press;
-  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:2.2,fw:-0.8,on:function(){return SN3.on&&scene==="play"},get scene(){return SN3.scene},
+  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:2.2,fw:-0.8,get snap(){return SN3.sport!=="skate"},
+    get pin(){const P=SN3.P; if(SN3.sport==="blade")return {x:-2.1,y:P.y+0.6,z:P.z+3.2}; if(SN3.sport==="ski")return {x:P.x-2.4,y:P.y+0.7,z:P.z+3.0}; return null},on:function(){return SN3.on&&scene==="play"},get scene(){return SN3.scene},
     get P(){const P=SN3.P; return {x:P.x,y:SN3.sport==="ski"?P.y:Math.max(0,P.y),z:P.z,face:SN3.sport==="skate"?P.face:0}},get tt(){return SN3.tt},get dt(){return SN3.dt||0.016},
     ground:function(x,z){return SN3.sport==="ski"?sn3SkiY(z):0}});
   const prevTop=ROS.cardTop; ROS.cardTop=function(){return SN3.on||(prevTop?prevTop():false)};
