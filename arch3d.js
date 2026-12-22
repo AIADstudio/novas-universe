@@ -196,9 +196,9 @@ function ac3Screen(p){
   const v=ARC3.V.set(p.x,p.y,p.z).project(T3.cam); if(v.z>1)return null;
   return {x:(v.x+1)/2*W,y:(1-v.y)/2*H};
 }
-function ac3Pick(x,y,maxD){
+function ac3Pick(x,y,maxD,noClover){
   let best=null,bd=maxD;
-  ac3Cands().forEach(function(k){const s=ac3Screen(k.p); if(!s)return; const d=Math.hypot(s.x-x,s.y-y); if(d<bd){bd=d;best=k}});
+  ac3Cands().forEach(function(k){if(noClover&&k.c)return; const s=ac3Screen(k.p); if(!s)return; const d=Math.hypot(s.x-x,s.y-y); if(d<bd){bd=d;best=k}});
   return best;
 }
 function ac3Shoot(k){
@@ -403,7 +403,7 @@ function ac3Tap(p,ph,id){
   if(ph!=="down"){if(id===DR.id)DR.id=null; return}
   if(tokenTap(p))return;
   if(Math.hypot(p.x-ROS.btn.x,p.y-ROS.btn.y)<ROS.btn.r+8){ac3Help(false);return}
-  if(inCircle(p,AC3B.shoot)){ac3Shoot(ac3Pick(W/2,H*0.45,W)); return}
+  if(inCircle(p,AC3B.shoot)){ac3Shoot(ac3Pick(W/2,H*0.45,W,true)); return}
   const k=ac3Pick(p.x,p.y,120)||(p.y<H*0.8?ac3Pick(p.x,p.y,230):null);
   if(k){ac3Shoot(k); return}
   if(DR.id===null){DR.id=id;DR.lx=p.x;DR.ly=p.y}
@@ -420,7 +420,7 @@ function ac3Tap(p,ph,id){
     ac3Hud() };
   C.tap=function(p,ph,id){ if(!ARC3.on)return oTap.apply(this,arguments); ac3Tap(p,ph,id) };
   C.press=function(c){ if(!ARC3.on)return oPress.apply(this,arguments);
-    if(c==="Space"){ac3Shoot(ac3Pick(W/2,H*0.45,W));return}
+    if(c==="Space"){ac3Shoot(ac3Pick(W/2,H*0.45,W,true));return}
     if(c==="KeyH"){ac3Help(false);return}
     if(c==="ArrowLeft"||c==="KeyA"){ARC3.yaw=Math.max(-0.75,ARC3.yaw+0.12);return}
     if(c==="ArrowRight"||c==="KeyD"){ARC3.yaw=Math.min(0.75,ARC3.yaw-0.12);return}
