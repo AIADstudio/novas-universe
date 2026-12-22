@@ -46,7 +46,7 @@ function dm3Lights(S,sky,ground,sun,k){
 const DM3_SET={
   style: {hero:{x:1.75,z:3.7,face:Math.PI+0.45},cam:[0.0,2.0,0.5],look:[-1.55,1.55,5],ros:{pin:{x:2.9,y:1.1,z:6.6}}},
   rhythm:{hero:{x:0,z:10.5,face:Math.PI},cam:[0,3.4,-3.0],look:[0,1.3,6.5],ros:{pin:{x:3.4,y:1.2,z:7.5}}},
-  memory:{hero:{x:4.0,z:3.2,face:Math.PI-0.45},cam:[0,2.7,-1.6],look:[0,2.85,5.5],ros:{pin:{x:5.3,y:0.9,z:5.0}}},
+  memory:{hero:{x:4.0,z:3.2,face:Math.PI-0.45},cam:[0,2.85,-1.6],look:[0,3.0,5.5],ros:{pin:{x:5.4,y:1.2,z:7.2}}},
   finale:{hero:{x:-3.4,z:3.2,face:Math.PI+0.5},cam:[0,1.95,-2.6],look:[0,1.45,4.5],ros:{pin:{x:4.7,y:1.5,z:5.6}}}
 };
 function dm3Build(){
@@ -155,7 +155,7 @@ function dm3BuildMemory(S,R){
   S.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.4,map:dm3Glow(),transparent:true,depthWrite:false,color:"#fff6d8",fog:false})));
   const gr=new THREE.Mesh(new THREE.CircleGeometry(60,48),t3Mat("#3b2a6e",{roughness:0.9})); gr.rotation.x=-Math.PI/2; S.add(gr);
   /* the big wheel of six star lamps */
-  const cx=0, cy=2.55, cz=5.5, RR=2.3; DM3.wc={x:cx,y:cy,z:cz};
+  const cx=0, cy=2.8, cz=5.5, RR=2.3; DM3.wc={x:cx,y:cy,z:cz};
   const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.3,24),t3Mat("#ffd23f",{metalness:0.6,roughness:0.25,emissive:"#ffb300",emissiveIntensity:0.3}));
   hub.rotation.x=Math.PI/2; hub.position.set(cx,cy,cz); S.add(hub);
   const rimM=t3Mat("#ffd6f8",{emissive:"#ff9ee0",emissiveIntensity:0.35,metalness:0.3});
