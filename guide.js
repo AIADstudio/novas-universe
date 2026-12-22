@@ -1,0 +1,354 @@
+/* ===========================================================
+   NOVA'S UNIVERSE — Fairy Rossy, the guardian angel who flies
+   beside the hero, says what to do next, and leads the way.
+   Also: rainbow stars to find in every town.
+   =========================================================== */
+"use strict";
+const RSF={full:"fba53f77-4164-48c9-919c-42c92991cbba",wings:"3c0fda22-57e2-4188-a845-cf15e45db88a",face:"53fe5e46-9b83-4b44-b5de-5a6345683a7d"};
+const RS={card:null,key:"",lastGoalT:0,lead:0,leadT:null,quiet:0,btn:{x:62,y:198,r:34},n:10,
+  stars:[0,0,0,0,0,0,0],trail:false,seenMap:false,input:0,tipAgain:0,tip:"",voice:null};
+try{const s=JSON.parse(localStorage.getItem("novaRossy")||"{}"); if(s.stars)RS.stars=s.stars; RS.trail=!!s.trail}catch(e){}
+function rsSave(){try{localStorage.setItem("novaRossy",JSON.stringify({stars:RS.stars,trail:RS.trail}))}catch(e){}}
+cimg(RSF.face); cimg(RSF.wings); cimg(RSF.full);
+if(typeof H3_IDS!=="undefined"&&H3_IDS.indexOf("rossy")<0)H3_IDS.push("rossy");
+
+/* ---------------- her voice ---------------- */
+function rsVoice(){
+  if(RS.voice||!window.speechSynthesis)return RS.voice;
+  const vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)});
+  const like=["Samantha","Karen","Tessa","Moira","Victoria","Google US English","Zira","Female","Serena","Allison","Ava"];
+  for(let i=0;i<like.length&&!RS.voice;i++)RS.voice=vs.find(function(v){return v.name.indexOf(like[i])>=0})||null;
+  if(!RS.voice&&vs.length)RS.voice=vs[0];
+  return RS.voice;
+}
+function rsSpeak(s){
+  try{ if(!soundOn||!window.speechSynthesis)return; speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(s); const v=rsVoice(); if(v)u.voice=v;
+    u.rate=0.96; u.pitch=1.12; u.volume=1; speechSynthesis.speak(u) }catch(e){}
+}
+/* say something: her face, big words, a little picture, and out loud */
+function rsSay(text,icon,quiet){
+  const words=text.split(" ").length;
+  RS.card={text:text,icon:icon||"",t:0,dur:Math.max(5,words*0.45+2)};
+  if(!quiet)rsSpeak(text.replace(/!/g,"! "));
+}
+function rsFace(x,y,r){
+  const im=cimg(RSF.face);
+  ctx.save(); ctx.beginPath(); ctx.arc(x,y,r+3,0,7); ctx.fillStyle="#ff6fb5"; ctx.fill();
+  ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle="#ffd6ec"; ctx.fill(); ctx.clip();
+  if(im)ctx.drawImage(im,x-r,y-r,r*2,r*2);
+  ctx.restore();
+}
+function rsIcon(k,x,y){
+  ctx.save();
+  if(k==="pal"){ctx.fillStyle="#ff4fa3";heartPath(x,y,18);ctx.fill()}
+  else if(k==="item"){circ(x,y,15,GOLD);circ(x,y,7,"#fff")}
+  else if(k==="sq")drawSq({hue:0},x,y,0.9);
+  else if(k==="star")rsStar2D(x,y,17,t*0.03);
+  else if(k==="gate"){star(x,y,18,GOLD)}
+  else if(k==="flag"){ctx.fillStyle=GOLD;ctx.fillRect(x-10,y-18,4,36);ctx.fillStyle="#ff5aa8";ctx.beginPath();ctx.moveTo(x-6,y-18);ctx.lineTo(x+16,y-10);ctx.lineTo(x-6,y-2);ctx.fill()}
+  else if(k==="bow"){ctx.strokeStyle="#ffd23f";ctx.lineWidth=4;ctx.beginPath();ctx.arc(x+6,y,16,Math.PI*0.6,Math.PI*1.4);ctx.stroke();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-14,y);ctx.lineTo(x+14,y);ctx.stroke()}
+  else if(k==="car"){ctx.fillStyle="#ff5aa8";rr(x-18,y-6,36,14,6);ctx.fill();circ(x-10,y+9,5,"#333");circ(x+10,y+9,5,"#333")}
+  else if(k==="gem"){ctx.fillStyle="#9ff0ff";ctx.beginPath();ctx.moveTo(x,y-16);ctx.lineTo(x+13,y);ctx.lineTo(x,y+16);ctx.lineTo(x-13,y);ctx.fill()}
+  ctx.restore();
+}
+function rsStar2D(x,y,r,rot){
+  const cols=RAINBOW; ctx.save(); ctx.translate(x,y); ctx.rotate(rot||0);
+  const g=ctx.createLinearGradient(-r,-r,r,r); cols.forEach(function(c,i){g.addColorStop(i/(cols.length-1),c)});
+  ctx.fillStyle=g; ctx.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5, rr2=i%2?r*0.45:r; ctx.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}
+  ctx.closePath(); ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+}
+function rsCardDraw(){
+  const c=RS.card; if(!c)return;
+  c.t+=1/60; if(c.t>c.dur){RS.card=null;return}
+  if(scene==="town"&&typeof Z!=="undefined"&&Z.talk)return;
+  if(POP&&POP.length)return;
+  const a=Math.min(1,c.t*4,(c.dur-c.t)*2.5);
+  const w=Math.min(620,W-260), h=96, x=W/2-w/2;
+  const y=scene==="town"?H-h-14:(scene==="play"?150:(scene==="closet"?16:H-h-14));
+  ctx.save(); ctx.globalAlpha=Math.max(0,a);
+  ctx.fillStyle="rgba(46,12,72,.9)"; rr(x,y,w,h,26); ctx.fill();
+  ctx.strokeStyle="#ff8fd0"; ctx.lineWidth=3; rr(x,y,w,h,26); ctx.stroke();
+  rsFace(x+50,y+h/2,36);
+  label("FAIRY ROSSY",x+98,y+26,12,GOLD,"left");
+  const lines=wrapText(c.text,w-(c.icon?190:130),"800 18px ui-rounded,Avenir,sans-serif");
+  lines.slice(0,3).forEach(function(l,i){label(l,x+98,y+50+i*22-(lines.length>2?8:0),18,"#fff","left")});
+  if(c.icon){circ(x+w-46,y+h/2,30,"rgba(255,255,255,.16)");rsIcon(c.icon,x+w-46,y+h/2)}
+  ctx.restore();
+}
+const _rsPop=popDraw;
+popDraw=function(){_rsPop(); try{rsCardDraw(); rsMapHint()}catch(e){}};
+
+/* any tap or key counts as playing */
+addEventListener("pointerdown",function(){RS.input=performance.now()},true);
+addEventListener("keydown",function(){RS.input=performance.now()},true);
+
+/* ---------------- what to do next, in words a 6-year-old hears ---------------- */
+function rsGoal(){
+  const w=world, T=TOWNS[w], q=TST.q[w], hero=CHARS[who].name;
+  if(q===0)return {k:"q0",icon:"pal",text:(TST.seen["r"+w]?"":"Hi "+hero+"! It's me, Fairy Rossy. ")+"Let's go say hi to "+T.pal+"! Follow my sparkles."};
+  if(q===1)return {k:"q1",icon:"item",text:T.pal+" lost the "+T.itemName+"! It's up high. Follow my sparkles and jump to grab it."};
+  if(q===2)return {k:"q2",icon:"pal",text:"You got it! Now take the "+T.itemName+" back to "+T.pal+"."};
+  const n=5-sqCount(w);
+  if(n>0)return {k:"sq"+n,icon:"sq",text:n===5?"Now find the 5 hidden squishies! Tap my picture and I'll show you where.":"Squishy hunt! "+n+" more to find. I'll show you the way."};
+  if(!TST.done[w][2])return {k:"gate",icon:"gate",text:"Wonderful! Now go to the big star gate and play the games."};
+  const s=RS.n-rsCount(w);
+  if(s>0)return {k:"star"+s,icon:"star",text:"Can you find my rainbow stars? "+s+" more are hiding here."};
+  return {k:"all",icon:"gate",text:"You did everything here! Let's visit another world."};
+}
+function rsTarget(){
+  const L=T3.L, P=T3.P, q=TST.q[world];
+  if(q===0||q===2)return {x:L.pal.x,y:0,z:L.pal.z};
+  if(q===1)return {x:L.item.x,y:L.item.y-0.8,z:L.item.z};
+  function near(list,got){let b=null,bd=1e9; list.forEach(function(s,i){if(got(i))return; const d=Math.hypot(s.x-P.x,s.z-P.z); if(d<bd){bd=d;b=s}}); return b}
+  const sq=near(L.sq,function(i){return TST.sq[world]&(1<<i)});
+  if(sq)return {x:sq.x,y:Math.max(0,sq.y-0.8),z:sq.z};
+  if(!TST.done[world][2])return {x:L.gate.x,y:0,z:L.gate.z};
+  const st=RS.L?near(RS.L,function(i){return RS.stars[world]&(1<<i)}):null;
+  if(st)return {x:st.x,y:Math.max(0,st.y-0.8),z:st.z};
+  return {x:L.gate.x,y:0,z:L.gate.z};
+}
+function rsCount(w){let n=0;for(let i=0;i<RS.n;i++)if(RS.stars[w]&(1<<i))n++;return n}
+
+/* ---------------- Rossy in 3D: her model, wings, halo, sparkle trail ---------------- */
+function rsWings(rig){
+  const im=cimg(RSF.wings);
+  if(!im){setTimeout(function(){if(rig.model)rsWings(rig)},400);return}
+  const hw=im.width/2, wh=im.height, wy=1.25, ww=wy*hw/wh;
+  rig.wings=new THREE.Group(); rig.body.add(rig.wings);
+  [-1,1].forEach(function(side){
+    const c=document.createElement("canvas"); c.width=Math.round(hw); c.height=wh;
+    c.getContext("2d").drawImage(im,side>0?hw:0,0,hw,wh,0,0,hw,wh);
+    const tx=new THREE.CanvasTexture(c); tx.colorSpace=THREE.SRGBColorSpace;
+    const mat=new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:0.93,side:THREE.DoubleSide,depthWrite:false,alphaTest:0.04});
+    const geo=new THREE.PlaneGeometry(ww,wy); geo.translate(side*ww/2,wy*0.08,0);
+    const pv=new THREE.Group(); pv.add(new THREE.Mesh(geo,mat)); rig.wings.add(pv);
+    if(side<0)rig.wingL=pv; else rig.wingR=pv;
+  });
+}
+function rsBuild(){
+  const S=T3.scene; if(!S)return;
+  if(!RS.g){
+    const g=RS.g={root:new THREE.Group()};
+    /* the painted picture of her, until the 3D one has loaded */
+    g.cv=document.createElement("canvas"); g.cv.width=200; g.cv.height=330;
+    g.tx=new THREE.CanvasTexture(g.cv); g.tx.colorSpace=THREE.SRGBColorSpace;
+    g.spr=new THREE.Sprite(new THREE.SpriteMaterial({map:g.tx,transparent:true,depthWrite:false}));
+    g.spr.scale.set(1.3,2.15,1); g.spr.center.set(0.5,0); g.root.add(g.spr);
+    /* glowing halo */
+    g.halo=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.028,8,28),new THREE.MeshBasicMaterial({color:0xfff2a8,transparent:true,opacity:0.95}));
+    g.halo.rotation.x=Math.PI/2; g.root.add(g.halo);
+    g.glow=new THREE.PointLight(0xff9ad8,1.2,5,2); g.root.add(g.glow);
+    /* the sparkle path she lays on the ground */
+    const N=36; g.trail=new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.13,0),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.95,depthWrite:false}),N);
+    g.trail.frustumCulled=false; g.trail.count=0; g.N=N;
+    for(let i=0;i<N;i++)g.trail.setColorAt(i,new THREE.Color(RAINBOW[i%RAINBOW.length]));
+    /* the beam and arrow over where to go */
+    g.beam=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,14,20,1,true),new THREE.MeshBasicMaterial({color:0xff9ad8,transparent:true,opacity:0.22,depthWrite:false,side:THREE.DoubleSide}));
+    g.arrow=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.8,16),new THREE.MeshBasicMaterial({color:0xffd23f}));
+    g.arrow.rotation.x=Math.PI;
+    g.pos=null; g.rig=null;
+  }
+  const g=RS.g;
+  [g.root,g.trail,g.beam,g.arrow].forEach(function(o){if(o.parent!==S){if(o.parent)o.parent.remove(o);S.add(o)}});
+  if(!g.rig&&typeof h3Make==="function"&&window.H3_FILES&&H3_FILES.rossy){
+    g.rig=h3Make("rossy"); g.rig.root.scale.setScalar(1.15); g.root.add(g.rig.root);
+  }
+}
+function rsHeroPainted(){
+  const g=RS.g, im=cimg(RSF.full); if(!im||g.drawn)return;
+  const x=g.cv.getContext("2d"); x.clearRect(0,0,200,330);
+  const s=Math.min(200/im.width,330/im.height); x.drawImage(im,100-im.width*s/2,330-im.height*s,im.width*s,im.height*s);
+  g.tx.needsUpdate=true; g.drawn=true;
+}
+let RSV=null;
+function rsPlace(dt){
+  const g=RS.g; if(!g)return;
+  const P=T3.P, tt=T3.tt, f=P.face, fx=Math.sin(f), fz=Math.cos(f), rx=Math.cos(f), rz=-Math.sin(f);
+  let want={x:P.x-rx*1.6-fx*0.5, y:P.y+0.55+Math.sin(tt*2.1)*0.14, z:P.z-rz*1.6-fz*0.5};
+  let face=f;
+  if(RS.lead>0&&RS.tg){
+    const dx=RS.tg.x-P.x, dz=RS.tg.z-P.z, d=Math.hypot(dx,dz)||1, k=Math.min(d-1.2,6.5);
+    want={x:P.x+dx/d*k, y:Math.max(P.y,RS.tg.y)+0.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k}; face=Math.atan2(dx,dz);
+  }
+  if(!g.pos)g.pos={x:want.x,y:want.y,z:want.z,face:face};
+  const k=Math.min(1,dt*(RS.lead>0?2.6:3.4));
+  g.pos.x+=(want.x-g.pos.x)*k; g.pos.y+=(want.y-g.pos.y)*k; g.pos.z+=(want.z-g.pos.z)*k;
+  let df=face-g.pos.face; df=Math.atan2(Math.sin(df),Math.cos(df)); g.pos.face+=df*Math.min(1,dt*5);
+  g.root.position.set(g.pos.x,g.pos.y,g.pos.z);
+  const rig=g.rig, ready=rig&&rig.ready;
+  g.spr.visible=!ready;
+  if(!ready){rsHeroPainted(); g.halo.position.set(0,2.32,0)}
+  else{
+    if(!rig.wings&&!rig.wingTry){rig.wingTry=1; rsWings(rig)}
+    h3Step(rig,dt,{x:0,y:0,z:0,face:g.pos.face,spd:0,ground:true});
+    rig.flap+=dt*5;
+    if(rig.wings&&rig.back){const f2=0.35+0.45*(0.5+0.5*Math.sin(rig.flap)); rig.wingL.rotation.y=-f2-0.35; rig.wingR.rotation.y=f2+0.35}
+    if(!RSV)RSV=new THREE.Vector3();
+    if(!rig.head)rig.model.traverse(function(o){if(o.isBone&&o.name==="Head")rig.head=o});
+    if(rig.head){rig.head.getWorldPosition(RSV); g.root.worldToLocal(RSV); g.halo.position.set(RSV.x,RSV.y+0.36,RSV.z)}
+    else g.halo.position.set(0,2.4,0);
+  }
+  g.halo.rotation.z=tt*1.5;
+  /* sparkle path from the hero to the place to go */
+  const show=RS.lead>0&&RS.tg;
+  g.beam.visible=g.arrow.visible=!!show;
+  if(show){
+    const tg=RS.tg; g.beam.position.set(tg.x,tg.y+7,tg.z); g.arrow.position.set(tg.x,tg.y+2.9+Math.abs(Math.sin(tt*4))*0.5,tg.z); g.arrow.rotation.y=tt*2;
+    const dx=tg.x-P.x, dz=tg.z-P.z, d=Math.hypot(dx,dz), n=Math.min(g.N,Math.floor(d/0.9));
+    const m=new THREE.Matrix4(), q=new THREE.Quaternion(), s=new THREE.Vector3(), p=new THREE.Vector3();
+    for(let i=0;i<n;i++){const u=(i+1)/(n+1), wave=(Math.sin(u*14-tt*8)+1)/2;
+      const gx=P.x+dx*u, gz=P.z+dz*u, gy=t3GroundBelow(gx,gz,Math.max(P.y,tg.y)+0.3)+0.25+wave*0.25;
+      p.set(gx,gy,gz); q.setFromAxisAngle(new THREE.Vector3(0,1,0),tt*3+i); const sc=0.6+wave*0.8; s.set(sc,sc,sc);
+      m.compose(p,q,s); g.trail.setMatrixAt(i,m)}
+    g.trail.count=n; g.trail.instanceMatrix.needsUpdate=true;
+  } else g.trail.count=0;
+}
+
+/* ---------------- rainbow stars to find in every town ---------------- */
+function rsStars(w){
+  const S=T3.scene, L=T3.L, TH=T3_THEME[w];
+  if(RS.mesh){RS.mesh.forEach(function(o){if(o.parent)o.parent.remove(o)})}
+  RS.L=[]; RS.mesh=[];
+  let seed=w*977+131; const rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
+  const avoid=[TH.spawn,L.gate,L.pal,L.buddy].filter(Boolean);
+  for(let tries=0;tries<900&&RS.L.length<RS.n;tries++){
+    const a=rnd()*Math.PI*2, r=Math.sqrt(0.08+rnd()*0.92)*TH.R*0.86, x=Math.cos(a)*r, z=Math.sin(a)*r;
+    if(t3Blocked(x,z,1.1))continue;
+    if(avoid.some(function(o){return Math.hypot(o.x-x,o.z-z)<4}))continue;
+    if(RS.L.some(function(o){return Math.hypot(o.x-x,o.z-z)<5.5}))continue;
+    if(L.sq.some(function(o){return Math.hypot(o.x-x,o.z-z)<3}))continue;
+    RS.L.push({x:x,z:z,y:RS.L.length%3===2?2.5:1.0});
+  }
+  const sh=new THREE.Shape();
+  for(let i=0;i<10;i++){const aa=Math.PI/2+i*Math.PI/5, rr2=i%2?0.17:0.4; if(i)sh.lineTo(Math.cos(aa)*rr2,Math.sin(aa)*rr2); else sh.moveTo(Math.cos(aa)*rr2,Math.sin(aa)*rr2)}
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:0.12,bevelEnabled:true,bevelThickness:0.04,bevelSize:0.04,bevelSegments:2}); geo.center();
+  RS.L.forEach(function(s,i){
+    const col=new THREE.Color(RAINBOW[i%RAINBOW.length]);
+    const st=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:0.75,roughness:0.35,metalness:0.1}));
+    st.position.set(s.x,s.y,s.z); st.castShadow=true;
+    const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,6,8,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide}));
+    beam.position.set(s.x,s.y+3,s.z);
+    S.add(st); S.add(beam); RS.mesh.push(st,beam); s.st=st; s.beam=beam;
+  });
+}
+function rsStarStep(dt){
+  const P=T3.P, w=world;
+  RS.L.forEach(function(s,i){
+    const got=RS.stars[w]&(1<<i); s.st.visible=s.beam.visible=!got; if(got)return;
+    s.st.rotation.y=T3.tt*2+i; s.st.position.y=s.y+Math.sin(T3.tt*2.2+i)*0.12;
+    if(Math.hypot(P.x-s.x,P.z-s.z)<1.25&&Math.abs(P.y+0.8-s.y)<1.4){
+      RS.stars[w]|=(1<<i); rsSave(); sfx("pop"); t3Burst(s.x,s.y,s.z,34,RAINBOW.concat(["#ffffff"]));
+      const n=rsCount(w);
+      if(n<RS.n){say("Rainbow star!  "+n+" / "+RS.n); if(n===1)rsSay("You found a rainbow star! There are "+RS.n+" in every world.","star")}
+      else{ RS.trail=true; rsSave(); sfx("win");
+        rsSay("You found all my rainbow stars! Here's a rainbow sparkle trail, just for you!","star");
+        for(let k=0;k<6;k++)setTimeout(function(){t3Burst(P.x,P.y+1.5,P.z,30,RAINBOW)},k*180)}
+    }
+  });
+  /* the reward: a rainbow sparkle trail behind the hero */
+  if(RS.trail&&P.spd>2.5&&t%3===0)t3Burst(P.x-Math.sin(P.face)*0.4,P.y+0.5,P.z-Math.cos(P.face)*0.4,2,RAINBOW);
+}
+
+/* ---------------- plug into the 3D towns ---------------- */
+const _rsGo=goTown3D;
+goTown3D=function(w){
+  _rsGo(w);
+  RS.key=""; RS.lead=0; RS.tg=null; RS.lastGoalT=performance.now(); RS.autoT=performance.now(); RS.card=null;
+  if(RS.g)RS.g.pos=null;
+  rsBuild(); rsStars(w);
+};
+const _rsUpd=t3Update;
+t3Update=function(){
+  _rsUpd();
+  const dt=T3.dt||0.016, now=performance.now();
+  rsStarStep(dt);
+  if(RS.lead>0){RS.lead-=dt; RS.tg=rsTarget()}
+  if(Z.talk||POP.length)return;
+  const g=rsGoal();
+  if(g.k!==RS.key){
+    const first=RS.key==="";
+    RS.key=g.k; RS.lastGoalT=now; RS.autoT=now;
+    rsSay(g.text,g.icon); RS.lead=Math.max(RS.lead,first?7:5); RS.tg=rsTarget();
+    TST.seen["r"+world]=1;
+  }
+  /* stuck? she shows the way again by herself */
+  if(now-RS.autoT>24000&&T3.idle>5&&RS.lead<=0){RS.autoT=now; RS.lead=6; RS.tg=rsTarget(); rsSay(["This way! Follow my sparkles.","Over here! Come follow me.","I'll show you! Follow the sparkles."][Math.floor(now/1000)%3],g.icon)}
+};
+function rsHelp(){
+  const g=rsGoal(); RS.lead=8; RS.tg=rsTarget(); RS.autoT=performance.now(); rsSay(g.text,g.icon); sfx("pop");
+  if(RS.g&&RS.g.pos)t3Burst(RS.g.pos.x,RS.g.pos.y+1.4,RS.g.pos.z,20,["#ff9ad8","#ffffff",GOLD]);
+}
+const _rsRender=t3Render;
+t3Render=function(){ try{rsBuild(); rsPlace(T3.dt||0.016)}catch(e){try{console.warn("rossy",e)}catch(_){}} _rsRender() };
+const _rsHud=t3Hud;
+t3Hud=function(){
+  _rsHud();
+  /* rainbow star counter */
+  panel(176,18,128,46,23); rsStar2D(204,41,14,t*0.02); label(rsCount(world)+" / "+RS.n,224,48,21,"#fff","left");
+  rsMapStars();
+  if(Z.talk)return;
+  /* tap Rossy for help */
+  const b=RS.btn, k=RS.lead>0?1:1+Math.sin(t*0.12)*0.05;
+  ctx.save(); ctx.translate(b.x,b.y); ctx.scale(k,k); ctx.translate(-b.x,-b.y);
+  if(RS.lead<=0&&performance.now()-RS.autoT>14000){ctx.globalAlpha=0.35+0.35*Math.abs(Math.sin(t*0.08));circ(b.x,b.y,b.r+12,"#ff9ad8");ctx.globalAlpha=1}
+  rsFace(b.x,b.y,b.r); ctx.restore();
+  ctx.save(); ctx.fillStyle="rgba(46,12,72,.85)"; rr(b.x-30,b.y+b.r+2,60,20,10); ctx.fill(); ctx.restore();
+  label("HELP",b.x,b.y+b.r+17,12,"#ffd9f2");
+};
+function rsMapStars(){
+  if(!RS.L)return;
+  const P=T3.P, cx=W-76, cy=172, R=56, sc=1.15, a=Math.PI+T3.camYaw, ca=Math.cos(a), sa=Math.sin(a);
+  function pos(x,z){const px=-(x-P.x)*sc, pz=(z-P.z)*sc; return [px*ca-pz*sa, px*sa+pz*ca]}
+  ctx.save();
+  RS.L.forEach(function(s,i){if(RS.stars[world]&(1<<i))return; const p=pos(s.x,s.z); if(Math.hypot(p[0],p[1])>R-6)return; rsStar2D(cx+p[0],cy+p[1],5,0)});
+  if(RS.lead>0&&RS.tg){const p=pos(RS.tg.x,RS.tg.z); let d=Math.hypot(p[0],p[1]); if(d>R-8){p[0]*=(R-8)/d;p[1]*=(R-8)/d}
+    ctx.strokeStyle="#ffd23f"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(cx+p[0],cy+p[1],6+Math.abs(Math.sin(t*0.15))*4,0,7); ctx.stroke()}
+  ctx.restore();
+}
+const _rsTap=EXTRA.town.tap;
+EXTRA.town.tap=function(p,ph,id){
+  if(T3.on&&ph==="down"&&!Z.talk&&!POP.length&&Math.hypot(p.x-RS.btn.x,p.y-RS.btn.y)<RS.btn.r+8){rsHelp();return}
+  return _rsTap(p,ph,id);
+};
+const _rsPress=EXTRA.town.press;
+EXTRA.town.press=function(code){ if(T3.on&&code==="KeyH"&&!Z.talk){rsHelp();return} return _rsPress(code) };
+
+/* ---------------- every game at the star gate: she tells you how to play ---------------- */
+function rsTip(){
+  const ty=WORLDS[world].type;
+  if(ty==="platform")return {icon:"flag",text:"Run to the golden flag! Tap JUMP to hop over gaps. Grab the squishies on the way."};
+  if(ty==="race")return {icon:"car",text:"Race to the finish line! Drive through the rainbow boxes for surprises. Try to come first!"};
+  if(ty==="contest")return {icon:"bow",text:"Aim with the up and down buttons. Hold SHOOT, then let go to fire! Hit "+(M.need||"all the")+" targets."};
+  if(ty==="quest")return {icon:"gem",text:"Find all the gold star shards in the forest, then go through the portal! Blue gems give you clues."};
+  if(ty==="fly")return {icon:"star",text:"Fly as far as you can! Steer up and down and dodge the clouds."};
+  if(ty==="snow"){const sp=M.sport||"";
+    if(sp==="skate")return {icon:"star",text:"Skate to the music! Tap JUMP on the glowing rings, and hold it to spin."};
+    if(sp==="blade")return {icon:"star",text:"Roll along and tap JUMP over things! Land on the rails to slide."};
+    return {icon:"flag",text:"Ski through the gates! Steer left and right, and jump for tricks."}}
+  if(ty==="brain"){const sb=M.sub||"";
+    if(sb==="style")return {icon:"star",text:"Look at the outfit at the top. Tap the clothes that match it, quick!"};
+    if(sb==="rhythm")return {icon:"star",text:"Tap the pad when the note reaches the line. Keep the beat!"};
+    if(sb==="memory")return {icon:"star",text:"Watch the stars light up, then tap them in the same order."};
+    return {icon:"star",text:"Tap the hero that shows up, as fast as you can!"}}
+  return {icon:"star",text:"You can do it! Have fun!"};
+}
+const _rsStart=startStage;
+startStage=function(w,s){
+  _rsStart(w,s);
+  try{const tp=rsTip(); RS.tip=tp; RS.tipAt=performance.now(); RS.tipAgain=0; rsSay(tp.text,tp.icon)}catch(e){}
+};
+/* playing but not touching anything for a while? she says it again */
+setInterval(function(){
+  if(scene!=="play"||!RS.tip||document.hidden)return;
+  const now=performance.now();
+  if(now-Math.max(RS.input,RS.tipAt)>9000&&RS.tipAgain<2){RS.tipAt=now; RS.tipAgain++; rsSay(RS.tip.text,RS.tip.icon)}
+},1000);
+
+/* ---------------- the starmap: where to start ---------------- */
+function rsMapHint(){
+  if(scene!=="closet"||RS.mapSaid)return;
+  RS.mapSaid=true;
+  if(!TST.seen.t0)rsSay("Hi! I'm Fairy Rossy, your guardian angel. Tap Squish Village to start your adventure!","");
+}
