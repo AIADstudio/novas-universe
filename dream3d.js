@@ -44,10 +44,10 @@ function dm3Lights(S,sky,ground,sun,k){
 }
 /* where the hero stands and where the camera looks, per game */
 const DM3_SET={
-  style: {hero:{x:2.2,z:3.4,face:Math.PI+0.4},cam:[0.2,2.15,-0.7],look:[-1.3,1.9,5],ros:{sd:0.86,fw:-1.56}},
-  rhythm:{hero:{x:0,z:10.5,face:Math.PI},cam:[0,3.4,-3.0],look:[0,1.3,6.5],ros:{sd:-2.6,fw:-0.6}},
-  memory:{hero:{x:4.0,z:3.2,face:Math.PI-0.45},cam:[0,2.7,-1.6],look:[0,2.85,5.5],ros:{sd:1.74,fw:-0.6}},
-  finale:{hero:{x:-3.4,z:3.2,face:Math.PI+0.5},cam:[0,1.95,-2.6],look:[0,1.45,4.5],ros:{sd:2.0,fw:-1.0}}
+  style: {hero:{x:2.2,z:3.4,face:Math.PI+0.4},cam:[0.2,2.15,-0.7],look:[-1.3,1.9,5],ros:{pin:{x:3.9,y:0.9,z:5.4}}},
+  rhythm:{hero:{x:0,z:10.5,face:Math.PI},cam:[0,3.4,-3.0],look:[0,1.3,6.5],ros:{pin:{x:3.4,y:1.2,z:7.5}}},
+  memory:{hero:{x:4.0,z:3.2,face:Math.PI-0.45},cam:[0,2.7,-1.6],look:[0,2.85,5.5],ros:{pin:{x:5.3,y:0.9,z:5.0}}},
+  finale:{hero:{x:-3.4,z:3.2,face:Math.PI+0.5},cam:[0,1.95,-2.6],look:[0,1.45,4.5],ros:{pin:{x:4.7,y:1.5,z:5.6}}}
 };
 function dm3Build(){
   const sub=M.sub, S=new THREE.Scene(); DM3.scene=S; DM3.anim=[]; DM3.sub=sub; DM3.set=DM3_SET[sub]||DM3_SET.style;
@@ -425,7 +425,7 @@ function dm3Tap(p,ph,id){
 (function(){
   const B=MODE_brain, oInit=B.init, oUpd=B.update, oDraw=B.draw, oTap=B.tap;
   ROS.cardTop=function(){return DM3.on};
-  (ROS.hosts=ROS.hosts||[]).push({stage:true,get sd(){return (DM3.set&&DM3.set.ros.sd)||2},get fw(){return DM3.set?DM3.set.ros.fw:0},
+  (ROS.hosts=ROS.hosts||[]).push({stage:true,get sd(){return (DM3.set&&DM3.set.ros.sd)||2},get fw(){return DM3.set?DM3.set.ros.fw:0},get pin(){return DM3.set?DM3.set.ros.pin:null},
     on:function(){return DM3.on&&scene==="play"},get scene(){return DM3.scene},
     get P(){const h=DM3.set.hero; return {x:h.x,y:DM3.sub==="rhythm"?0.4:0,z:h.z,face:h.face}},get tt(){return DM3.tt},get dt(){return DM3.dt||0.016},ground:function(){return 0}});
   B.init=function(){ oInit.apply(this,arguments); DM3.on=false; DM3.want=true };

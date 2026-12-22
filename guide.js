@@ -173,6 +173,7 @@ function rsPlace(dt){
   const HO=rsHost(), P=HO.P, tt=HO.tt, f=P.face, fx=Math.sin(f), fz=Math.cos(f), rx=Math.cos(f), rz=-Math.sin(f);
   const stg=HO!==null&&HO.stage===true, sd=stg?(HO.sd||2.3):1.8, fw=stg?(HO.fw===undefined?1.6:HO.fw):0.6;
   let want={x:P.x-rx*sd+fx*fw, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*sd+fz*fw};
+  if(stg&&HO.pin){const pn=HO.pin; want={x:pn.x,y:pn.y+Math.sin(tt*2.1)*0.16,z:pn.z}}
   let face=f;
   if(ROS.lead>0&&ROS.tg){
     const dx=ROS.tg.x-P.x, dz=ROS.tg.z-P.z, d=Math.hypot(dx,dz)||1, k=Math.min(d-1.2,6.5);
