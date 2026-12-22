@@ -46,7 +46,7 @@ function dm3Lights(S,sky,ground,sun,k){
 const DM3_SET={
   style: {hero:{x:2.2,z:3.4,face:Math.PI+0.4},cam:[0.2,2.15,-0.7],look:[-1.3,1.9,5],ros:{sd:0.86,fw:-1.56}},
   rhythm:{hero:{x:0,z:10.5,face:Math.PI},cam:[0,3.4,-3.0],look:[0,1.3,6.5],ros:{sd:-2.6,fw:-0.6}},
-  memory:{hero:{x:3.6,z:2.0,face:Math.PI-0.45},cam:[0,2.4,-5.2],look:[0,2.6,4],ros:{sd:-1.8,fw:-1.0}},
+  memory:{hero:{x:4.0,z:3.2,face:Math.PI-0.45},cam:[0,2.7,-1.6],look:[0,2.85,5.5],ros:{sd:1.74,fw:-0.6}},
   finale:{hero:{x:-3.4,z:3.2,face:Math.PI+0.5},cam:[0,1.95,-2.6],look:[0,1.45,4.5],ros:{sd:2.0,fw:-1.0}}
 };
 function dm3Build(){
@@ -155,7 +155,7 @@ function dm3BuildMemory(S,R){
   S.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.4,map:dm3Glow(),transparent:true,depthWrite:false,color:"#fff6d8",fog:false})));
   const gr=new THREE.Mesh(new THREE.CircleGeometry(60,48),t3Mat("#3b2a6e",{roughness:0.9})); gr.rotation.x=-Math.PI/2; S.add(gr);
   /* the big wheel of six star lamps */
-  const cx=0, cy=2.75, cz=5.5, RR=2.3; DM3.wc={x:cx,y:cy,z:cz};
+  const cx=0, cy=2.55, cz=5.5, RR=2.3; DM3.wc={x:cx,y:cy,z:cz};
   const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.3,24),t3Mat("#ffd23f",{metalness:0.6,roughness:0.25,emissive:"#ffb300",emissiveIntensity:0.3}));
   hub.rotation.x=Math.PI/2; hub.position.set(cx,cy,cz); S.add(hub);
   const rimM=t3Mat("#ffd6f8",{emissive:"#ff9ee0",emissiveIntensity:0.35,metalness:0.3});
@@ -178,10 +178,10 @@ function dm3BuildMemory(S,R){
     num.scale.set(0.42,0.42,1); num.position.set(0.55,-0.55,-0.1); g.add(num);
     DM3.nodes.push({g:g,s:s,m:m,lamp:lamp,halo:halo,c:c,x:x,y:y,z:cz-0.15,lit:0})}
   /* a little carousel down in front */
-  const base=new THREE.Mesh(new THREE.CylinderGeometry(2.0,2.1,0.3,32),t3Mat("#ffd6f8",{roughness:0.4})); base.position.set(-4.2,0.15,7.5); S.add(base);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(2.0,2.1,0.3,32),t3Mat("#ffd6f8",{roughness:0.4})); base.position.set(-7.5,0.15,12); S.add(base);
   const cone=new THREE.Mesh(new THREE.ConeGeometry(2.3,1.3,24,1,true),new THREE.MeshStandardMaterial({map:t3Canvas(256,64,function(g2,w,h){for(let i=0;i<16;i++){g2.fillStyle=i%2?"#ff6fb5":"#ffffff";g2.fillRect(i*w/16,0,w/16,h)}}),side:THREE.DoubleSide,roughness:0.6}));
-  cone.position.set(-4.2,3.5,7.5); S.add(cone);
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,3,10),t3Mat("#ffd23f",{metalness:0.6})); pole.position.set(-4.2,1.6,7.5); S.add(pole);
+  cone.position.set(-7.5,3.5,12); S.add(cone);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,3,10),t3Mat("#ffd23f",{metalness:0.6})); pole.position.set(-7.5,1.6,12); S.add(pole);
   DM3.anim.push(function(tt){cone.rotation.y=tt*0.4});
   for(let i=0;i<8;i++){const x=(R()-0.5)*30, z=12+R()*20; t3Tree(S,T3.L,x,z,0.9+R()*0.5,["#6a4bb0","#8a5cc8","#5a3a9a"][Math.floor(R()*3)],Math.floor(R()*3))}
 }
@@ -362,10 +362,10 @@ function dm3Hud(){
       ctx.save(); ctx.globalAlpha=f?0.9:0.5; ctx.strokeStyle=f?GOLD:"#fff"; ctx.lineWidth=f?5:3; ctx.beginPath(); ctx.arc(s.x,s.y,40,0,7); ctx.stroke(); ctx.restore();
       label(["A","S","D","F"][l],s.x,s.y+6,15,"rgba(255,255,255,.85)")});
   } else if(sub==="memory"){
-    panel(W/2-180,104,360,48,24);
-    label(M.phase==="show"?"WATCH THE STARS":"YOUR TURN!",W/2-60,134,15,M.phase==="show"?"#fff":GOLD);
-    for(let i=0;i<3;i++){ctx.save();ctx.globalAlpha=i<M.lives?1:.22; star(W/2+80+i*28,128,11,GOLD); ctx.restore()}
-    bar(W/2-150,144,300,6,M.step/M.seq.length,VIOLET);
+    panel(W/2-180,H-66,360,48,24);
+    label(M.phase==="show"?"WATCH THE STARS":"YOUR TURN!",W/2-60,H-36,15,M.phase==="show"?"#fff":GOLD);
+    for(let i=0;i<3;i++){ctx.save();ctx.globalAlpha=i<M.lives?1:.22; star(W/2+80+i*28,H-42,11,GOLD); ctx.restore()}
+    bar(W/2-150,H-26,300,6,M.step/M.seq.length,VIOLET);
   } else {
     const cur=M.cues[Math.min(M.i,M.cues.length-1)];
     if(!M.done){const c=CHARS[cur];
