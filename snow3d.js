@@ -272,7 +272,7 @@ function sn3Render(){
   } else {
     SN3.camX+=(P.x-SN3.camX)*Math.min(1,dt*4); SN3.camZ=P.z; const gy=sn3SkiY(P.z);
     SN3.camY+=((P.y-gy)*0.5-SN3.camY)*Math.min(1,dt*4);
-    cam.position.set(SN3.camX*0.8,gy+3.4+SN3.camY,P.z-6.2); cam.lookAt(SN3.camX*0.9,gy-0.4+SN3.camY,P.z+6);
+    cam.position.set(SN3.camX*0.85,gy+2.7+SN3.camY,P.z-4.4); cam.lookAt(SN3.camX*0.95,gy+0.2+SN3.camY,P.z+6);
     SN3.sun.position.set(P.x-12,gy+30,P.z-10); SN3.sun.target.position.set(P.x,gy,P.z+6);
   }
   const rig=SN3.rig;
