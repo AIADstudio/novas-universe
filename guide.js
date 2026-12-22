@@ -377,6 +377,9 @@ function rsTip(){
 }
 const _rsStart=startStage;
 startStage=function(w,s){
+  /* a stage left half way must not keep Rossy: she belongs to the one being played */
+  if(typeof PL!=="undefined")PL.on=false; if(typeof ARC3!=="undefined")ARC3.on=false; if(typeof DM3!=="undefined")DM3.on=false;
+  if(typeof SN3!=="undefined")SN3.on=false; if(typeof FL3!=="undefined")FL3.on=false; if(typeof Q3!=="undefined")Q3.on=false;
   _rsStart(w,s);
   try{const tp=rsTip(); ROS.tip=tp; ROS.tipAt=performance.now(); ROS.tipAgain=0; rsSay(tp.text,tp.icon)}catch(e){}
 };
