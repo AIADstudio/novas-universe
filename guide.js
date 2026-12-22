@@ -29,7 +29,7 @@ function rsSpeak(s){
 /* say something: her face, big words, a little picture, and out loud */
 function rsSay(text,icon,quiet){
   const words=text.split(" ").length;
-  ROS.card={text:text,icon:icon||"",t:0,dur:Math.max(5,words*0.45+2)};
+  ROS.card={text:text,icon:icon||"",t:0,dur:Math.max(5,words*0.45+2),scene:scene};
   if(!quiet)rsSpeak(text.replace(/!/g,"! "));
 }
 function rsFace(x,y,r){
@@ -61,7 +61,7 @@ function rsStar2D(x,y,r,rot){
 }
 function rsCardDraw(){
   const c=ROS.card; if(!c)return;
-  c.t+=1/60; if(c.t>c.dur){ROS.card=null;return}
+  c.t+=1/60; if(c.t>c.dur||c.scene!==scene){ROS.card=null;return}
   if(scene==="town"&&typeof Z!=="undefined"&&Z.talk)return;
   if(POP&&POP.length)return;
   const a=Math.min(1,c.t*4,(c.dur-c.t)*2.5);
@@ -370,7 +370,7 @@ const RC={back:{x:24,y:20,w:110,h:40}};
 function rcHair(i){return {x:470+i*152,y:132,w:140,h:120}}
 function rcFit(i){return {x:470+(i%3)*152,y:300+Math.floor(i/3)*110,w:140,h:100}}
 const RC_BTN={x:24,y:76,w:206,h:48};
-function openRossyCloset(){ROS.from=scene;scene="rossy";sfx("pop");rsSay("Pick my hair and my outfit!","",false)}
+function openRossyCloset(){ROS.from=scene;scene="rossy";sfx("pop");rsSpeak("Pick my hair and my outfit!")}
 EXTRA.rossy={
  press:function(code){
   if(code==="Escape"||code==="Backspace"){scene="boutique";return}
