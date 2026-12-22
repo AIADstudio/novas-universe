@@ -171,7 +171,8 @@ let ROSV=null;
 function rsPlace(dt){
   const g=ROS.g; if(!g)return;
   const HO=rsHost(), P=HO.P, tt=HO.tt, f=P.face, fx=Math.sin(f), fz=Math.cos(f), rx=Math.cos(f), rz=-Math.sin(f);
-  let want={x:P.x-rx*1.8+fx*0.6, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*1.8+fz*0.6};
+  const sd=ROS.host&&ROS.host.on()?2.3:1.8, fw=ROS.host&&ROS.host.on()?1.6:0.6;
+  let want={x:P.x-rx*sd+fx*fw, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*sd+fz*fw};
   let face=f;
   if(ROS.lead>0&&ROS.tg){
     const dx=ROS.tg.x-P.x, dz=ROS.tg.z-P.z, d=Math.hypot(dx,dz)||1, k=Math.min(d-1.2,6.5);

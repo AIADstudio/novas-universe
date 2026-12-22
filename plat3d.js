@@ -45,9 +45,9 @@ function pl3Build(){
   /* the meadow far below, a candy stream under the gaps */
   const gr=t3Grass("#8fd98a","#5fae6a",["#ffd6f0","#fff2a8","#c9b8ff","#ff9ec8"]); gr.repeat.set(26,26);
   const low=new THREE.Mesh(new THREE.PlaneGeometry(260,zEnd+160),new THREE.MeshStandardMaterial({map:gr,roughness:0.95}));
-  low.rotation.x=-Math.PI/2; low.position.set(0,-7,zEnd/2-20); low.receiveShadow=true; S.add(low);
+  low.rotation.x=-Math.PI/2; low.position.set(0,-14,zEnd/2-20); low.material.color.set("#d8c4ff"); low.receiveShadow=true; S.add(low);
   const river=new THREE.Mesh(new THREE.PlaneGeometry(LANE*2+5,zEnd+60),new THREE.MeshStandardMaterial({color:"#ff8ec8",emissive:"#ff6fb5",emissiveIntensity:0.35,roughness:0.25,metalness:0.1,transparent:true,opacity:0.92}));
-  river.rotation.x=-Math.PI/2; river.position.set(0,-6.9,zEnd/2-10); S.add(river);
+  river.rotation.x=-Math.PI/2; river.position.set(0,-13.9,zEnd/2-10); S.add(river);
   PL.anim.push(function(tt){river.material.emissiveIntensity=0.3+Math.sin(tt*2)*0.08});
   /* the frosted path pieces */
   const topT=t3Grass("#9be38f","#5fbf72",["#ffd6f0","#ffffff","#fff2a8"]); topT.repeat.set(2,2);
@@ -55,7 +55,7 @@ function pl3Build(){
     g.fillStyle="#fff3fa";g.fillRect(0,0,w,20);for(let i=0;i<8;i++){g.beginPath();g.arc(8+i*16,20,7,0,Math.PI);g.fill()}});
   const sideM=new THREE.MeshStandardMaterial({map:side,roughness:0.75}), topM=new THREE.MeshStandardMaterial({map:topT,roughness:0.9});
   function block(z0,z1,top,kind,xc,w){
-    xc=xc||0; w=w||LANE*2; const bot=kind==="pad"||kind==="crumb"||kind==="hid"?top-0.5:-7;
+    xc=xc||0; w=w||LANE*2; const bot=kind==="pad"||kind==="crumb"||kind==="hid"?top-0.5:-14;
     const h=top-bot, geo=new THREE.BoxGeometry(w,h,z1-z0);
     let mats=[sideM,sideM,topM,sideM,sideM,sideM];
     if(kind==="pad"){const jm=pl3Mat("#5fe8ff",{emissive:"#5fe8ff",emissiveIntensity:0.45,roughness:0.25,transparent:true,opacity:0.92}); mats=[jm,jm,jm,jm,jm,jm]}
@@ -78,7 +78,7 @@ function pl3Build(){
       for(let z=z0+0.3;z<z1-0.2;z+=1.6){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,0.7,8),postM); p.position.set(d*(LANE-0.1),0.35,z); p.castShadow=true; S.add(p);
         const k=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,8),pl3Mat(RAINBOW[Math.floor(z)%7])); k.position.set(d*(LANE-0.1),0.74,z); S.add(k)}})});
   /* the village down below on both sides */
-  const deco=new THREE.Group(); deco.position.y=-7; S.add(deco);
+  const deco=new THREE.Group(); deco.position.y=-14; S.add(deco);
   const saveL=T3.L; T3.L={cols:[],solid:[],anim:[],mapHouses:[]};
   try{
     const HC=[["#ffd1e8","#ff6fb5","#fff3fa"],["#d9ccff","#9b7bff","#ffffff"],["#c9f3e0","#5fd2a0","#fff3fa"],["#ffe7b8","#ff9a4f","#ffffff"],["#cfe9ff","#5fb8ff","#ffffff"]];
@@ -146,7 +146,7 @@ function pl3Top(x,z,y){
     if(x>=b.x0-0.3&&x<=b.x1+0.3&&z>=b.z0-0.25&&z<=b.z1+0.25&&b.top<=y+0.05&&b.top>g)g=b.top}
   return g;
 }
-function pl3Ground(x,z,y){return Math.max(-7,pl3Top(x,z,y===undefined?99:y))}
+function pl3Ground(x,z,y){return Math.max(-14,pl3Top(x,z,y===undefined?99:y))}
 
 /* ---------- entering ---------- */
 function pl3Enter(){
@@ -306,7 +306,7 @@ function pl3Render(){
   const rig=PL.rig;
   if(rig&&rig.ready)h3Step(rig,PL.dt||0.016,{x:P.x,y:P.y,z:P.z,face:P.face,spd:P.spd,ground:P.ground,squash:PL.land>0?PL.land:0});
   else if(rig&&rig.root)rig.root.position.set(P.x,P.y,P.z);
-  const gy=pl3Ground(P.x,P.z,P.y+0.05); PL.shadow.visible=gy>-6.5; PL.shadow.position.set(P.x,gy+0.04,P.z); PL.shadow.scale.setScalar(Math.max(0.35,1-(P.y-gy)*0.15));
+  const gy=pl3Ground(P.x,P.z,P.y+0.05); PL.shadow.visible=gy>-13; PL.shadow.position.set(P.x,gy+0.04,P.z); PL.shadow.scale.setScalar(Math.max(0.35,1-(P.y-gy)*0.15));
   if(PL.pet&&PL.pet.root)p3Step(PL.pet,PL.dt||0.016,{x:P.petX,y:P.petY,z:P.petZ,face:P.petYaw,spd:P.petV,air:P.y-P.petY});
   try{rsBuild(); rsPlace(PL.dt||0.016)}catch(e){}
   T3.r.render(PL.scene,cam);
