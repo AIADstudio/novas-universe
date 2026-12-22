@@ -182,7 +182,7 @@ function rsPlace(dt){
     face=Math.atan2(dx,dz);
   }
   if(!g.pos)g.pos={x:want.x,y:want.y,z:want.z,face:face};
-  const k=Math.min(1,dt*(ROS.lead>0?2.6:3.4));
+  const k=stg&&HO.snap&&ROS.lead<=0?Math.min(1,dt*14):Math.min(1,dt*(ROS.lead>0?2.6:3.4));
   g.pos.x+=(want.x-g.pos.x)*k; g.pos.y+=(want.y-g.pos.y)*k; g.pos.z+=(want.z-g.pos.z)*k;
   let df=face-g.pos.face; df=Math.atan2(Math.sin(df),Math.cos(df)); g.pos.face+=df*Math.min(1,dt*5);
   g.root.position.set(g.pos.x,g.pos.y,g.pos.z);
