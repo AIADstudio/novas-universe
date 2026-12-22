@@ -7,7 +7,7 @@
    Fairy Rossy pointing out what to aim at.
    =========================================================== */
 "use strict";
-const ARC3={on:false,want:false,SZ:0.034,HERO:{x:0,y:0,z:-0.3}};
+const ARC3={on:false,want:false,SZ:0.028,HERO:{x:0,y:0,z:-0.3}};
 function ac3Ok(){return typeof THREE!=="undefined"&&window.THREE&&typeof t3Init==="function"&&!T3.failed&&t3Init()}
 function ac3Z(x){return (x-150)*ARC3.SZ}
 function ac3Y(y){return 0.7+(430-y)*0.016}
@@ -147,11 +147,11 @@ function ac3Make(o){
     g.add(new THREE.Line(sg,new THREE.LineBasicMaterial({color:"#ffffff"})));
     e.r=r*1.1;
   } else {
-    const r=Math.max(0.6,(o.r||30)*0.024); e.r=r;
+    const r=Math.max(0.7,(o.r||30)*0.028); e.r=r;
     const face=new THREE.MeshStandardMaterial({map:ARC3.tex,roughness:0.6});
-    const side=t3Mat("#ffffff"), back=t3Mat("#e8dcff");
-    const b=new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.14,36),[side,face,back]); b.rotation.x=-Math.PI/2; b.castShadow=true;
-    const board=new THREE.Group(); board.add(b); g.add(board); e.board=board; e.face=face;
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.14,36),t3Mat("#e8dcff")); b.rotation.x=Math.PI/2; b.castShadow=true;
+    const fc=new THREE.Mesh(new THREE.CircleGeometry(r*0.98,40),face); fc.position.z=0.075;
+    const board=new THREE.Group(); board.add(b); board.add(fc); g.add(board); e.board=board; e.face=face;
     const rim=new THREE.Mesh(new THREE.TorusGeometry(r,0.05,8,40),t3Mat("#ffd23f",{metalness:0.4,roughness:0.3})); board.add(rim);
     if(!o.bob){ /* wooden easel down to the grass */
       e.legs=new THREE.Group(); g.add(e.legs);
@@ -162,7 +162,7 @@ function ac3Make(o){
         w.scale.set(1.3,0.5,0.2); w.position.set(d*(r+0.3),0.15,0.1); board.add(w); if(d<0)e.wl=w; else e.wr=w});
     }
     const starSh=new THREE.Shape(); for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5, rr=(i%2?0.22:0.5)*r; if(i)starSh.lineTo(Math.cos(a)*rr,Math.sin(a)*rr); else starSh.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}
-    const st=new THREE.Mesh(new THREE.ShapeGeometry(starSh),new THREE.MeshBasicMaterial({color:"#ffd23f",side:THREE.DoubleSide})); st.position.z=-0.09; st.visible=false; board.add(st); e.star=st;
+    const st=new THREE.Mesh(new THREE.ShapeGeometry(starSh),new THREE.MeshBasicMaterial({color:"#ffd23f",side:THREE.DoubleSide})); st.position.z=0.09; st.visible=false; board.add(st); e.star=st;
   }
   const p=ac3Pos(o); g.position.set(p.x,p.y,p.z); e.last=p;
   ARC3.objs.set(o,e); return e;
@@ -341,9 +341,9 @@ function ac3Render(){
   T3.r.toneMappingExposure=T3_THEME[2].exp||1.05;
   const y=ARC3.yaw, sy=Math.sin(y), cy=Math.cos(y);
   /* over the right shoulder, looking down the field */
-  const ox=-1.05, oz=-3.3, oy=2.05;
+  const ox=-1.45, oz=-3.7, oy=2.35;
   cam.position.set(H0.x+ox*cy+oz*sy, oy, H0.z-ox*sy+oz*cy);
-  const fx=H0.x+sy*14+cy*-0.6, fz=H0.z+cy*14-sy*-0.6;
+  const fx=H0.x+sy*14+cy*-1.4, fz=H0.z+cy*14-sy*-1.4;
   cam.lookAt(fx,1.6+ARC3.pitch*14,fz);
   const rig=ARC3.rig, dt=ARC3.dt||0.016;
   if(rig&&rig.ready){h3Step(rig,dt,{x:H0.x,y:0,z:H0.z,face:ARC3.face,spd:0,ground:true}); rig.root.updateMatrixWorld(true)}
@@ -374,12 +374,12 @@ function ac3Render(){
 const AC3B={shoot:{x:868,y:440,r:60}};
 function ac3Hud(){
   /* score, arrows or time, clovers */
-  panel(W/2-210,16,420,56,26);
-  label(M.sub,W/2,40,14,GOLD);
-  label((M.kind===1?"POPPED  ":"SCORE  ")+M.hits+" / "+M.need,W/2-104,60,14);
-  if(M.kind===0)label("ARROWS  "+(M.maxShots-M.shots),W/2+104,60,14,"#ffd9f2");
-  else label("TIME  "+Math.max(0,Math.ceil(M.time/60))+"s",W/2+104,60,14,"#ffd9f2");
-  bar(W/2-196,66,392,7,Math.max(0,M.time/M.timeMax),M.time<360?MAG:MINT);
+  panel(16,14,236,74,24);
+  label(M.sub,134,36,13,GOLD);
+  label((M.kind===1?"POPPED  ":"HITS  ")+M.hits+" / "+M.need,32,60,15,"#fff","left");
+  if(M.kind===0)label("ARROWS  "+(M.maxShots-M.shots),236,60,13,"#ffd9f2","right");
+  else label(Math.max(0,Math.ceil(M.time/60))+"s",236,60,15,"#ffd9f2","right");
+  bar(30,70,208,7,Math.max(0,M.time/M.timeMax),M.time<360?MAG:MINT);
   panel(W-196,84,172,44,22);
   for(let i=0;i<3;i++){const x=W-168+i*30, got=ARC3.clov[i]&&ARC3.clov[i].got;
     ctx.save(); ctx.globalAlpha=got?1:0.35; for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4; circ(x+Math.cos(a)*6,106+Math.sin(a)*6,6,got?"#4fd26f":"#ffffff")} ctx.restore()}
@@ -411,7 +411,7 @@ function ac3Tap(p,ph,id){
 /* ---------- plug into the old archery ---------- */
 (function(){
   const C=MODE_contest, oInit=C.init, oUpd=C.update, oDraw=C.draw, oTap=C.tap, oPress=C.press, oRel=C.relkey;
-  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:2.1,fw:1.4,on:function(){return ARC3.on&&scene==="play"},get scene(){return ARC3.scene},
+  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:-2.6,fw:3.2,on:function(){return ARC3.on&&scene==="play"},get scene(){return ARC3.scene},
     get P(){return {x:ARC3.HERO.x,y:0,z:ARC3.HERO.z,face:ARC3.face}},get tt(){return ARC3.tt},get dt(){return ARC3.dt||0.016},ground:function(){return 0}});
   C.init=function(){ oInit.apply(this,arguments); ARC3.on=false; ARC3.want=true };
   C.update=function(){ if(ARC3.want&&!ARC3.on){ARC3.want=false; ac3Enter()} oUpd.apply(this,arguments); if(ARC3.on)ac3Update() };
