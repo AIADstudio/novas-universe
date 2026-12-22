@@ -332,6 +332,7 @@ function dm3Render(){
   if(DM3.sub==="rhythm")face+=Math.sin(tt*4.2)*0.35;
   const bob=DM3.hop>0?Math.sin(DM3.hop/0.4*Math.PI)*0.35:(DM3.sub==="rhythm"?Math.abs(Math.sin(tt*4.2))*0.12:0);
   if(rig&&rig.ready)ac3Still(rig);
+  if(rig&&rig.root)rig.root.scale.setScalar(DM3.sub==="rhythm"?1.6:1);
   if(rig&&rig.ready)h3Step(rig,dt,{x:H0.x,y:hy+bob,z:H0.z,face:face,spd:DM3.sub==="rhythm"?0.6+0.4*Math.sin(tt*2.1):0,ground:true});
   else if(rig&&rig.root)rig.root.position.set(H0.x,hy,H0.z);
   if(DM3.pet&&DM3.pet.root)p3Step(DM3.pet,dt,{x:H0.x+(DM3.sub==="finale"?1.3:-1.3),y:hy,z:H0.z-0.6,face:H0.face,spd:0,air:0});
