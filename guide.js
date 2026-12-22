@@ -29,7 +29,7 @@ function rsSpeak(s){
 /* say something: her face, big words, a little picture, and out loud */
 function rsSay(text,icon,quiet){
   const words=text.split(" ").length;
-  ROS.card={text:text,icon:icon||"",t:0,dur:Math.max(5,words*0.45+2),scene:scene};
+  ROS.card={text:text,icon:icon||"",t:0,dur:scene==="play"?Math.min(5.5,Math.max(3.5,words*0.3+1.5)):Math.max(5,words*0.45+2),scene:scene};
   if(!quiet)rsSpeak(text.replace(/!/g,"! "));
 }
 function rsFace(x,y,r){
@@ -127,8 +127,13 @@ function rsWings(rig){
     if(side<0)rig.wingL=pv; else rig.wingR=pv;
   });
 }
+/* where she is flying right now: a town, or a 3D star-gate stage that sets ROS.host */
+function rsHost(){
+  if(ROS.host&&ROS.host.on())return ROS.host;
+  return {scene:T3.scene,P:T3.P,tt:T3.tt,dt:T3.dt||0.016,ground:t3GroundBelow};
+}
 function rsBuild(){
-  const S=T3.scene; if(!S)return;
+  const S=rsHost().scene; if(!S)return;
   if(!ROS.g){
     const g=ROS.g={root:new THREE.Group()};
     /* the painted picture of her, until the 3D one has loaded */
@@ -165,12 +170,15 @@ function rsHeroPainted(){
 let ROSV=null;
 function rsPlace(dt){
   const g=ROS.g; if(!g)return;
-  const P=T3.P, tt=T3.tt, f=P.face, fx=Math.sin(f), fz=Math.cos(f), rx=Math.cos(f), rz=-Math.sin(f);
-  let want={x:P.x-rx*1.8+fx*0.6, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*1.8+fz*0.6};
+  const HO=rsHost(), P=HO.P, tt=HO.tt, f=P.face, fx=Math.sin(f), fz=Math.cos(f), rx=Math.cos(f), rz=-Math.sin(f);
+  const sd=ROS.host&&ROS.host.on()?2.3:1.8, fw=ROS.host&&ROS.host.on()?1.6:0.6;
+  let want={x:P.x-rx*sd+fx*fw, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*sd+fz*fw};
   let face=f;
   if(ROS.lead>0&&ROS.tg){
     const dx=ROS.tg.x-P.x, dz=ROS.tg.z-P.z, d=Math.hypot(dx,dz)||1, k=Math.min(d-1.2,6.5);
-    want={x:P.x+dx/d*k, y:Math.max(P.y,ROS.tg.y)+0.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k}; face=Math.atan2(dx,dz);
+    if(ROS.host&&ROS.host.on()){const k2=Math.max(3.2,Math.min(d,6.5)); want={x:P.x+dx/d*k2-rx*1.7, y:Math.max(P.y,ROS.tg.y)+1.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k2-rz*1.7}}
+    else want={x:P.x+dx/d*k, y:Math.max(P.y,ROS.tg.y)+0.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k};
+    face=Math.atan2(dx,dz);
   }
   if(!g.pos)g.pos={x:want.x,y:want.y,z:want.z,face:face};
   const k=Math.min(1,dt*(ROS.lead>0?2.6:3.4));
@@ -199,7 +207,7 @@ function rsPlace(dt){
     const dx=tg.x-P.x, dz=tg.z-P.z, d=Math.hypot(dx,dz), n=Math.min(g.N,Math.floor(d/1.1));
     const m=new THREE.Matrix4(), q=new THREE.Quaternion(), s=new THREE.Vector3(), p=new THREE.Vector3();
     for(let i=0;i<n;i++){const u=(i+1)/(n+1), wave=(Math.sin(u*14-tt*8)+1)/2;
-      const gx=P.x+dx*u, gz=P.z+dz*u, gy=t3GroundBelow(gx,gz,Math.max(P.y,tg.y)+0.3)+0.35+wave*0.4;
+      const gx=P.x+dx*u, gz=P.z+dz*u, gy=HO.ground(gx,gz,Math.max(P.y,tg.y)+0.3)+0.35+wave*0.4;
       p.set(gx,gy,gz); q.setFromAxisAngle(new THREE.Vector3(0,1,0),tt*3+i); const sc=0.8+wave*0.9; s.set(sc,sc,sc);
       m.compose(p,q,s); g.trail.setMatrixAt(i,m)}
     g.trail.count=n; g.trail.instanceMatrix.needsUpdate=true;
@@ -318,7 +326,7 @@ EXTRA.town.press=function(code){ if(T3.on&&code==="KeyH"&&!Z.talk){rsHelp();retu
 /* ---------------- every game at the star gate: she tells you how to play ---------------- */
 function rsTip(){
   const ty=WORLDS[world].type;
-  if(ty==="platform")return {icon:"flag",text:"Run to the golden flag! Tap JUMP to hop over gaps. Grab the squishies on the way."};
+  if(ty==="platform")return {icon:"flag",text:"Run to the golden flag! Tap JUMP to hop over gaps, and tap it again in the air to go higher. Grab the 5 squishies on the way!"};
   if(ty==="race")return {icon:"car",text:"Race to the finish line! Drive through the rainbow boxes for surprises. Try to come first!"};
   if(ty==="contest")return {icon:"bow",text:"Tap a target to shoot your arrow at it! Hit them all to win."};
   if(ty==="quest")return {icon:"gem",text:"Find all the gold star shards in the forest, then go through the portal! Blue gems give you clues."};
