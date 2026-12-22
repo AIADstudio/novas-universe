@@ -141,12 +141,12 @@ function rsBuild(){
     g.halo.rotation.x=Math.PI/2; g.root.add(g.halo);
     g.glow=new THREE.PointLight(0xff9ad8,1.2,5,2); g.root.add(g.glow);
     /* the sparkle path she lays on the ground */
-    const N=36; g.trail=new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.13,0),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.95,depthWrite:false}),N);
+    const N=36; g.trail=new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.22,0),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.95,depthWrite:false,blending:THREE.AdditiveBlending}),N);
     g.trail.frustumCulled=false; g.trail.count=0; g.N=N;
     for(let i=0;i<N;i++)g.trail.setColorAt(i,new THREE.Color(RAINBOW[i%RAINBOW.length]));
     /* the beam and arrow over where to go */
-    g.beam=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,14,20,1,true),new THREE.MeshBasicMaterial({color:0xff9ad8,transparent:true,opacity:0.22,depthWrite:false,side:THREE.DoubleSide}));
-    g.arrow=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.8,16),new THREE.MeshBasicMaterial({color:0xffd23f}));
+    g.beam=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,16,20,1,true),new THREE.MeshBasicMaterial({color:0xff9ad8,transparent:true,opacity:0.32,depthWrite:false,side:THREE.DoubleSide}));
+    g.arrow=new THREE.Mesh(new THREE.ConeGeometry(0.7,1.3,16),new THREE.MeshBasicMaterial({color:0xffd23f}));
     g.arrow.rotation.x=Math.PI;
     g.pos=null; g.rig=null;
   }
@@ -166,7 +166,7 @@ let ROSV=null;
 function rsPlace(dt){
   const g=ROS.g; if(!g)return;
   const P=T3.P, tt=T3.tt, f=P.face, fx=Math.sin(f), fz=Math.cos(f), rx=Math.cos(f), rz=-Math.sin(f);
-  let want={x:P.x-rx*1.6-fx*0.5, y:P.y+0.55+Math.sin(tt*2.1)*0.14, z:P.z-rz*1.6-fz*0.5};
+  let want={x:P.x-rx*1.6-fx*0.5, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*1.6-fz*0.5};
   let face=f;
   if(ROS.lead>0&&ROS.tg){
     const dx=ROS.tg.x-P.x, dz=ROS.tg.z-P.z, d=Math.hypot(dx,dz)||1, k=Math.min(d-1.2,6.5);
@@ -195,12 +195,12 @@ function rsPlace(dt){
   const show=ROS.lead>0&&ROS.tg;
   g.beam.visible=g.arrow.visible=!!show;
   if(show){
-    const tg=ROS.tg; g.beam.position.set(tg.x,tg.y+7,tg.z); g.arrow.position.set(tg.x,tg.y+2.9+Math.abs(Math.sin(tt*4))*0.5,tg.z); g.arrow.rotation.y=tt*2;
-    const dx=tg.x-P.x, dz=tg.z-P.z, d=Math.hypot(dx,dz), n=Math.min(g.N,Math.floor(d/0.9));
+    const tg=ROS.tg; g.beam.position.set(tg.x,tg.y+8,tg.z); g.arrow.position.set(tg.x,tg.y+3.4+Math.abs(Math.sin(tt*4))*0.5,tg.z); g.arrow.rotation.y=tt*2;
+    const dx=tg.x-P.x, dz=tg.z-P.z, d=Math.hypot(dx,dz), n=Math.min(g.N,Math.floor(d/1.1));
     const m=new THREE.Matrix4(), q=new THREE.Quaternion(), s=new THREE.Vector3(), p=new THREE.Vector3();
     for(let i=0;i<n;i++){const u=(i+1)/(n+1), wave=(Math.sin(u*14-tt*8)+1)/2;
-      const gx=P.x+dx*u, gz=P.z+dz*u, gy=t3GroundBelow(gx,gz,Math.max(P.y,tg.y)+0.3)+0.25+wave*0.25;
-      p.set(gx,gy,gz); q.setFromAxisAngle(new THREE.Vector3(0,1,0),tt*3+i); const sc=0.6+wave*0.8; s.set(sc,sc,sc);
+      const gx=P.x+dx*u, gz=P.z+dz*u, gy=t3GroundBelow(gx,gz,Math.max(P.y,tg.y)+0.3)+0.35+wave*0.4;
+      p.set(gx,gy,gz); q.setFromAxisAngle(new THREE.Vector3(0,1,0),tt*3+i); const sc=0.8+wave*0.9; s.set(sc,sc,sc);
       m.compose(p,q,s); g.trail.setMatrixAt(i,m)}
     g.trail.count=n; g.trail.instanceMatrix.needsUpdate=true;
   } else g.trail.count=0;
@@ -352,3 +352,81 @@ function rsMapHint(){
   ROS.mapSaid=true;
   if(!TST.seen.t0)rsSay("Hi! I'm Fairy Rossy, your guardian angel. Tap Squish Village to start your adventure!","");
 }
+
+/* ---------------- Rossy's closet: 3 hairstyles, 5 grown-up outfits ---------------- */
+const ROS_HAIR=["Long Curls","Long Braid","High Ponytail"];
+const ROS_FIT=["Butterfly Gown","Evening Gown","Pink Jacket","Winter Coat","Tracksuit"];
+const ROS_ATLAS={id:"85b4d3c9-862f-471d-8a1a-cce736333a90",cw:400,ch:533};   /* one picture: a row per hairstyle, a column per outfit */
+ROS.look={h:0,o:0};
+try{const s=JSON.parse(localStorage.getItem("novaRossyLook")||"{}"); if(s.h>=0&&s.h<3)ROS.look.h=s.h; if(s.o>=0&&s.o<5)ROS.look.o=s.o}catch(e){}
+function rsLookSave(){try{localStorage.setItem("novaRossyLook",JSON.stringify(ROS.look))}catch(e){}}
+function rsLookImg(h,o){const im=ROS_ATLAS.id?cimg(ROS_ATLAS.id):null; return im?{im:im,x:o*ROS_ATLAS.cw,y:h*ROS_ATLAS.ch,w:ROS_ATLAS.cw,h:ROS_ATLAS.ch}:null}
+function rsLookCover(L,x,y,w,h,fy){ /* draw one look to fill a box, keeping her face in view */
+  if(!L.im){L={im:L,x:0,y:0,w:L.width,h:L.height}}
+  const s=Math.max(w/L.w,h/L.h), sw=w/s, sh=h/s;
+  ctx.drawImage(L.im,L.x+(L.w-sw)/2,L.y+Math.max(0,Math.min(L.h-sh,L.h*(fy||0)-sh*0.2)),sw,sh,x,y,w,h);
+}
+const RC={back:{x:24,y:20,w:110,h:40}};
+function rcHair(i){return {x:470+i*152,y:132,w:140,h:120}}
+function rcFit(i){return {x:470+(i%3)*152,y:300+Math.floor(i/3)*110,w:140,h:100}}
+const RC_BTN={x:24,y:76,w:206,h:48};
+function openRossyCloset(){ROS.from=scene;scene="rossy";sfx("pop");rsSay("Pick my hair and my outfit!","",false)}
+EXTRA.rossy={
+ press:function(code){
+  if(code==="Escape"||code==="Backspace"){scene="boutique";return}
+  const k=["Digit1","Digit2","Digit3"].indexOf(code); if(k>=0){ROS.look.h=k;rsLookSave();sfx("pop")}
+ },
+ tap:function(p,ph){
+  if(ph!=="down")return;
+  if(inRect(p,RC.back)||inRect(p,BACK_BTN)){scene="boutique";sfx("tap");return}
+  for(let i=0;i<3;i++)if(inRect(p,rcHair(i))){ROS.look.h=i;rsLookSave();sfx("pop");burst(250,260,18,RAINBOW);return}
+  for(let i=0;i<5;i++)if(inRect(p,rcFit(i))){ROS.look.o=i;rsLookSave();sfx("pop");burst(250,260,18,RAINBOW);return}
+ },
+ update:function(){fxStep()},
+ draw:function(){
+  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#ffd6ef"); g.addColorStop(.6,"#f3a8dc"); g.addColorStop(1,"#b86ad8");
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.save(); ctx.globalAlpha=.16; for(let i=0;i<14;i++){ctx.fillStyle=RAINBOW[i%7];ctx.fillRect(i*72,0,36,H)} ctx.restore();
+  /* the big mirror with her in it */
+  const mx=60,my=70,mw=340,mh=440;
+  ctx.save(); ctx.fillStyle="#fff3cf"; rr(mx-10,my-10,mw+20,mh+20,36); ctx.fill();
+  ctx.beginPath(); rr(mx,my,mw,mh,28); ctx.clip(); ctx.fillStyle="#f6d3ee"; ctx.fillRect(mx,my,mw,mh);
+  const im=rsLookImg(ROS.look.h,ROS.look.o)||cimg(RSF_FULL());
+  if(im)rsLookCover(im,mx,my,mw,mh,0);
+  ctx.restore();
+  ctx.save(); ctx.fillStyle="rgba(46,12,72,.85)"; rr(mx+40,my+mh-44,mw-80,36,18); ctx.fill(); ctx.restore();
+  label(ROS_HAIR[ROS.look.h]+"  ·  "+ROS_FIT[ROS.look.o],mx+mw/2,my+mh-20,13,"#fff");
+  panel(456,70,472,460,24,0.9);
+  label("ROSSY'S CLOSET",692,104,20,GOLD);
+  label("HAIR",470,126,13,"#ffd9f2","left");
+  for(let i=0;i<3;i++){const b=rcHair(i), on=ROS.look.h===i, pic=rsLookImg(i,ROS.look.o)||rsLookImg(i,0);
+    ctx.save(); ctx.fillStyle=on?"rgba(255,201,92,.35)":"rgba(255,255,255,.12)"; rr(b.x,b.y,b.w,b.h,18); ctx.fill();
+    ctx.beginPath(); rr(b.x+6,b.y+6,b.w-12,b.h-30,14); ctx.clip(); if(pic)rsLookCover(pic,b.x+6,b.y+6,b.w-12,b.h-30,0.02); ctx.restore();
+    ctx.save(); ctx.strokeStyle=on?GOLD:"rgba(255,255,255,.3)"; ctx.lineWidth=on?4:1.5; rr(b.x,b.y,b.w,b.h,18); ctx.stroke(); ctx.restore();
+    label(ROS_HAIR[i],b.x+b.w/2,b.y+b.h-8,12,"#fff")}
+  label("OUTFIT",470,294,13,"#ffd9f2","left");
+  for(let i=0;i<5;i++){const b=rcFit(i), on=ROS.look.o===i, pic=rsLookImg(ROS.look.h,i)||rsLookImg(0,i);
+    ctx.save(); ctx.fillStyle=on?"rgba(255,201,92,.35)":"rgba(255,255,255,.12)"; rr(b.x,b.y,b.w,b.h,18); ctx.fill();
+    ctx.beginPath(); rr(b.x+6,b.y+6,b.w-12,b.h-30,14); ctx.clip(); if(pic)rsLookCover(pic,b.x+6,b.y+6,b.w-12,b.h-30,0.35); ctx.restore();
+    ctx.save(); ctx.strokeStyle=on?GOLD:"rgba(255,255,255,.3)"; ctx.lineWidth=on?4:1.5; rr(b.x,b.y,b.w,b.h,18); ctx.stroke(); ctx.restore();
+    label(ROS_FIT[i],b.x+b.w/2,b.y+b.h-8,12,"#fff")}
+  ctx.save(); ctx.fillStyle="rgba(28,12,52,.72)"; rr(BACK_BTN.x,BACK_BTN.y,BACK_BTN.w,BACK_BTN.h,14); ctx.fill(); ctx.restore();
+  label("<  BACK",BACK_BTN.x+BACK_BTN.w/2,BACK_BTN.y+19,12,"#ffd9f2");
+  fxDraw();
+ }
+};
+function RSF_FULL(){return ROSF.full}
+/* a door to her closet from the boutique */
+const _rsBqDraw=EXTRA.boutique.draw, _rsBqTap=EXTRA.boutique.tap;
+EXTRA.boutique.draw=function(){
+  _rsBqDraw();
+  const b=RC_BTN, k=1+Math.sin(t*0.1)*0.03;
+  ctx.save(); ctx.translate(b.x+b.w/2,b.y+b.h/2); ctx.scale(k,k); ctx.translate(-b.x-b.w/2,-b.y-b.h/2);
+  ctx.fillStyle="rgba(60,20,90,.9)"; rr(b.x,b.y,b.w,b.h,24); ctx.fill(); ctx.strokeStyle=GOLD; ctx.lineWidth=2.4; rr(b.x,b.y,b.w,b.h,24); ctx.stroke();
+  rsFace(b.x+26,b.y+b.h/2,19); ctx.restore();
+  label("ROSSY'S CLOSET",b.x+128,b.y+30,13,"#fff");
+};
+EXTRA.boutique.tap=function(p,ph){
+  if(ph==="down"&&inRect(p,RC_BTN)){openRossyCloset();return}
+  return _rsBqTap(p,ph);
+};
