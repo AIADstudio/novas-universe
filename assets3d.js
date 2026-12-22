@@ -10,6 +10,7 @@
     zuzu:C+"b56c33c1-1ba0-48b8-9e56-e3e5e7b54b86.glb",
     taffy:C+"b360dafd-0ce0-4a69-854a-073925d1d3e0.glb",
     sable:C+"acb85930-7517-4626-ad27-efd213dfc05f.glb",
+    rossy:C+"7539e46c-1fd9-47c3-9638-ac6a255a10a7.glb",
     pets:{bunny:C+"c6c2c6b9-2d90-4fd3-bc3b-a5d2681f37e5.glb",kitten:C+"123861fb-305f-4a1e-b3b5-a81861bf49a0.glb",pony:C+"4deef538-edcb-424d-be6a-a9715a03eaea.glb",
       puppy:C+"3792703b-9e4f-4f3f-afa9-4eb1f951c122.glb",fox:C+"f252243f-d0fe-4f85-8c5a-9eb26c1f210c.glb",seal:C+"5a5a79c0-f14f-4466-8099-ea8ec96990ab.glb",owl:C+"da704f3b-063a-4cbd-bf79-e5184fef5c77.glb"}
   };
