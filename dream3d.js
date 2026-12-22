@@ -44,7 +44,7 @@ function dm3Lights(S,sky,ground,sun,k){
 }
 /* where the hero stands and where the camera looks, per game */
 const DM3_SET={
-  style: {hero:{x:2.2,z:3.4,face:Math.PI+0.4},cam:[0.2,2.15,-0.7],look:[-1.3,1.9,5],ros:{pin:{x:3.9,y:0.9,z:5.4}}},
+  style: {hero:{x:1.75,z:3.7,face:Math.PI+0.45},cam:[0.0,2.0,0.5],look:[-1.55,1.55,5],ros:{pin:{x:2.9,y:1.1,z:6.6}}},
   rhythm:{hero:{x:0,z:10.5,face:Math.PI},cam:[0,3.4,-3.0],look:[0,1.3,6.5],ros:{pin:{x:3.4,y:1.2,z:7.5}}},
   memory:{hero:{x:4.0,z:3.2,face:Math.PI-0.45},cam:[0,2.7,-1.6],look:[0,2.85,5.5],ros:{pin:{x:5.3,y:0.9,z:5.0}}},
   finale:{hero:{x:-3.4,z:3.2,face:Math.PI+0.5},cam:[0,1.95,-2.6],look:[0,1.45,4.5],ros:{pin:{x:4.7,y:1.5,z:5.6}}}
@@ -107,10 +107,10 @@ function dm3BuildStyle(S,R){
     const n=M.tray.length, per=Math.ceil(n/2), row=i<per?0:1, k=row?i-per:i, cnt=row?n-per:per;
     const x=-2.0+((cnt-1)/2-k)*1.05, y=row?0.78:1.62, z=5.0;
     const g=new THREE.Group(); g.position.set(x,y,z); S.add(g);
-    const tx=dm3Tex(160,function(){ctx.clearRect(0,0,160,160); drawItem(it.kind,PALC[it.col],80,84,1.75)});
+    const tx=dm3Tex(192,function(){ctx.clearRect(0,0,192,192); drawItem(it.kind,PALC[it.col],96,100,2.9)});
     const bub=new THREE.Mesh(new THREE.SphereGeometry(0.47,24,18),new THREE.MeshStandardMaterial({color:"#ffffff",transparent:true,opacity:0.32,roughness:0.08,metalness:0.1,emissive:"#ffd6f0",emissiveIntensity:0.25,depthWrite:false}));
     g.add(bub);
-    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true})); sp.scale.set(0.86,0.86,1); g.add(sp);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true})); sp.scale.set(0.92,0.92,1); g.add(sp);
     if(!row){const h=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.015,6,16,Math.PI),t3Mat("#ffd23f",{metalness:0.5})); h.position.y=0.6; g.add(h);
       const s2=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,0.3,4),t3Mat("#ffd23f")); s2.position.y=0.46; g.add(s2)}
     return {g:g,bub:bub,sp:sp,x:x,y:y,z:z,ph:i*0.7,gone:false,fly:0};
