@@ -44,7 +44,7 @@ function dm3Lights(S,sky,ground,sun,k){
 }
 /* where the hero stands and where the camera looks, per game */
 const DM3_SET={
-  style: {hero:{x:1.25,z:4.3,face:Math.PI+0.45},cam:[0.0,2.0,0.5],look:[-1.55,1.55,5],ros:{pin:{x:2.9,y:1.1,z:6.6}}},
+  style: {hero:{x:1.25,z:4.3,face:Math.PI+0.45},cam:[0.0,2.0,0.5],look:[-1.55,1.55,5],ros:{pin:{x:-6.0,y:1.1,z:4.9}}},
   rhythm:{hero:{x:0,z:10.5,face:Math.PI},cam:[0,3.4,-3.0],look:[0,1.3,6.5],ros:{pin:{x:3.4,y:1.2,z:7.5}}},
   memory:{hero:{x:4.0,z:3.2,face:Math.PI-0.45},cam:[0,2.85,-1.6],look:[0,3.0,5.5],ros:{pin:{x:5.4,y:1.2,z:7.2}}},
   finale:{hero:{x:-3.4,z:3.2,face:Math.PI+0.5},cam:[0,1.95,-2.6],look:[0,1.45,4.5],ros:{pin:{x:4.7,y:1.5,z:5.6}}}
