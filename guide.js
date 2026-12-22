@@ -320,7 +320,7 @@ function rsTip(){
   const ty=WORLDS[world].type;
   if(ty==="platform")return {icon:"flag",text:"Run to the golden flag! Tap JUMP to hop over gaps. Grab the squishies on the way."};
   if(ty==="race")return {icon:"car",text:"Race to the finish line! Drive through the rainbow boxes for surprises. Try to come first!"};
-  if(ty==="contest")return {icon:"bow",text:"Aim with the up and down buttons. Hold SHOOT, then let go to fire! Hit "+(M.need||"all the")+" targets."};
+  if(ty==="contest")return {icon:"bow",text:"Tap a target to shoot your arrow at it! Hit them all to win."};
   if(ty==="quest")return {icon:"gem",text:"Find all the gold star shards in the forest, then go through the portal! Blue gems give you clues."};
   if(ty==="fly")return {icon:"star",text:"Fly as far as you can! Steer up and down and dodge the clouds."};
   if(ty==="snow"){const sp=M.sport||"";
