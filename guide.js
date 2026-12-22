@@ -66,7 +66,7 @@ function rsCardDraw(){
   if(POP&&POP.length)return;
   const a=Math.min(1,c.t*4,(c.dur-c.t)*2.5);
   const w=Math.min(620,W-260), h=96, x=W/2-w/2;
-  const y=scene==="town"?H-h-14:(scene==="play"?150:(scene==="closet"?16:H-h-14));
+  const y=scene==="town"?H-h-14:(scene==="play"?(ROS.cardTop&&ROS.cardTop()?8:150):(scene==="closet"?16:H-h-14));
   ctx.save(); ctx.globalAlpha=Math.max(0,a);
   ctx.fillStyle="rgba(46,12,72,.9)"; rr(x,y,w,h,26); ctx.fill();
   ctx.strokeStyle="#ff8fd0"; ctx.lineWidth=3; rr(x,y,w,h,26); ctx.stroke();
@@ -173,6 +173,7 @@ function rsPlace(dt){
   const HO=rsHost(), P=HO.P, tt=HO.tt, f=P.face, fx=Math.sin(f), fz=Math.cos(f), rx=Math.cos(f), rz=-Math.sin(f);
   const stg=HO!==null&&HO.stage===true, sd=stg?(HO.sd||2.3):1.8, fw=stg?(HO.fw===undefined?1.6:HO.fw):0.6;
   let want={x:P.x-rx*sd+fx*fw, y:P.y+0.95+Math.sin(tt*2.1)*0.16, z:P.z-rz*sd+fz*fw};
+  if(stg&&HO.pin){const pn=HO.pin; want={x:pn.x,y:pn.y+Math.sin(tt*2.1)*0.16,z:pn.z}}
   let face=f;
   if(ROS.lead>0&&ROS.tg){
     const dx=ROS.tg.x-P.x, dz=ROS.tg.z-P.z, d=Math.hypot(dx,dz)||1, k=Math.min(d-1.2,6.5);
