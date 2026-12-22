@@ -44,8 +44,8 @@ function dm3Lights(S,sky,ground,sun,k){
 }
 /* where the hero stands and where the camera looks, per game */
 const DM3_SET={
-  style: {hero:{x:2.2,z:3.4,face:Math.PI+0.4},cam:[0.1,1.95,-0.9],look:[-0.9,1.6,5],ros:{sd:-1.5,fw:-1.0}},
-  rhythm:{hero:{x:0,z:12.5,face:Math.PI},cam:[0,3.3,-3.2],look:[0,0.6,6.5],ros:{sd:-2.6,fw:-0.6}},
+  style: {hero:{x:2.2,z:3.4,face:Math.PI+0.4},cam:[0.2,2.15,-0.7],look:[-1.3,1.9,5],ros:{sd:0.86,fw:-1.56}},
+  rhythm:{hero:{x:0,z:10.5,face:Math.PI},cam:[0,3.4,-3.0],look:[0,1.3,6.5],ros:{sd:-2.6,fw:-0.6}},
   memory:{hero:{x:3.6,z:2.0,face:Math.PI-0.45},cam:[0,2.4,-5.2],look:[0,2.6,4],ros:{sd:-1.8,fw:-1.0}},
   finale:{hero:{x:-3.4,z:3.2,face:Math.PI+0.5},cam:[0,1.95,-2.6],look:[0,1.45,4.5],ros:{sd:2.0,fw:-1.0}}
 };
@@ -94,8 +94,8 @@ function dm3BuildStyle(S,R){
   const rim=new THREE.Mesh(new THREE.TorusGeometry(7.05,0.09,8,64),t3Mat("#ff6fb5",{emissive:"#ff6fb5",emissiveIntensity:0.5})); rim.rotation.x=Math.PI/2; rim.position.set(0,0.3,4); S.add(rim);
   /* a candy-cloud rack with two rows of floating bubbles */
   const rack=new THREE.Group(); S.add(rack);
-  [-5.3,1.3].forEach(function(x){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,3.0,10),t3Mat("#ffd23f",{metalness:0.5,roughness:0.3})); p.position.set(x,1.5,5.3); rack.add(p)});
-  const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,6.6,10),t3Mat("#ffd23f",{metalness:0.5,roughness:0.3})); bar.rotation.z=Math.PI/2; bar.position.set(-2.0,2.95,5.3); rack.add(bar);
+  [-5.3,1.3].forEach(function(x){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,2.0,10),t3Mat("#ffd23f",{metalness:0.5,roughness:0.3})); p.position.set(x,1.0,5.3); rack.add(p)});
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,6.6,10),t3Mat("#ffd23f",{metalness:0.5,roughness:0.3})); bar.rotation.z=Math.PI/2; bar.position.set(-2.0,2.05,5.3); rack.add(bar);
   for(let i=0;i<7;i++)t3Cloud(S,T3.L,-7+i*2.4+R(),0.2,9+R()*2,1.4+R()*0.8);
   for(let i=0;i<6;i++)t3Cloud(S,T3.L,(R()-0.5)*40,9+R()*6,14+R()*20,2+R()*2);
   /* shop fronts around */
@@ -105,12 +105,12 @@ function dm3BuildStyle(S,R){
   /* the clothes, one bubble each */
   DM3.items=M.tray.map(function(it,i){
     const n=M.tray.length, per=Math.ceil(n/2), row=i<per?0:1, k=row?i-per:i, cnt=row?n-per:per;
-    const x=-2.0+((cnt-1)/2-k)*0.98, y=row?1.08:2.2, z=5.0;
+    const x=-2.0+((cnt-1)/2-k)*1.05, y=row?0.78:1.62, z=5.0;
     const g=new THREE.Group(); g.position.set(x,y,z); S.add(g);
     const tx=dm3Tex(160,function(){ctx.clearRect(0,0,160,160); drawItem(it.kind,PALC[it.col],80,84,1.75)});
-    const bub=new THREE.Mesh(new THREE.SphereGeometry(0.43,24,18),new THREE.MeshStandardMaterial({color:"#ffffff",transparent:true,opacity:0.32,roughness:0.08,metalness:0.1,emissive:"#ffd6f0",emissiveIntensity:0.25,depthWrite:false}));
+    const bub=new THREE.Mesh(new THREE.SphereGeometry(0.47,24,18),new THREE.MeshStandardMaterial({color:"#ffffff",transparent:true,opacity:0.32,roughness:0.08,metalness:0.1,emissive:"#ffd6f0",emissiveIntensity:0.25,depthWrite:false}));
     g.add(bub);
-    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true})); sp.scale.set(0.78,0.78,1); g.add(sp);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true})); sp.scale.set(0.86,0.86,1); g.add(sp);
     if(!row){const h=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.015,6,16,Math.PI),t3Mat("#ffd23f",{metalness:0.5})); h.position.y=0.6; g.add(h);
       const s2=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,0.3,4),t3Mat("#ffd23f")); s2.position.y=0.46; g.add(s2)}
     return {g:g,bub:bub,sp:sp,x:x,y:y,z:z,ph:i*0.7,gone:false,fly:0};
@@ -124,18 +124,18 @@ function dm3BuildRhythm(S,R){
   const gr=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({map:gt,roughness:0.95})); gr.rotation.x=-Math.PI/2; gr.position.z=20; gr.receiveShadow=true; S.add(gr);
   DM3.lanes=[]; DM3.laneX=[1.95,0.65,-0.65,-1.95];
   for(let l=0;l<4;l++){const c=CHARS[(l+1)*2%7].tok;
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(1.1,15),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.32,depthWrite:false}));
-    m.rotation.x=-Math.PI/2; m.position.set(DM3.laneX[l],0.03,8.3); S.add(m);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(1.1,9.6),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.32,depthWrite:false}));
+    m.rotation.x=-Math.PI/2; m.position.set(DM3.laneX[l],0.03,5.6); S.add(m);
     const pad=new THREE.Mesh(new THREE.CylinderGeometry(0.52,0.52,0.12,32),t3Mat(c,{emissive:c,emissiveIntensity:0.4,roughness:0.3}));
     pad.position.set(DM3.laneX[l],0.08,1.6); S.add(pad);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(0.6,0.05,8,32),t3Mat("#ffffff",{emissive:"#ffffff",emissiveIntensity:0.6})); ring.rotation.x=Math.PI/2; ring.position.set(DM3.laneX[l],0.16,1.6); S.add(ring);
     DM3.lanes.push({m:m,pad:pad,ring:ring,c:c})}
   const line=new THREE.Mesh(new THREE.BoxGeometry(5.6,0.04,0.08),t3Mat("#ffffff",{emissive:"#ffe6a8",emissiveIntensity:0.8})); line.position.set(0,0.05,1.6); S.add(line);
   /* a flower stage at the far end where the hero dances */
-  const st=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.6,0.4,40),t3Mat("#ffd6ec",{roughness:0.4})); st.position.set(0,0.2,12.5); st.receiveShadow=true; S.add(st);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.6,0.4,40),t3Mat("#ffd6ec",{roughness:0.4})); st.position.set(0,0.2,10.5); st.receiveShadow=true; S.add(st);
   for(let i=0;i<10;i++){const a=i/10*Math.PI*2, p=new THREE.Mesh(new THREE.SphereGeometry(0.55,14,10),t3Mat(i%2?"#ff8ec0":"#ffffff",{roughness:0.5}));
-    p.scale.set(1,0.35,1.5); p.position.set(Math.cos(a)*2.6,0.25,12.5+Math.sin(a)*2.6); p.rotation.y=-a; S.add(p)}
-  t3Ring(S,0,0,15.5,4.2,RAINBOW,0.16,0);
+    p.scale.set(1,0.35,1.5); p.position.set(Math.cos(a)*2.6,0.25,10.5+Math.sin(a)*2.6); p.rotation.y=-a; S.add(p)}
+  t3Ring(S,0,0,13.5,4.2,RAINBOW,0.16,0);
   for(let i=0;i<16;i++){const d=i%2?1:-1, x=d*(4.5+R()*9), z=2+R()*22;
     if(R()<0.5)t3Tree(S,T3.L,x,z,0.8+R()*0.5,["#ffb3d9","#c9b8ff","#b6e6a0","#ffd6a8"][Math.floor(R()*4)],Math.floor(R()*3));
     else t3Mushroom(S,T3.L,x,z,0.8+R()*0.6,["#ff6fb5","#9b7bff","#5fd2a0","#ffb84f"][Math.floor(R()*4)],"#ffffff")}
@@ -272,15 +272,15 @@ function dm3UpStyle(dt,tt){
 function dm3UpRhythm(dt,tt){
   const seen=new Set();
   M.notes.forEach(function(n){
-    if(n.y<-420)return;
+    if(n.y<-130)return;
     let m=DM3.notes.get(n);
     if(!m){const c=CHARS[(n.l+1)*2%7].tok; m=new THREE.Mesh(DM3.noteG,t3Mat(c,{emissive:c,emissiveIntensity:0.6,roughness:0.2,metalness:0.2}));
       const h=new THREE.Sprite(new THREE.SpriteMaterial({map:dm3Glow(),color:c,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); h.scale.set(1.5,1.5,1); m.add(h);
       DM3.scene.add(m); DM3.notes.set(n,m)}
     seen.add(n);
     if(n.hit&&!m.userData.hit){m.userData.hit=1; dm3Burst(m.position.x,m.position.y,m.position.z,20,[CHARS[(n.l+1)*2%7].tok,"#ffffff","#ffd23f"]); DM3.hop=0.25}
-    m.visible=!n.hit&&n.y>-420;
-    const z=1.6+(430-n.y)*0.028;
+    m.visible=!n.hit&&n.y>-130; if(n.y<-60)m.scale.setScalar(Math.max(0.05,(n.y+130)/70)); else m.scale.setScalar(1);
+    const z=1.6+(430-n.y)*0.0165;
     m.position.set(DM3.laneX[n.l],0.5+(n.dead?-0.3:0),z); m.rotation.y=tt*2+n.l; m.material.opacity=n.dead?0.3:1; m.material.transparent=!!n.dead;
   });
   DM3.notes.forEach(function(m,n){if(!seen.has(n))m.visible=false});
@@ -343,9 +343,9 @@ function dm3Hud(){
   const sub=DM3.sub;
   tokenWheel();
   if(sub==="style"){
-    panel(W/2-230,80,460,66,24);
-    label("MATCH",W/2-188,118,12,"#ffd9f2");
-    M.want.forEach(function(w,i){const x=W/2-110+i*120, y=113;
+    panel(W/2-230,108,460,66,24);
+    label("MATCH",W/2-188,146,12,"#ffd9f2");
+    M.want.forEach(function(w,i){const x=W/2-110+i*120, y=141;
       circ(x,y,22,M.found[i]?"rgba(95,232,176,.3)":"rgba(28,12,50,.45)");
       ctx.save(); ctx.strokeStyle=M.found[i]?MINT:"rgba(255,255,255,.4)"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(x,y,22,0,7); ctx.stroke(); ctx.restore();
       drawItem(w.kind,PALC[w.col],x,y,0.56);
@@ -353,25 +353,25 @@ function dm3Hud(){
       label(SLOTN[i],x+30,y+5,11,M.found[i]?MINT:"#ffd9f2","left")});
     bar(W/2-200,H-30,400,12,M.time/M.max,M.time<300?MAG:MINT);
   } else if(sub==="rhythm"){
-    panel(W/2-190,92,380,48,24);
-    label("HITS  "+M.hits+" / "+M.total,W/2-92,122,15);
-    label("COMBO  "+M.combo,W/2+96,122,15,M.combo>4?GOLD:"#fff");
-    bar(W/2-150,132,300,6,M.hits/M.total,MINT);
+    panel(W/2-190,108,380,48,24);
+    label("HITS  "+M.hits+" / "+M.total,W/2-92,138,15);
+    label("COMBO  "+M.combo,W/2+96,138,15,M.combo>4?GOLD:"#fff");
+    bar(W/2-150,148,300,6,M.hits/M.total,MINT);
     /* big tap pads at the bottom, lined up with the lanes */
     DM3.lanes.forEach(function(L,l){const s=dm3Screen(DM3.laneX[l],0.1,1.6); if(!s)return; const f=M.flash[l]>0;
       ctx.save(); ctx.globalAlpha=f?0.9:0.5; ctx.strokeStyle=f?GOLD:"#fff"; ctx.lineWidth=f?5:3; ctx.beginPath(); ctx.arc(s.x,s.y,40,0,7); ctx.stroke(); ctx.restore();
       label(["A","S","D","F"][l],s.x,s.y+6,15,"rgba(255,255,255,.85)")});
   } else if(sub==="memory"){
-    panel(W/2-180,92,360,48,24);
-    label(M.phase==="show"?"WATCH THE STARS":"YOUR TURN!",W/2-60,122,15,M.phase==="show"?"#fff":GOLD);
-    for(let i=0;i<3;i++){ctx.save();ctx.globalAlpha=i<M.lives?1:.22; star(W/2+80+i*28,116,11,GOLD); ctx.restore()}
-    bar(W/2-150,132,300,6,M.step/M.seq.length,VIOLET);
+    panel(W/2-180,104,360,48,24);
+    label(M.phase==="show"?"WATCH THE STARS":"YOUR TURN!",W/2-60,134,15,M.phase==="show"?"#fff":GOLD);
+    for(let i=0;i<3;i++){ctx.save();ctx.globalAlpha=i<M.lives?1:.22; star(W/2+80+i*28,128,11,GOLD); ctx.restore()}
+    bar(W/2-150,144,300,6,M.step/M.seq.length,VIOLET);
   } else {
     const cur=M.cues[Math.min(M.i,M.cues.length-1)];
     if(!M.done){const c=CHARS[cur];
-      panel(W/2-200,92,400,64,26);
-      label("CALL "+c.name.toUpperCase()+" TO THE STAGE!",W/2,120,17,c.tok);
-      bar(W/2-150,138,300,9,M.timer/M.win,M.timer<M.win*0.3?MAG:GOLD)}
+      panel(W/2-200,104,400,64,26);
+      label("CALL "+c.name.toUpperCase()+" TO THE STAGE!",W/2,132,17,c.tok);
+      bar(W/2-150,150,300,9,M.timer/M.win,M.timer<M.win*0.3?MAG:GOLD)}
     MODE_finale.row().forEach(function(b,i){const c=CHARS[i];
       ctx.save(); circ(b.x,b.y,b.r,"rgba(20,8,40,.72)"); ctx.strokeStyle=c.tok; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(b.x,b.y,b.r-2,0,7); ctx.stroke(); ctx.restore();
       ctx.save(); ctx.beginPath(); ctx.arc(b.x,b.y,b.r-4,0,7); ctx.clip(); drawChar(c,b.x,b.y+62,0.74,1,false,0,0,0); ctx.restore();
@@ -424,6 +424,7 @@ function dm3Tap(p,ph,id){
 /* ---------- plug into the old brain games ---------- */
 (function(){
   const B=MODE_brain, oInit=B.init, oUpd=B.update, oDraw=B.draw, oTap=B.tap;
+  ROS.cardTop=function(){return DM3.on};
   (ROS.hosts=ROS.hosts||[]).push({stage:true,get sd(){return (DM3.set&&DM3.set.ros.sd)||2},get fw(){return DM3.set?DM3.set.ros.fw:0},
     on:function(){return DM3.on&&scene==="play"},get scene(){return DM3.scene},
     get P(){const h=DM3.set.hero; return {x:h.x,y:DM3.sub==="rhythm"?0.4:0,z:h.z,face:h.face}},get tt(){return DM3.tt},get dt(){return DM3.dt||0.016},ground:function(){return 0}});
