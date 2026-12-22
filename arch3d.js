@@ -83,9 +83,9 @@ function ac3Build(){
     fl.setColorAt(i,col.set(["#ff8ec0","#ffe156","#c9a7ff","#ffffff","#ffa04f"][Math.floor(R()*5)]))}
   S.add(fl);
   /* the bow */
-  const bow=new THREE.Group(); ARC3.bow=bow; S.add(bow);
-  const limbG=new THREE.TorusGeometry(0.52,0.032,8,28,2.3); limbG.rotateZ(-1.15);
-  const limb=new THREE.Mesh(limbG,t3Mat("#ff6fb5",{emissive:"#ff3d8b",emissiveIntensity:0.25,metalness:0.2,roughness:0.4})); limb.position.x=-0.36; bow.add(limb);
+  const bow=new THREE.Group(); ARC3.bow=bow; S.add(bow); bow.scale.setScalar(1.25);
+  const limbG=new THREE.TorusGeometry(0.52,0.045,8,28,2.3); limbG.rotateZ(-1.15);
+  const limb=new THREE.Mesh(limbG,t3Mat("#ff4fa8",{emissive:"#ff3d8b",emissiveIntensity:0.55,metalness:0.2,roughness:0.4})); limb.position.x=-0.36; bow.add(limb);
   const grip=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.2,10),t3Mat("#ffd23f",{metalness:0.5,roughness:0.3})); grip.position.x=0.16; bow.add(grip);
   [1,-1].forEach(function(s){const g=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),t3Mat("#ffd23f",{emissive:"#ffb300",emissiveIntensity:0.5})); g.position.set(-0.36+Math.cos(1.15)*0.52,s*Math.sin(1.15)*0.52,0); bow.add(g)});
   ARC3.tipY=Math.sin(1.15)*0.52; ARC3.tipX=-0.36+Math.cos(1.15)*0.52;
@@ -341,10 +341,10 @@ function ac3Render(){
   T3.r.toneMappingExposure=T3_THEME[2].exp||1.05;
   const y=ARC3.yaw, sy=Math.sin(y), cy=Math.cos(y);
   /* over the right shoulder, looking down the field */
-  const ox=-1.45, oz=-3.7, oy=2.35;
+  const ox=-1.35, oz=-3.9, oy=2.75;
   cam.position.set(H0.x+ox*cy+oz*sy, oy, H0.z-ox*sy+oz*cy);
   const fx=H0.x+sy*14+cy*-1.4, fz=H0.z+cy*14-sy*-1.4;
-  cam.lookAt(fx,1.6+ARC3.pitch*14,fz);
+  cam.lookAt(fx,1.25+ARC3.pitch*14,fz);
   const rig=ARC3.rig, dt=ARC3.dt||0.016;
   if(rig&&rig.ready){h3Step(rig,dt,{x:H0.x,y:0,z:H0.z,face:ARC3.face,spd:0,ground:true}); rig.root.updateMatrixWorld(true)}
   else if(rig&&rig.root)rig.root.position.set(H0.x,0,H0.z);
@@ -356,7 +356,7 @@ function ac3Render(){
   else {const h=ac3Hand(); hp.set(h.x,h.y,h.z); rp.set(h.x-Math.sin(f)*0.4,h.y,h.z-Math.cos(f)*0.4)}
   const up=new THREE.Vector3(0,1,0), side=new THREE.Vector3().crossVectors(up,T).normalize(), yy=new THREE.Vector3().crossVectors(side,T).normalize();
   bw.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(T,yy,side));
-  bw.position.copy(hp).addScaledVector(T,-0.16); bw.updateMatrixWorld(true);
+  bw.position.copy(hp).addScaledVector(T,-0.2); bw.updateMatrixWorld(true);
   const top=new THREE.Vector3(ARC3.tipX,ARC3.tipY,0).applyMatrix4(bw.matrixWorld), bot=new THREE.Vector3(ARC3.tipX,-ARC3.tipY,0).applyMatrix4(bw.matrixWorld);
   const mid=top.clone().add(bot).multiplyScalar(0.5);
   const nock=ARC3.aim>0.3&&b?mid.clone().lerp(rp,Math.min(1,ARC3.draw*0.95)):mid;
