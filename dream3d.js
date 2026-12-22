@@ -313,7 +313,7 @@ function dm3UpFinale(dt,tt){
   DM3.spot.material.color.set(CHARS[cur].tok); DM3.spot.material.opacity=0.28+Math.sin(tt*4)*0.06;
   const id=CHARS[cur].id, r=DM3.cast[id];
   if(r){const pop=Math.min(1,DM3.castT*4); r.root.scale.setScalar(Math.max(0.05,pop*1.35));
-    if(r.ready)h3Step(r,dt,{x:0,y:0.6,z:4.5,face:Math.PI+Math.sin(tt*2.2)*0.5,spd:0,ground:true});
+    if(r.ready){ac3Still(r); h3Step(r,dt,{x:0,y:0.6,z:4.5,face:Math.PI+Math.sin(tt*2.2)*0.5,spd:0,ground:true})}
     else r.root.position.set(0,0.6,4.5);
     if(M.done)r.root.visible=false}
 }
@@ -331,6 +331,7 @@ function dm3Render(){
   if(DM3.spin>0)face+=(1-DM3.spin)*Math.PI*2;
   if(DM3.sub==="rhythm")face+=Math.sin(tt*4.2)*0.35;
   const bob=DM3.hop>0?Math.sin(DM3.hop/0.4*Math.PI)*0.35:(DM3.sub==="rhythm"?Math.abs(Math.sin(tt*4.2))*0.12:0);
+  if(rig&&rig.ready)ac3Still(rig);
   if(rig&&rig.ready)h3Step(rig,dt,{x:H0.x,y:hy+bob,z:H0.z,face:face,spd:DM3.sub==="rhythm"?0.6+0.4*Math.sin(tt*2.1):0,ground:true});
   else if(rig&&rig.root)rig.root.position.set(H0.x,hy,H0.z);
   if(DM3.pet&&DM3.pet.root)p3Step(DM3.pet,dt,{x:H0.x+(DM3.sub==="finale"?1.3:-1.3),y:hy,z:H0.z-0.6,face:H0.face,spd:0,air:0});

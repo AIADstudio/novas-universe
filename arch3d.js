@@ -178,6 +178,8 @@ function ac3Enter(){
     return true;
   }catch(e){try{console.error(e)}catch(_){} ARC3.on=false; return false}
 }
+/* the hero's idle clip looks all around; on a stage she holds still and faces her goal */
+function ac3Still(rig){if(rig&&rig.ready&&rig.a&&rig.a.idle){rig.a.idle.paused=true; rig.a.idle.time=0.02}}
 function ac3Rigs(){
   const id=CHARS[who].id;
   if(typeof h3Make==="function"&&(!ARC3.rig||ARC3.rig.id!==id)){if(ARC3.rig&&ARC3.rig.root.parent)ARC3.rig.root.parent.remove(ARC3.rig.root); ARC3.rig=h3Make(id); ARC3.scene.add(ARC3.rig.root); ARC3.bones=null}
@@ -346,7 +348,7 @@ function ac3Render(){
   const fx=H0.x+sy*14+cy*-1.4, fz=H0.z+cy*14-sy*-1.4;
   cam.lookAt(fx,1.25+ARC3.pitch*14,fz);
   const rig=ARC3.rig, dt=ARC3.dt||0.016;
-  if(rig&&rig.ready){h3Step(rig,dt,{x:H0.x,y:0,z:H0.z,face:ARC3.face,spd:0,ground:true}); rig.root.updateMatrixWorld(true)}
+  if(rig&&rig.ready){ac3Still(rig); rig.body.position.y=Math.sin(ARC3.tt*2.2)*0.012; h3Step(rig,dt,{x:H0.x,y:0,z:H0.z,face:ARC3.face,spd:0,ground:true}); rig.root.updateMatrixWorld(true)}
   else if(rig&&rig.root)rig.root.position.set(H0.x,0,H0.z);
   /* bow in the left hand, string to the right hand */
   const bw=ARC3.bow, b=rig&&rig.ready?ac3Arms(rig):null, f=ARC3.face;
@@ -411,7 +413,7 @@ function ac3Tap(p,ph,id){
 /* ---------- plug into the old archery ---------- */
 (function(){
   const C=MODE_contest, oInit=C.init, oUpd=C.update, oDraw=C.draw, oTap=C.tap, oPress=C.press, oRel=C.relkey;
-  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:-2.6,fw:3.2,on:function(){return ARC3.on&&scene==="play"},get scene(){return ARC3.scene},
+  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:-3.1,fw:4.4,on:function(){return ARC3.on&&scene==="play"},get scene(){return ARC3.scene},
     get P(){return {x:ARC3.HERO.x,y:0,z:ARC3.HERO.z,face:ARC3.face}},get tt(){return ARC3.tt},get dt(){return ARC3.dt||0.016},ground:function(){return 0}});
   C.init=function(){ oInit.apply(this,arguments); ARC3.on=false; ARC3.want=true };
   C.update=function(){ if(ARC3.want&&!ARC3.on){ARC3.want=false; ac3Enter()} oUpd.apply(this,arguments); if(ARC3.on)ac3Update() };
