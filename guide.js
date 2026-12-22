@@ -29,7 +29,7 @@ function rsSpeak(s){
 /* say something: her face, big words, a little picture, and out loud */
 function rsSay(text,icon,quiet){
   const words=text.split(" ").length;
-  ROS.card={text:text,icon:icon||"",t:0,dur:Math.max(5,words*0.45+2),scene:scene};
+  ROS.card={text:text,icon:icon||"",t:0,dur:scene==="play"?Math.min(5.5,Math.max(3.5,words*0.3+1.5)):Math.max(5,words*0.45+2),scene:scene};
   if(!quiet)rsSpeak(text.replace(/!/g,"! "));
 }
 function rsFace(x,y,r){
@@ -176,7 +176,9 @@ function rsPlace(dt){
   let face=f;
   if(ROS.lead>0&&ROS.tg){
     const dx=ROS.tg.x-P.x, dz=ROS.tg.z-P.z, d=Math.hypot(dx,dz)||1, k=Math.min(d-1.2,6.5);
-    want={x:P.x+dx/d*k, y:Math.max(P.y,ROS.tg.y)+0.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k}; face=Math.atan2(dx,dz);
+    if(ROS.host&&ROS.host.on()){const k2=Math.max(3.2,Math.min(d,6.5)); want={x:P.x+dx/d*k2-rx*1.7, y:Math.max(P.y,ROS.tg.y)+1.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k2-rz*1.7}}
+    else want={x:P.x+dx/d*k, y:Math.max(P.y,ROS.tg.y)+0.9+Math.sin(tt*3)*0.18, z:P.z+dz/d*k};
+    face=Math.atan2(dx,dz);
   }
   if(!g.pos)g.pos={x:want.x,y:want.y,z:want.z,face:face};
   const k=Math.min(1,dt*(ROS.lead>0?2.6:3.4));
