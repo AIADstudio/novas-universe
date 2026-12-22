@@ -413,7 +413,7 @@ function ac3Tap(p,ph,id){
 /* ---------- plug into the old archery ---------- */
 (function(){
   const C=MODE_contest, oInit=C.init, oUpd=C.update, oDraw=C.draw, oTap=C.tap, oPress=C.press, oRel=C.relkey;
-  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:-3.1,fw:4.4,on:function(){return ARC3.on&&scene==="play"},get scene(){return ARC3.scene},
+  (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:2.4,fw:3.6,on:function(){return ARC3.on&&scene==="play"},get scene(){return ARC3.scene},
     get P(){return {x:ARC3.HERO.x,y:0,z:ARC3.HERO.z,face:ARC3.face}},get tt(){return ARC3.tt},get dt(){return ARC3.dt||0.016},ground:function(){return 0}});
   C.init=function(){ oInit.apply(this,arguments); ARC3.on=false; ARC3.want=true };
   C.update=function(){ if(ARC3.want&&!ARC3.on){ARC3.want=false; ac3Enter()} oUpd.apply(this,arguments); if(ARC3.on)ac3Update() };
