@@ -366,7 +366,7 @@ function sn3Hud(){
 (function(){
   const Q=MODE_snow, oInit=Q.init, oUpd=Q.update, oDraw=Q.draw, oTap=Q.tap, oPress=Q.press;
   (ROS.hosts=ROS.hosts||[]).push({stage:true,sd:2.2,fw:-0.8,get snap(){return SN3.sport!=="skate"},
-    get pin(){const P=SN3.P; if(SN3.sport==="blade")return {x:-2.1,y:P.y+0.6,z:P.z+3.2}; if(SN3.sport==="ski")return {x:P.x-2.4,y:P.y+0.7,z:P.z+3.0}; return null},on:function(){return SN3.on&&scene==="play"},get scene(){return SN3.scene},
+    get pin(){const P=SN3.P; if(SN3.sport==="blade")return {x:-2.1,y:P.y+0.6,z:P.z+3.2}; if(SN3.sport==="ski")return {x:P.x-2.4,y:P.y+0.7,z:P.z+3.0}; return {x:P.x*0.25,y:1.9,z:11.6}},on:function(){return SN3.on&&scene==="play"},get scene(){return SN3.scene},
     get P(){const P=SN3.P; return {x:P.x,y:SN3.sport==="ski"?P.y:Math.max(0,P.y),z:P.z,face:SN3.sport==="skate"?P.face:0}},get tt(){return SN3.tt},get dt(){return SN3.dt||0.016},
     ground:function(x,z){return SN3.sport==="ski"?sn3SkiY(z):0}});
   const prevTop=ROS.cardTop; ROS.cardTop=function(){return SN3.on||(prevTop?prevTop():false)};
