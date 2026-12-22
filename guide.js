@@ -162,6 +162,7 @@ function rsBuild(){
     g.pos=null; g.rig=null;
   }
   const g=ROS.g;
+  if(g.root.parent!==S)g.pos=null;   /* a new place: start beside the hero, don't fly in from the last one */
   [g.root,g.trail,g.beam,g.arrow].forEach(function(o){if(o.parent!==S){if(o.parent)o.parent.remove(o);S.add(o)}});
   rsDress(g);
 }
